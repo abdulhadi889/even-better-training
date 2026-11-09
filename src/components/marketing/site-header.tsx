@@ -20,9 +20,9 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-[var(--eb-navy)] text-white">
-      <div className="mx-auto flex h-[4.25rem] w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Logo light compact />
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[color-mix(in_srgb,var(--eb-navy)_92%,black)] text-white backdrop-blur-xl">
+      <div className="mx-auto flex h-[4.5rem] w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Logo light compact className="shrink-0" />
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {navLinks.map((link) => {
@@ -33,8 +33,10 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-lg px-3.5 py-2 text-sm font-bold transition",
-                  active ? "bg-[var(--eb-amber)] text-white" : "text-white/90 hover:bg-white/10",
+                  "rounded-full px-3.5 py-2 text-sm font-semibold transition",
+                  active
+                    ? "bg-[var(--eb-amber)] text-white shadow-lg shadow-amber-900/20"
+                    : "text-white/85 hover:bg-white/10 hover:text-white",
                 )}
               >
                 {link.label}
@@ -49,7 +51,7 @@ export function SiteHeader() {
             href="/login"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "h-10 border-0 bg-[var(--eb-amber)] px-4 font-bold text-white hover:bg-amber-600",
+              "hover-lift h-10 border-0 bg-[var(--eb-amber)] px-4 font-bold text-white hover:bg-amber-600",
             )}
           >
             Learner login
@@ -68,7 +70,7 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent side="right" className="w-[min(100%,22rem)] overflow-y-auto">
             <SheetHeader>
-              <SheetTitle className="text-left">{brand.name}</SheetTitle>
+              <SheetTitle className="text-left font-heading">{brand.name}</SheetTitle>
             </SheetHeader>
 
             <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile">
@@ -97,7 +99,7 @@ export function SiteHeader() {
                 <Link
                   key={portal.href}
                   href={portal.href}
-                  className="block rounded-xl border border-slate-200 px-3 py-3 hover:bg-orange-50"
+                  className="hover-lift block rounded-xl border border-slate-200 px-3 py-3 hover:border-amber-200 hover:bg-orange-50"
                 >
                   <span className="block text-sm font-bold text-[var(--eb-navy)]">
                     {portal.title}

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { brand } from "@/config/brand";
-import { Section, SectionHeading } from "@/components/marketing/section";
+import { PageHero } from "@/components/marketing/page-hero";
+import { Reveal } from "@/components/marketing/reveal";
+import { Section } from "@/components/marketing/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -12,61 +14,62 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
-      <section className="border-b border-slate-200 bg-gradient-to-br from-slate-50 via-white to-teal-50/40">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <p className="text-sm font-semibold tracking-wide text-[var(--eb-teal)] uppercase">
-            About us
-          </p>
-          <h1 className="mt-3 max-w-3xl font-heading text-4xl font-semibold tracking-tight text-[var(--eb-navy)] sm:text-5xl">
-            Professional training built for the UK workforce
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-            {brand.name} is a digital learning platform by {brand.parentCompany}, created to
-            help individuals and organisations develop practical workplace skills through
-            structured online training.
-          </p>
-        </div>
-      </section>
+    <div className="pft-page-enter">
+      <PageHero
+        tone="navy"
+        eyebrow="About us"
+        title="Professional training built for the UK workforce"
+        description={`${brand.name} is a digital learning platform by ${brand.parentCompany}, created to help individuals and organisations develop practical workplace skills through structured online training.`}
+        ctas={[
+          { href: "/contact", label: "Contact the team" },
+          { href: "/company", label: "Company information", variant: "secondary" },
+        ]}
+      />
 
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              title="Our story"
-              description={`${brand.shortName} exists to make high-quality professional training accessible, measurable, and ready for modern teams.`}
-            />
-            <p className="text-sm leading-relaxed text-slate-600">
-              From individual learners building career confidence to UK businesses managing
-              employee development at scale, the platform brings courses, assessments,
-              certificates, and reporting together in one place.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-            <h2 className="font-heading text-xl font-semibold text-[var(--eb-navy)]">
-              Parent company
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              {brand.parentCompany} owns and operates {brand.name}. Product areas include the
-              Course Catalogue, Learner Portal, Trainer Studio, Employer Portal, Admin Console,
-              and Certificates & CPD Records. See{" "}
-              <Link href="/company" className="font-bold text-[var(--eb-sky)] underline">
-                Company information
-              </Link>{" "}
-              for legal disclosures.
-            </p>
-            <p className="mt-4 text-sm font-medium text-[var(--eb-royal)]">{brand.poweredBy}</p>
-          </div>
-        </div>
-        <div className="mt-10">
-          <Link
-            href="/contact"
-            className={cn(buttonVariants(), "bg-[var(--eb-navy)] hover:bg-[var(--eb-royal)]")}
-          >
-            Contact the team
-          </Link>
+      <Section tone="mist">
+        <div className="grid gap-8 lg:grid-cols-2">
+          <Reveal>
+            <div className="rounded-[1.75rem] border border-slate-200/80 bg-white p-8 shadow-[0_24px_60px_-40px_rgba(26,54,93,0.35)]">
+              <p className="text-xs font-bold tracking-[0.18em] text-[var(--eb-amber)] uppercase">
+                Our story
+              </p>
+              <h2 className="mt-3 font-heading text-2xl font-bold text-[var(--eb-navy)]">
+                Accessible, measurable training for modern teams
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
+                From individual learners building career confidence to UK businesses managing
+                employee development at scale, the platform brings courses, assessments,
+                certificates, and reporting together in one place.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delayMs={100}>
+            <div className="rounded-[1.75rem] border border-slate-200/80 bg-[linear-gradient(160deg,#ffffff_0%,#fff7ed_100%)] p-8 shadow-[0_24px_60px_-40px_rgba(26,54,93,0.35)]">
+              <p className="text-xs font-bold tracking-[0.18em] text-[var(--eb-amber)] uppercase">
+                Parent company
+              </p>
+              <h2 className="mt-3 font-heading text-2xl font-bold text-[var(--eb-navy)]">
+                {brand.parentCompany}
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
+                {brand.parentCompany} owns and operates {brand.name}. Product areas include the
+                Course Catalogue, Learner Portal, Trainer Studio, Employer Portal, Admin Console,
+                and Certificates & CPD Records.
+              </p>
+              <p className="mt-5 text-sm font-semibold text-[var(--eb-royal)]">{brand.poweredBy}</p>
+              <Link
+                href="/company"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "mt-6 border-[var(--eb-navy)] font-bold text-[var(--eb-navy)]",
+                )}
+              >
+                View company disclosures
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </Section>
-    </>
+    </div>
   );
 }

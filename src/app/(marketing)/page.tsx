@@ -1,7 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import { brand } from "@/config/brand";
 import { getPopularCourses } from "@/data/pft-courses";
+import { PageHero } from "@/components/marketing/page-hero";
+import { Reveal } from "@/components/marketing/reveal";
+import { Section } from "@/components/marketing/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -9,114 +11,164 @@ export default function HomePage() {
   const popular = getPopularCourses().slice(0, 4);
 
   return (
-    <>
-      <section className="border-b border-slate-200 bg-[var(--eb-navy)] text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
-          <div>
-            <Image
-              src={brand.logoSrc}
-              alt={`${brand.name} logo`}
-              width={88}
-              height={88}
-              className="mb-6 size-20 rounded-full object-cover ring-4 ring-white/30"
-              priority
-            />
-            <p className="text-sm font-bold tracking-wide text-amber-300 uppercase">
-              {brand.legalName}
-            </p>
-            <h1 className="mt-3 font-heading text-4xl leading-tight sm:text-5xl">
-              {brand.name}
-            </h1>
-            <p className="mt-3 text-lg text-white/90">{brand.tagline}</p>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85">
-              {brand.heroSubheadline}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/courses"
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "border-0 bg-[var(--eb-amber)] text-lg font-bold text-white hover:bg-amber-600",
-                )}
-              >
-                Browse CPD courses
-              </Link>
-              <Link
-                href="/login"
-                className={cn(
-                  buttonVariants({ size: "lg", variant: "outline" }),
-                  "border-white/50 bg-transparent text-lg font-bold text-white hover:bg-white/10",
-                )}
-              >
-                Learner login
-              </Link>
+    <div className="pft-page-enter">
+      <PageHero
+        fullBleed
+        showBrandMark
+        tone="navy"
+        title={
+          <>
+            Skills for employment.
+            <span className="mt-2 block text-amber-300">Training that opens doors.</span>
+          </>
+        }
+        description={brand.heroSubheadline}
+        ctas={[
+          { href: "/courses", label: "Browse CPD courses" },
+          { href: "/login", label: "Learner login", variant: "secondary" },
+          { href: "/cpd-certificates", label: "What certificates mean", variant: "ghost" },
+        ]}
+      >
+        <div className="w-full max-w-md rounded-[1.75rem] border border-white/15 bg-white/10 p-6 shadow-2xl shadow-slate-950/30 backdrop-blur-md sm:p-7">
+          <p className="text-xs font-bold tracking-[0.18em] text-amber-300 uppercase">
+            Built for Greater Manchester
+          </p>
+          <ul className="mt-5 space-y-4 text-base text-white/90">
+            {[
+              "Clear CPD hours & points on every course",
+              "Skills for Care–aligned care topics (not Care Certificate award)",
+              "SCORM uploads from partner suppliers",
+              "Accessible, low eye-strain learner experience",
+            ].map((item) => (
+              <li key={item} className="flex gap-3">
+                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-amber-300" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </PageHero>
+
+      <Section tone="mist">
+        <Reveal>
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold tracking-[0.2em] text-[var(--eb-amber)] uppercase">
+                Featured learning
+              </p>
+              <h2 className="mt-3 font-heading text-3xl font-bold text-[var(--eb-navy)] sm:text-4xl">
+                Featured CPD courses
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+                Employability, social care, childcare, mandatory compliance, and wellbeing —
+                ready for Jobcentre-referred learners and care-provider staff.
+              </p>
             </div>
-          </div>
-          <div className="rounded-3xl border border-white/15 bg-gradient-to-br from-white/15 to-white/5 p-6 backdrop-blur-sm">
-            <h2 className="font-heading text-2xl font-bold">Built for Greater Manchester</h2>
-            <ul className="mt-4 space-y-3 text-base text-white/90">
-              <li>Clear CPD hours & points on every course</li>
-              <li>Skills for Care–aligned care topics (not Care Certificate award)</li>
-              <li>SCORM uploads from partner course suppliers</li>
-              <li>Accessible, low eye-strain learner experience</li>
-            </ul>
             <Link
-              href="/cpd-certificates"
-              className="mt-5 inline-block text-sm font-bold text-amber-300 underline underline-offset-2 hover:text-amber-200"
+              href="/courses"
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "hover-lift border-[var(--eb-navy)] font-bold text-[var(--eb-navy)]",
+              )}
             >
-              What our certificates mean
+              View full catalogue
             </Link>
           </div>
-        </div>
-      </section>
+        </Reveal>
 
-      <section className="relative overflow-hidden border-b border-slate-200 bg-[linear-gradient(180deg,#f7f9fc_0%,#ffffff_55%,#fff7ed_100%)]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 className="font-heading text-3xl font-bold text-[var(--eb-navy)]">
-            Featured CPD courses
-          </h2>
-          <p className="mt-3 max-w-2xl text-base text-slate-600">
-            Employability, social care, childcare, mandatory compliance, and wellbeing — ready for
-            Jobcentre-referred learners and care-provider staff. Each course lists indicative CPD
-            hours and points.
-          </p>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {popular.map((course) => (
-              <article
-                key={course.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[var(--eb-amber)]/40 hover:shadow-md"
-              >
+        <div className="grid gap-5 md:grid-cols-2">
+          {popular.map((course, index) => (
+            <Reveal key={course.id} delayMs={index * 80}>
+              <article className="hover-lift group h-full rounded-[1.5rem] border border-slate-200/80 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(26,54,93,0.35)]">
                 <div className="flex flex-wrap gap-2">
                   {course.accreditation.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[var(--eb-amber)]"
+                      className="rounded-full bg-orange-50 px-2.5 py-1 text-[11px] font-bold tracking-wide text-[var(--eb-amber)] uppercase"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <h3 className="mt-3 font-heading text-xl font-bold text-[var(--eb-navy)]">
+                <h3 className="mt-4 font-heading text-2xl font-bold text-[var(--eb-navy)] transition group-hover:text-[var(--eb-sky)]">
                   {course.title}
                 </h3>
-                <p className="mt-2 text-base text-slate-600">{course.shortDescription}</p>
-                <p className="mt-3 text-xs font-bold tracking-wide text-slate-500 uppercase">
+                <p className="mt-3 text-base leading-relaxed text-slate-600">
+                  {course.shortDescription}
+                </p>
+                <p className="mt-4 text-xs font-bold tracking-[0.14em] text-slate-500 uppercase">
                   {course.durationHours} CPD hours · {course.durationHours} CPD points
                 </p>
                 <Link
                   href={`/courses/${course.slug}`}
                   className={cn(
                     buttonVariants(),
-                    "mt-4 border-0 bg-[var(--eb-amber)] font-bold text-white hover:bg-amber-600",
+                    "mt-5 border-0 bg-[var(--eb-amber)] font-bold text-white hover:bg-amber-600",
                   )}
                 >
                   View course
                 </Link>
               </article>
-            ))}
-          </div>
+            </Reveal>
+          ))}
         </div>
-      </section>
-    </>
+      </Section>
+
+      <Section tone="contrast" className="overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
+          <div className="pft-mesh absolute inset-0" />
+        </div>
+        <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <Reveal>
+            <p className="text-xs font-bold tracking-[0.2em] text-amber-300 uppercase">
+              For employers
+            </p>
+            <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
+              Train teams with clear progress and CPD records
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+              Invite staff, assign programmes, and monitor completion from the Employer Portal —
+              with certificates that state exactly what they do and do not prove.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/corporate"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "hover-lift border-0 bg-[var(--eb-amber)] font-bold text-white hover:bg-amber-600",
+                )}
+              >
+                Explore employer training
+              </Link>
+              <Link
+                href="/contact"
+                className={cn(
+                  buttonVariants({ size: "lg", variant: "outline" }),
+                  "border-white/40 bg-transparent font-bold text-white hover:bg-white/10",
+                )}
+              >
+                Talk to us
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal delayMs={120}>
+            <div className="rounded-[1.75rem] border border-white/15 bg-white/10 p-6 backdrop-blur-md">
+              <ul className="space-y-4 text-white/90">
+                {[
+                  "Bulk invitations and assigned programmes",
+                  "Completion tracking for care providers",
+                  "CPD-aware certificate language for audits",
+                ].map((item) => (
+                  <li key={item} className="flex gap-3 border-b border-white/10 pb-4 last:border-0 last:pb-0">
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-amber-300" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+    </div>
   );
 }

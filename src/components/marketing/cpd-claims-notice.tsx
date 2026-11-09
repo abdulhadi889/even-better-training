@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { cpdClaims } from "@/lib/legal/disclaimers";
+import { cpdClaims, formatCpdLabel } from "@/lib/legal/disclaimers";
 import type { Course } from "@/types/course";
-import { formatCpdLabel } from "@/lib/legal/disclaimers";
 import { cn } from "@/lib/utils";
 
 export function CpdClaimsNotice({
@@ -22,7 +21,7 @@ export function CpdClaimsNotice({
   return (
     <aside
       className={cn(
-        "rounded-2xl border border-[#c6d4e8] bg-[#f0f5fb] p-5 text-sm leading-relaxed text-[var(--eb-navy)]",
+        "rounded-[1.5rem] border border-[#c6d4e8] bg-[linear-gradient(160deg,#f0f5fb_0%,#ffffff_70%)] p-5 text-sm leading-relaxed text-[var(--eb-navy)] shadow-[0_18px_40px_-30px_rgba(26,54,93,0.35)]",
         className,
       )}
       aria-label="Certificate and CPD claims"
@@ -73,7 +72,7 @@ export function CpdMetaChips({
   course: Pick<Course, "durationHours" | "lessons" | "instructor" | "difficulty">;
 }) {
   return (
-    <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <dl className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <MetaChip label="CPD hours" value={`${course.durationHours} (indicative)`} />
       <MetaChip label="CPD points" value={`${course.durationHours} (1:1 convention)`} />
       <MetaChip label="Lessons" value={String(course.lessons)} />
@@ -84,8 +83,8 @@ export function CpdMetaChips({
 
 function MetaChip({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-      <dt className="text-xs font-bold tracking-wide text-slate-500 uppercase">{label}</dt>
+    <div className="rounded-2xl border border-slate-200 bg-slate-50/90 px-4 py-3">
+      <dt className="text-[11px] font-bold tracking-[0.14em] text-slate-500 uppercase">{label}</dt>
       <dd className="mt-1 text-sm font-bold text-[var(--eb-navy)]">{value}</dd>
     </div>
   );

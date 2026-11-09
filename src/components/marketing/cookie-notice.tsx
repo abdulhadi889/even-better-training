@@ -32,11 +32,6 @@ function writePrefs(analytics: boolean) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
 }
 
-/**
- * PECR-oriented banner: essential cookies only by default.
- * Non-essential (e.g. analytics) stay off until Accept.
- * No analytics scripts are loaded in this scaffold — prefs are stored for future use.
- */
 export function CookieNotice() {
   const [open, setOpen] = useState(false);
 
@@ -53,7 +48,7 @@ export function CookieNotice() {
       aria-label="Cookie preferences"
       className="fixed inset-x-0 bottom-0 z-[60] p-4 sm:p-6"
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/10 sm:flex-row sm:items-end sm:gap-6">
+      <div className="mx-auto flex max-w-3xl flex-col gap-4 rounded-[1.5rem] border border-slate-200/80 bg-white/95 p-5 shadow-2xl shadow-slate-900/15 backdrop-blur-md sm:flex-row sm:items-end sm:gap-6">
         <div className="flex-1">
           <p className="font-heading text-base font-bold text-[var(--eb-navy)]">Cookies</p>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -86,7 +81,7 @@ export function CookieNotice() {
             type="button"
             className={cn(
               buttonVariants(),
-              "border-0 bg-[var(--eb-navy)] font-bold text-white hover:bg-[#234876]",
+              "hover-lift border-0 bg-[var(--eb-navy)] font-bold text-white hover:bg-[#234876]",
             )}
             onClick={() => {
               writePrefs(true);

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
-import { Section, SectionHeading } from "@/components/marketing/section";
+import { PageHero } from "@/components/marketing/page-hero";
+import { Reveal } from "@/components/marketing/reveal";
+import { Section } from "@/components/marketing/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -21,47 +23,52 @@ const features = [
 
 export default function CorporatePage() {
   return (
-    <>
-      <section className="border-b border-slate-200 bg-[var(--eb-navy)] text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <p className="text-sm font-semibold tracking-wide text-teal-300 uppercase">
-            Employer Portal
-          </p>
-          <h1 className="mt-3 max-w-3xl font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-            Corporate training for UK organisations
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
-            Purchase training for your employees, invite your team, assign courses, and monitor
-            progress from one dashboard.
-          </p>
+    <div className="pft-page-enter">
+      <PageHero
+        tone="amber"
+        eyebrow="Employer Portal"
+        title="Corporate training for UK organisations"
+        description="Purchase training for your employees, invite your team, assign courses, and monitor progress from one dashboard."
+        ctas={[
+          { href: "/contact", label: "Talk to sales" },
+          { href: "/pricing", label: "View pricing", variant: "secondary" },
+        ]}
+      />
+
+      <Section tone="mist">
+        <Reveal>
+          <div className="mb-10 max-w-2xl">
+            <h2 className="font-heading text-3xl font-bold text-[var(--eb-navy)]">
+              Built for company administrators
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+              Example: a UK company purchases a 50-user package, invites employees, assigns
+              courses, and tracks completion in one place.
+            </p>
+          </div>
+        </Reveal>
+        <div className="grid gap-4 md:grid-cols-2">
+          {features.map((feature, index) => (
+            <Reveal key={feature} delayMs={index * 50}>
+              <div className="hover-lift flex gap-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[var(--eb-teal)]" />
+                <p className="text-base font-medium text-[var(--eb-navy)]">{feature}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <div className="mt-10">
           <Link
             href="/contact"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "mt-8 bg-white text-[var(--eb-navy)] hover:bg-teal-50",
+              "hover-lift border-0 bg-[var(--eb-navy)] font-bold text-white hover:bg-[#234876]",
             )}
           >
-            Request a business package
+            Request an employer demo
           </Link>
         </div>
-      </section>
-      <Section>
-        <SectionHeading
-          title="Built for company administrators"
-          description="Example: a UK company purchases a 50-user package, invites employees, assigns courses, and tracks completion in one place."
-        />
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {features.map((feature) => (
-            <li
-              key={feature}
-              className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-            >
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[var(--eb-teal)]" />
-              <span className="text-sm text-slate-700">{feature}</span>
-            </li>
-          ))}
-        </ul>
       </Section>
-    </>
+    </div>
   );
 }

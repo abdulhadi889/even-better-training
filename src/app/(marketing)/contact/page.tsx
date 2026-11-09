@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { brand } from "@/config/brand";
 import { ContactForm } from "@/components/marketing/contact-form";
-import { Section, SectionHeading } from "@/components/marketing/section";
+import { PageHero } from "@/components/marketing/page-hero";
+import { Reveal } from "@/components/marketing/reveal";
+import { Section } from "@/components/marketing/section";
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -10,29 +12,45 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <Section>
-      <SectionHeading
+    <div className="pft-page-enter">
+      <PageHero
+        tone="navy"
         eyebrow="Contact"
         title="How can we help?"
         description={`Reach the ${brand.shortName} team for course questions, corporate packages, or platform support.`}
       />
-      <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
-        <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-600">
-          <p>
-            <span className="font-semibold text-[var(--eb-navy)]">Email:</span>{" "}
-            {brand.contactEmail}
-          </p>
-          <p className="mt-3">
-            <span className="font-semibold text-[var(--eb-navy)]">Support:</span>{" "}
-            {brand.supportEmail}
-          </p>
-          <p className="mt-3">
-            <span className="font-semibold text-[var(--eb-navy)]">Location:</span> {brand.address}
-          </p>
-          <p className="mt-6 text-xs leading-relaxed text-slate-500">{brand.poweredBy}</p>
-        </aside>
-        <ContactForm />
-      </div>
-    </Section>
+
+      <Section tone="mist" className="pt-10 sm:pt-12">
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <Reveal>
+            <aside className="rounded-[1.75rem] border border-slate-200/80 bg-white p-6 shadow-[0_24px_60px_-42px_rgba(26,54,93,0.35)] sm:p-8">
+              <p className="text-xs font-bold tracking-[0.18em] text-[var(--eb-amber)] uppercase">
+                Direct contacts
+              </p>
+              <dl className="mt-6 space-y-5 text-sm">
+                <div>
+                  <dt className="font-bold text-[var(--eb-navy)]">Email</dt>
+                  <dd className="mt-1 text-slate-600">{brand.contactEmail}</dd>
+                </div>
+                <div>
+                  <dt className="font-bold text-[var(--eb-navy)]">Support</dt>
+                  <dd className="mt-1 text-slate-600">{brand.supportEmail}</dd>
+                </div>
+                <div>
+                  <dt className="font-bold text-[var(--eb-navy)]">Location</dt>
+                  <dd className="mt-1 text-slate-600">{brand.address}</dd>
+                </div>
+              </dl>
+              <p className="mt-8 text-xs leading-relaxed text-slate-500">{brand.poweredBy}</p>
+            </aside>
+          </Reveal>
+          <Reveal delayMs={100}>
+            <div className="rounded-[1.75rem] border border-slate-200/80 bg-white p-6 shadow-[0_24px_60px_-42px_rgba(26,54,93,0.35)] sm:p-8">
+              <ContactForm />
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+    </div>
   );
 }
