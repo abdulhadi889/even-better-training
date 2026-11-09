@@ -78,15 +78,17 @@ export function GsapProvider({ children }: { children: React.ReactNode }) {
       });
 
       gsap.utils.toArray<HTMLElement>("[data-animate='hero']").forEach((el) => {
+        // Enhance only — keep content readable if GSAP is delayed/blocked
         gsap.fromTo(
           el,
-          { autoAlpha: 0, y: 28 },
+          { y: 22, autoAlpha: 0.35 },
           {
-            autoAlpha: 1,
             y: 0,
-            duration: 1.1,
+            autoAlpha: 1,
+            duration: 1.05,
             delay: Number(el.dataset.delay || 0),
             ease: "power3.out",
+            clearProps: "transform",
           },
         );
       });
