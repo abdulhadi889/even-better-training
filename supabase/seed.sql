@@ -1,0 +1,2 @@
+-- Seed data will be added from Phase 2 onwards.
+-- Example: insert system roles into public.roles

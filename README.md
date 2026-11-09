@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Evenbetters Academy
 
-## Getting Started
+UK online training and Learning Management System by **Even Better Services**.
 
-First, run the development server:
+**Evenbetters Academy — Learn Better. Grow Further.**  
+Powered by Even Better Services.
+
+## Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS + shadcn/ui
+- Supabase (PostgreSQL, Auth, Storage) — wired from Phase 2
+- Stripe, Mux, Resend — later phases
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local
+# Fill Supabase keys — see docs/supabase-setup.md
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Phase 2 auth is wired. Follow [docs/supabase-setup.md](docs/supabase-setup.md) to:
 
-## Learn More
+1. Create a Supabase project
+2. Add keys to `.env.local`
+3. Run the profiles/roles migration
+4. Configure Auth redirect URLs
 
-To learn more about Next.js, take a look at the following resources:
+## Status
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Phase 1 complete** — public website, branding, catalogue UI  
+**Phase 2 in progress** — Supabase clients, middleware, login/register/reset, profiles + roles migration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Still ahead: course CMS, Mux, Stripe, assessments, corporate/admin portals
 
-## Deploy on Vercel
+See [docs/roadmap.md](docs/roadmap.md).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npm run lint` | ESLint |
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Database plan](docs/database.md)
+- [API plan](docs/api.md)
+- [Deployment](docs/deployment.md)
+- [Roadmap](docs/roadmap.md)
