@@ -5,7 +5,7 @@ import { Section } from "@/components/marketing/section";
 export const metadata: Metadata = {
   title: "Course catalogue",
   description:
-    "CPD-accredited employability, social care, childcare, and compliance courses from Positive Futures Training.",
+    "Employability, social care, childcare, and compliance courses with clear CPD hours from Positive Futures Training.",
 };
 
 export default function CoursesPage() {
@@ -14,10 +14,15 @@ export default function CoursesPage() {
       <nav className="mb-4 text-sm text-slate-500" aria-label="Breadcrumb">
         Home › Course Catalogue
       </nav>
-      <h1 className="font-heading text-3xl text-[var(--eb-navy)]">Course Catalogue</h1>
+      <h1 className="font-heading text-3xl font-bold text-[var(--eb-navy)]">Course Catalogue</h1>
       <p className="mt-3 max-w-3xl text-base text-slate-600">
-        Browse CPD-accredited and Skills for Care aligned training for unemployed adults,
-        care-sector workers, Jobcentre-referred learners, and local care-provider staff.
+        Browse employability, social care, childcare, mandatory compliance, and wellbeing
+        courses for unemployed adults, care-sector workers, Jobcentre-referred learners, and
+        local care-provider staff. Every course lists indicative CPD hours and points — see{" "}
+        <a href="/cpd-certificates" className="font-bold text-[var(--eb-sky)] underline">
+          CPD &amp; certificates
+        </a>
+        .
       </p>
       <div className="mt-8">
         <CatalogueFilters />

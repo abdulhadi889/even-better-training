@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Evenbetters subscription plans and course purchase options.",
+  description: "Positive Futures subscription plans and course purchase options.",
 };
 
 export default function PricingPage() {

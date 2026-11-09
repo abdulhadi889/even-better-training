@@ -5,7 +5,7 @@ import { Section, SectionHeading } from "@/components/marketing/section";
 
 export const metadata: Metadata = {
   title: "Contact us",
-  description: "Contact Evenbetters Academy support and sales.",
+  description: `Contact ${brand.name} support and sales.`,
 };
 
 export default function ContactPage() {
@@ -14,7 +14,7 @@ export default function ContactPage() {
       <SectionHeading
         eyebrow="Contact"
         title="How can we help?"
-        description="Reach the Evenbetters team for course questions, corporate packages, or platform support."
+        description={`Reach the ${brand.shortName} team for course questions, corporate packages, or platform support.`}
       />
       <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
         <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-600">

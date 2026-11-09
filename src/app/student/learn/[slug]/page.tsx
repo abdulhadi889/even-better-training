@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, PlayCircle } from "lucide-react";
 import { LearnerShell } from "@/components/dashboard/learner-shell";
-import { brand } from "@/config/brand";
+import { CpdClaimsNotice } from "@/components/marketing/cpd-claims-notice";
+import { formatCpdLabel } from "@/lib/legal/disclaimers";
 import { getCourseBySlug } from "@/data/pft-courses";
 import { requirePortalAccess } from "@/lib/portal-access";
 import { buttonVariants } from "@/components/ui/button";
@@ -128,12 +129,13 @@ export default async function LearnCoursePage({
       </section>
 
       {complete ? (
-        <section className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
-          <h2 className="font-heading text-xl text-[var(--eb-completed)]">
+        <section className="mt-8 space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
+          <h2 className="font-heading text-xl font-bold text-[var(--eb-completed)]">
             You have finished this course
           </h2>
-          <p className="mt-2 text-base text-emerald-900">{brand.certificateDisclaimer}</p>
-          <div className="mt-5 flex flex-wrap gap-3">
+          <p className="text-base font-bold text-emerald-950">{formatCpdLabel(course)}</p>
+          <CpdClaimsNotice course={course} compact />
+          <div className="flex flex-wrap gap-3">
             <Link
               href="/student/certificates"
               className={cn(

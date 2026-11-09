@@ -47,9 +47,13 @@ export default function AboutPage() {
               Parent company
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              {brand.parentCompany} owns and operates {brand.name}. Every product module
-              follows the Evenbetters naming convention — Academy, Learn, Courses, Pro,
-              Business, Certificates, Admin, and Instructor.
+              {brand.parentCompany} owns and operates {brand.name}. Product areas include the
+              Course Catalogue, Learner Portal, Trainer Studio, Employer Portal, Admin Console,
+              and Certificates & CPD Records. See{" "}
+              <Link href="/company" className="font-bold text-[var(--eb-sky)] underline">
+                Company information
+              </Link>{" "}
+              for legal disclosures.
             </p>
             <p className="mt-4 text-sm font-medium text-[var(--eb-royal)]">{brand.poweredBy}</p>
           </div>

@@ -4,14 +4,14 @@ import { InstructorApplicationForm } from "@/components/marketing/instructor-app
 
 export const metadata: Metadata = {
   title: "Become an instructor",
-  description: "Apply to teach with Evenbetters Instructor.",
+  description: "Apply to teach with Trainer Studio.",
 };
 
 export default function BecomeInstructorPage() {
   return (
     <Section>
       <SectionHeading
-        eyebrow="Evenbetters Instructor"
+        eyebrow="Trainer Studio"
         title="Share your expertise with UK learners"
         description="Apply to become an instructor. Admin approval is required before courses can be published."
       />

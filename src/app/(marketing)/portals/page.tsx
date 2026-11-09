@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GraduationCap, Shield, UserRound } from "lucide-react";
-import { loginPortals } from "@/config/brand";
+import { brand, loginPortals } from "@/config/brand";
 import { Section, SectionHeading } from "@/components/marketing/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Login portals",
-  description: "Student, trainer, and admin login for Evenbetters Academy.",
+  description: `Learner, trainer, and admin login for ${brand.name}.`,
 };
 
 const icons = {
@@ -22,8 +22,8 @@ export default function PortalsPage() {
     <Section className="bg-gradient-to-b from-sky-50 via-white to-amber-50/40">
       <SectionHeading
         eyebrow="Access"
-        title="Sign in to Evenbetters Academy"
-        description="Pick the portal that matches your role — student, trainer, or administrator."
+        title={`Sign in to ${brand.name}`}
+        description="Pick the portal that matches your role — learner, trainer, or administrator."
         align="center"
       />
       <div className="grid gap-5 md:grid-cols-3">

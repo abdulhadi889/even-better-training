@@ -5,7 +5,7 @@ import { Section, SectionHeading } from "@/components/marketing/section";
 
 export const metadata: Metadata = {
   title: "Training categories",
-  description: "Browse Evenbetters training by industry and skill area.",
+  description: "Browse Positive Futures training by industry and skill area.",
 };
 
 export default function CategoriesPage() {

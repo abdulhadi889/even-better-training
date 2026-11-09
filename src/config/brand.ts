@@ -6,19 +6,24 @@ export const brand = {
   tagline: "Building brighter futures through skills & employment",
   heroHeadline: "Skills for employment. Training that opens doors.",
   heroSubheadline:
-    "CPD-accredited e-learning for employability, social care, and childcare — built for Greater Manchester learners and care providers.",
+    "E-learning for employability, social care, and childcare — built for Greater Manchester learners and care providers, with clear CPD hour records and completion certificates.",
   parentCompany: "Positive Futures Training LTD",
   poweredBy: "Positive Futures Training — Improving skills for employment.",
   description:
-    "A mobile-first LMS for Positive Futures Training CIC hosting licensed e-learning, progress tracking, and CPD-style completion certificates for employability and care-sector learners.",
+    "A mobile-first LMS for Positive Futures Training hosting licensed e-learning, progress tracking, and CPD-style completion certificates for employability and care-sector learners.",
   supportEmail: "support@positivefuturestraining.co.uk",
   contactEmail: "hello@positivefuturestraining.co.uk",
   phone: "+44 (0)161 000 0000",
   address: "Greater Manchester, United Kingdom",
   region: "Greater Manchester",
+  /** Fill with the live Companies House number before production launch. */
+  companyNumber: "",
+  registeredIn: "Registered in England and Wales",
+  registeredOffice: "Greater Manchester, United Kingdom (full registered office to be confirmed)",
+  icoRegistration: "",
   logoSrc: "/logos/positive-futures-training.jpg",
   certificateDisclaimer:
-    "Certificates show training completion only — not a substitute for formal regulatory licensing for paid care roles.",
+    "Certificates show training completion and indicative CPD hours only. They are not Ofqual-regulated qualifications, do not confer a licence to practise, and are not a substitute for employer workplace assessment or formal regulatory licensing for paid care roles.",
   products: {
     academy: "Positive Futures Training",
     learn: "Learner Portal",
@@ -93,19 +98,36 @@ export const footerLinks = {
   learn: [
     { href: "/courses", label: "Course catalogue" },
     { href: "/categories", label: "Training areas" },
+    { href: "/cpd-certificates", label: "CPD & certificates" },
     { href: "/student/certificates", label: "Certificates & CPD" },
     { href: "/corporate", label: "For employers" },
+    { href: "/pricing", label: "Pricing" },
   ],
   company: [
     { href: "/about", label: "About us" },
+    { href: "/company", label: "Company information" },
     { href: "/contact", label: "Contact" },
     { href: "/faqs", label: "Support & FAQ" },
     { href: "/portals", label: "Login portals" },
+    { href: "/become-instructor", label: "Become a trainer" },
   ],
   legal: [
     { href: "/privacy", label: "Privacy policy" },
-    { href: "/terms", label: "Terms & conditions" },
-    { href: "/privacy", label: "Safeguarding statement" },
-    { href: "/refunds", label: "Refund policy" },
+    { href: "/cookies", label: "Cookie policy" },
+    { href: "/terms", label: "Terms of use" },
+    { href: "/refunds", label: "Refunds & cancellations" },
+    { href: "/accessibility", label: "Accessibility" },
+    { href: "/safeguarding", label: "Safeguarding statement" },
   ],
 } as const;
+
+export const policyNav = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/cookies", label: "Cookies" },
+  { href: "/terms", label: "Terms" },
+  { href: "/refunds", label: "Refunds" },
+  { href: "/accessibility", label: "Accessibility" },
+  { href: "/safeguarding", label: "Safeguarding" },
+  { href: "/company", label: "Company" },
+  { href: "/cpd-certificates", label: "CPD & certificates" },
+] as const;

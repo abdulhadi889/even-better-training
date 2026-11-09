@@ -44,11 +44,11 @@ export default async function BlogPostPage({ params }: { params: Params }) {
       <div className="prose prose-slate mt-8 max-w-3xl text-sm leading-relaxed text-slate-700">
         <p>{post.excerpt}</p>
         <p className="mt-4">
-          This article is part of the Evenbetters Academy resource library. Full CMS-managed
+          This article is part of the Positive Futures Training resource library. Full CMS-managed
           blog content will be editable from the admin panel in a later phase.
         </p>
         <p className="mt-4">
-          Evenbetters Academy provides professional training and completion certificates.
+          Positive Futures Training provides professional training and completion certificates.
           Unless a course explicitly states otherwise, certificates are not Ofqual-regulated
           qualifications.
         </p>

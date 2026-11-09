@@ -95,7 +95,7 @@ export async function signIn(
     if (message.toLowerCase().includes("invalid login credentials")) {
       return {
         error:
-          "Invalid login credentials. Use student@evenbetters.com / Student123!, trainer@evenbetters.com / Trainer123!, or admin@evenbetters.com / Admin123!. Also ensure Email login is enabled in Supabase Auth providers.",
+          "Invalid login credentials. Use student@positivefuturestraining.co.uk / Student123!, trainer@positivefuturestraining.co.uk / Trainer123!, or admin@positivefuturestraining.co.uk / Admin123!. Also ensure Email login is enabled in Supabase Auth providers.",
       };
     }
     return { error: message };

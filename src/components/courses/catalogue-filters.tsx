@@ -55,8 +55,13 @@ export function CatalogueFilters() {
                 </span>
               ))}
             </div>
-            <h2 className="mt-3 font-heading text-xl text-[var(--eb-navy)]">{course.title}</h2>
+            <h2 className="mt-3 font-heading text-xl font-bold text-[var(--eb-navy)]">
+              {course.title}
+            </h2>
             <p className="mt-2 text-base text-slate-600">{course.shortDescription}</p>
+            <p className="mt-3 text-xs font-bold tracking-wide text-slate-500 uppercase">
+              {course.durationHours} CPD hours · {course.durationHours} CPD points (indicative)
+            </p>
             <StatusLabel status={course.status ?? "not_started"} />
             <Link
               href={`/courses/${course.slug}`}
@@ -71,9 +76,26 @@ export function CatalogueFilters() {
         ))}
       </div>
 
-      <p className="mt-6 text-center text-sm text-slate-500">
-        Showing {visible.length} CPD / care training courses
-      </p>
+      {visible.length === 0 ? (
+        <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+          <p className="font-heading text-lg font-bold text-[var(--eb-navy)]">No courses in this area yet</p>
+          <p className="mt-2 text-sm text-slate-600">Try another training category or view the full catalogue.</p>
+          <button
+            type="button"
+            onClick={() => setFilter("all")}
+            className={cn(
+              buttonVariants(),
+              "mt-5 border-0 bg-[var(--eb-navy)] font-bold text-white hover:bg-[#234876]",
+            )}
+          >
+            Show all courses
+          </button>
+        </div>
+      ) : (
+        <p className="mt-6 text-center text-sm text-slate-500">
+          Showing {visible.length} CPD / care training courses
+        </p>
+      )}
     </div>
   );
 }

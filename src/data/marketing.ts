@@ -107,12 +107,22 @@ export const faqs = [
   {
     question: "Are Positive Futures certificates Ofqual-accredited?",
     answer:
-      "Unless a course explicitly states that it leads to a qualification from a recognised awarding organisation, certificates issued by Positive Futures Training are professional completion certificates confirming that you have completed the training. They are not automatically Ofqual-regulated qualifications.",
+      "No — unless a course page expressly says it leads to a qualification from an Ofqual-recognised awarding organisation. Certificates are professional completion records with indicative CPD hours/points. They are not RQF qualifications and do not confer a licence to practise. See /cpd-certificates.",
+  },
+  {
+    question: "How do CPD hours and points work?",
+    answer:
+      "Each course shows indicative CPD hours based on expected active learning time. We display CPD points on a 1 hour ≈ 1 CPD point convention. Your employer or professional body decides whether to accept them.",
+  },
+  {
+    question: "Does “Skills for Care Aligned” mean I get the Care Certificate?",
+    answer:
+      "No. That tag means topic alignment with common adult social care themes. The Care Certificate requires workplace assessment and employer sign-off; e-learning alone is not enough.",
   },
   {
     question: "Can I cancel my subscription?",
     answer:
-      "Yes. You can cancel recurring subscriptions from your account settings. Access continues until the end of the current billing period unless otherwise stated in your plan terms.",
+      "Yes. Cancel auto-renewal from account settings (when billing is live) or email support. Access usually continues to the end of the paid period. Consumers may also have a 14-day cooling-off right for distance contracts — see /refunds.",
   },
   {
     question: "Do you offer corporate training packages?",
@@ -127,12 +137,17 @@ export const faqs = [
   {
     question: "What payment methods do you accept?",
     answer:
-      "Payments are processed securely via Stripe, supporting UK debit and credit cards, with Apple Pay and Google Pay where available.",
+      "Payments will be processed securely via Stripe, supporting UK debit and credit cards, with Apple Pay and Google Pay where available. VAT treatment will be confirmed before paid launch.",
   },
   {
     question: "Is my data protected under UK GDPR?",
     answer:
-      "We design the platform with UK data protection requirements in mind, including privacy notices, access controls, and processes for data access and deletion requests. See our Privacy Policy for details.",
+      "Yes — we provide a UK GDPR privacy notice, cookie controls, and processes for access and deletion requests. See /privacy and /cookies.",
+  },
+  {
+    question: "How do I get an accessible copy of a course?",
+    answer:
+      "Email support@positivefuturestraining.co.uk with “Accessibility” in the subject line. See /accessibility for our Equality Act / WCAG intent statement.",
   },
 ];
 

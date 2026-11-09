@@ -10,7 +10,7 @@ import {
 
 export const metadata: Metadata = {
   title: "FAQs",
-  description: "Frequently asked questions about Evenbetters Academy.",
+  description: "Frequently asked questions about Positive Futures Training.",
 };
 
 export default function FaqsPage() {

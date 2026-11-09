@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Corporate training",
-  description: "Evenbetters Business — employee training, assignments, and reporting.",
+  description: "Employer Portal — employee training, assignments, and reporting.",
 };
 
 const features = [
@@ -25,7 +25,7 @@ export default function CorporatePage() {
       <section className="border-b border-slate-200 bg-[var(--eb-navy)] text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <p className="text-sm font-semibold tracking-wide text-teal-300 uppercase">
-            Evenbetters Business
+            Employer Portal
           </p>
           <h1 className="mt-3 max-w-3xl font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
             Corporate training for UK organisations

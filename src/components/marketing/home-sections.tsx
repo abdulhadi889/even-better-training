@@ -115,8 +115,8 @@ export function WhySection() {
   return (
     <Section>
       <SectionHeading
-        eyebrow="Why Evenbetters"
-        title="Why choose Evenbetters?"
+        eyebrow="Why Positive Futures"
+        title="Why choose Positive Futures?"
         description="A complete learning platform — not just a course catalogue."
       />
       <div className="grid gap-5 sm:grid-cols-2">
@@ -255,7 +255,7 @@ export function CorporateSection() {
       <div className="grid items-center gap-10 lg:grid-cols-2">
         <div>
           <p className="mb-2 text-sm font-bold tracking-wide text-amber-300 uppercase">
-            Evenbetters Business
+            Employer Portal
           </p>
           <h2 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
             Corporate training that scales with your teams
@@ -363,7 +363,7 @@ export function NewsletterSection() {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-white/90">
             Subscribe for new course launches, learning tips, and platform updates from
-            Evenbetters Academy.
+            Positive Futures Training.
           </p>
           <NewsletterForm />
           <p className="mt-3 text-xs text-white/80">

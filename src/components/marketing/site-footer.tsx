@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { brand, footerLinks } from "@/config/brand";
+import { companyDisclosureLines } from "@/lib/legal/disclaimers";
 
 export function SiteFooter() {
   return (
@@ -15,14 +16,10 @@ export function SiteFooter() {
               height={40}
               className="size-10 rounded-full object-cover ring-2 ring-white/40"
             />
-            <span className="font-heading text-lg font-bold text-white">
-              {brand.shortName}
-            </span>
+            <span className="font-heading text-lg font-bold text-white">{brand.shortName}</span>
           </Link>
           <p className="text-xs text-amber-300">{brand.tagline}</p>
-          <p className="max-w-xs text-sm leading-relaxed text-sky-100/90">
-            {brand.description}
-          </p>
+          <p className="max-w-xs text-sm leading-relaxed text-sky-100/90">{brand.description}</p>
           <p className="text-xs text-sky-200/80">{brand.poweredBy}</p>
         </div>
 
@@ -32,12 +29,20 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-sky-200/80 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>
-            © 2026 {brand.cicName}. All rights reserved.
-          </p>
-          <p>
-            {brand.contactEmail} · {brand.address}
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-6 text-xs leading-relaxed text-sky-200/80 sm:px-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <p>
+              © 2026 {brand.legalName}. Trading as {brand.name}.
+            </p>
+            <p>
+              {brand.contactEmail} · {brand.address}
+            </p>
+          </div>
+          <p className="max-w-4xl text-[11px] text-sky-200/70">
+            {companyDisclosureLines().join(" · ")} ·{" "}
+            <Link href="/company" className="underline hover:text-white">
+              Full company information
+            </Link>
           </p>
         </div>
       </div>
