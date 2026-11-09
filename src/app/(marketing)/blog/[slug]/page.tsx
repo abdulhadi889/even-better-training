@@ -31,7 +31,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   return (
     <div className="pft-page-enter">
       <PageHero
-        tone="mist"
+        scene="subtle"
         eyebrow={post.category}
         title={post.title}
         description={`${formatUkDate(post.date)} · ${post.author}`}
@@ -39,7 +39,10 @@ export default async function BlogPostPage({ params }: { params: Params }) {
       />
 
       <Section tone="mist" className="pt-4 sm:pt-6">
-        <article className="pft-surface-panel max-w-3xl space-y-5 rounded-[1.75rem] border border-slate-200/80 p-6 text-[15px] leading-relaxed text-slate-700 shadow-[0_30px_80px_-48px_rgba(26,54,93,0.4)] sm:p-10">
+        <article
+          data-animate="fade-up"
+          className="glass-panel max-w-3xl space-y-5 rounded-[1.75rem] p-6 text-[15px] leading-relaxed text-slate-300 sm:p-10"
+        >
           <p>{post.excerpt}</p>
           <p>
             This article is part of the Positive Futures Training resource library. Full
@@ -51,7 +54,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
             qualifications.
           </p>
           <p>
-            <Link href="/cpd-certificates" className="font-bold text-[var(--eb-sky)] underline">
+            <Link href="/cpd-certificates" className="font-bold text-amber-200 underline">
               Read CPD & certificate guidance
             </Link>
           </p>

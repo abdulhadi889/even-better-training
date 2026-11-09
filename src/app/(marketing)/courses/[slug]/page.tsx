@@ -5,7 +5,6 @@ import { CheckCircle2 } from "lucide-react";
 import { getCourseBySlug, courses } from "@/data/pft-courses";
 import { CpdClaimsNotice, CpdMetaChips } from "@/components/marketing/cpd-claims-notice";
 import { PageHero } from "@/components/marketing/page-hero";
-import { Reveal } from "@/components/marketing/reveal";
 import { Section } from "@/components/marketing/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -41,7 +40,7 @@ export default async function CourseDetailPage({
   return (
     <div className="pft-page-enter">
       <PageHero
-        tone="navy"
+        scene="section"
         eyebrow={course.category}
         title={course.title}
         description={course.description}
@@ -55,7 +54,7 @@ export default async function CourseDetailPage({
           {course.accreditation.map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold tracking-wide text-amber-200 uppercase ring-1 ring-white/20"
+              className="rounded-full bg-white/5 px-3 py-1 text-xs font-bold tracking-wide text-amber-200 uppercase ring-1 ring-amber-400/30"
             >
               {tag}
             </span>
@@ -65,76 +64,72 @@ export default async function CourseDetailPage({
 
       <Section tone="mist" className="pt-10 sm:pt-12">
         <nav className="mb-6 text-sm text-slate-500" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[var(--eb-navy)]">
+          <Link href="/" className="hover:text-white">
             Home
           </Link>
           {" › "}
-          <Link href="/courses" className="hover:text-[var(--eb-navy)]">
+          <Link href="/courses" className="hover:text-white">
             Course Catalogue
           </Link>
           {" › "}
-          {course.title}
+          <span className="text-slate-300">{course.title}</span>
         </nav>
 
-        <Reveal>
-          <div className="rounded-[1.75rem] border border-slate-200/80 bg-white p-6 shadow-[0_30px_80px_-48px_rgba(26,54,93,0.4)] sm:p-8">
-            <CpdMetaChips course={course} />
+        <div data-animate="fade-up" className="glass-panel rounded-[1.75rem] p-6 sm:p-8">
+          <CpdMetaChips course={course} />
 
-            <h2 className="mt-10 font-heading text-xl font-bold text-[var(--eb-navy)]">
-              Learning aims
-            </h2>
-            <ul className="mt-4 space-y-3 text-base text-slate-700">
-              {course.learningAims.map((aim) => (
-                <li key={aim} className="flex gap-3">
-                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[var(--eb-completed)]" />
-                  {aim}
-                </li>
-              ))}
-            </ul>
+          <h2 className="mt-10 font-heading text-xl font-bold text-white">Learning aims</h2>
+          <ul className="mt-4 space-y-3 text-base text-slate-300">
+            {course.learningAims.map((aim) => (
+              <li key={aim} className="flex gap-3">
+                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-teal-300" />
+                {aim}
+              </li>
+            ))}
+          </ul>
 
-            <h2 className="mt-10 font-heading text-xl font-bold text-[var(--eb-navy)]">Modules</h2>
-            <ol className="mt-4 space-y-3">
-              {course.modules.map((module, index) => (
-                <li
-                  key={module.id}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-4"
-                >
-                  <p className="text-sm font-bold text-[var(--eb-navy)]">
-                    {index + 1}. {module.title}
-                  </p>
-                  <p className="mt-1 text-sm text-slate-600">
-                    {module.type} · {module.durationMin} min — {module.summary}
-                  </p>
-                </li>
-              ))}
-            </ol>
-
-            <div className="mt-8">
-              <CpdClaimsNotice course={course} />
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href={`/student/learn/${course.slug}`}
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "hover-lift border-0 bg-[var(--eb-amber)] text-lg font-bold text-white hover:bg-amber-600",
-                )}
+          <h2 className="mt-10 font-heading text-xl font-bold text-white">Modules</h2>
+          <ol className="mt-4 space-y-3">
+            {course.modules.map((module, index) => (
+              <li
+                key={module.id}
+                className="rounded-2xl border border-white/10 bg-white/5 px-4 py-4"
               >
-                Start / continue course
-              </Link>
-              <Link
-                href="/courses"
-                className={cn(
-                  buttonVariants({ size: "lg", variant: "outline" }),
-                  "border-[var(--eb-navy)] font-bold text-[var(--eb-navy)]",
-                )}
-              >
-                Back to catalogue
-              </Link>
-            </div>
+                <p className="text-sm font-bold text-white">
+                  {index + 1}. {module.title}
+                </p>
+                <p className="mt-1 text-sm text-slate-400">
+                  {module.type} · {module.durationMin} min — {module.summary}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-8">
+            <CpdClaimsNotice course={course} />
           </div>
-        </Reveal>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href={`/student/learn/${course.slug}`}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "hover-lift border-0 bg-[var(--eb-amber)] text-lg font-bold text-slate-950 hover:bg-amber-400",
+              )}
+            >
+              Start / continue course
+            </Link>
+            <Link
+              href="/courses"
+              className={cn(
+                buttonVariants({ size: "lg", variant: "outline" }),
+                "border-white/25 bg-white/5 font-bold text-white",
+              )}
+            >
+              Back to catalogue
+            </Link>
+          </div>
+        </div>
       </Section>
     </div>
   );

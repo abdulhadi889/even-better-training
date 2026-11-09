@@ -21,14 +21,14 @@ export function CpdClaimsNotice({
   return (
     <aside
       className={cn(
-        "rounded-[1.5rem] border border-[#c6d4e8] bg-[linear-gradient(160deg,#f0f5fb_0%,#ffffff_70%)] p-5 text-sm leading-relaxed text-[var(--eb-navy)] shadow-[0_18px_40px_-30px_rgba(26,54,93,0.35)]",
+        "glass-panel rounded-[1.5rem] p-5 text-sm leading-relaxed text-slate-300",
         className,
       )}
       aria-label="Certificate and CPD claims"
     >
-      <p className="font-heading text-base font-bold text-[var(--eb-navy)]">{cpdClaims.title}</p>
+      <p className="font-heading text-base font-bold text-white">{cpdClaims.title}</p>
       {course ? (
-        <p className="mt-2 font-bold text-[var(--eb-amber)]">{formatCpdLabel(course)}</p>
+        <p className="mt-2 font-bold text-amber-300">{formatCpdLabel(course)}</p>
       ) : null}
       <p className="mt-2">{cpdClaims.summary}</p>
       {!compact ? (
@@ -44,9 +44,9 @@ export function CpdClaimsNotice({
           ) : null}
         </>
       ) : (
-        <p className="mt-2 text-slate-700">
+        <p className="mt-2 text-slate-400">
           Not Ofqual-regulated unless expressly stated.{" "}
-          <Link href="/cpd-certificates" className="font-bold underline underline-offset-2">
+          <Link href="/cpd-certificates" className="font-bold text-amber-200 underline underline-offset-2">
             Read full CPD & certificate guidance
           </Link>
           .
@@ -56,7 +56,7 @@ export function CpdClaimsNotice({
         <p className="mt-4">
           <Link
             href="/cpd-certificates"
-            className="font-bold text-[var(--eb-sky)] underline underline-offset-2"
+            className="font-bold text-sky-300 underline underline-offset-2"
           >
             Full CPD & certificate guidance
           </Link>
@@ -83,9 +83,9 @@ export function CpdMetaChips({
 
 function MetaChip({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50/90 px-4 py-3">
-      <dt className="text-[11px] font-bold tracking-[0.14em] text-slate-500 uppercase">{label}</dt>
-      <dd className="mt-1 text-sm font-bold text-[var(--eb-navy)]">{value}</dd>
+    <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+      <dt className="text-[11px] font-bold tracking-[0.14em] text-slate-400 uppercase">{label}</dt>
+      <dd className="mt-1 text-sm font-bold text-white">{value}</dd>
     </div>
   );
 }

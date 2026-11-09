@@ -20,7 +20,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[color-mix(in_srgb,var(--eb-navy)_92%,black)] text-white backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05080f]/80 text-white backdrop-blur-xl">
       <div className="mx-auto flex h-[4.5rem] w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Logo light compact className="shrink-0" />
 
@@ -35,8 +35,8 @@ export function SiteHeader() {
                 className={cn(
                   "rounded-full px-3.5 py-2 text-sm font-semibold transition",
                   active
-                    ? "bg-[var(--eb-amber)] text-white shadow-lg shadow-amber-900/20"
-                    : "text-white/85 hover:bg-white/10 hover:text-white",
+                    ? "bg-[var(--eb-amber)] text-slate-950 shadow-lg shadow-amber-500/20"
+                    : "text-slate-200 hover:bg-white/10 hover:text-white",
                 )}
               >
                 {link.label}
@@ -51,7 +51,7 @@ export function SiteHeader() {
             href="/login"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "hover-lift h-10 border-0 bg-[var(--eb-amber)] px-4 font-bold text-white hover:bg-amber-600",
+              "hover-lift h-10 border-0 bg-[var(--eb-amber)] px-4 font-bold text-slate-950 hover:bg-amber-400",
             )}
           >
             Learner login
@@ -62,15 +62,18 @@ export function SiteHeader() {
           <SheetTrigger
             className={cn(
               buttonVariants({ variant: "outline", size: "icon" }),
-              "border-white/30 bg-transparent text-white lg:hidden",
+              "border-white/25 bg-white/5 text-white lg:hidden",
             )}
             aria-label="Open menu"
           >
             <Menu className="size-5" />
           </SheetTrigger>
-          <SheetContent side="right" className="w-[min(100%,22rem)] overflow-y-auto">
+          <SheetContent
+            side="right"
+            className="w-[min(100%,22rem)] overflow-y-auto border-white/10 bg-[#0b1220] text-slate-100"
+          >
             <SheetHeader>
-              <SheetTitle className="text-left font-heading">{brand.name}</SheetTitle>
+              <SheetTitle className="text-left font-heading text-white">{brand.name}</SheetTitle>
             </SheetHeader>
 
             <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile">
@@ -78,33 +81,31 @@ export function SiteHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-xl px-3 py-2.5 text-sm font-bold text-slate-800 hover:bg-orange-50"
+                  className="rounded-xl px-3 py-2.5 text-sm font-bold text-slate-100 hover:bg-white/10"
                 >
                   {link.label}
                 </Link>
               ))}
               <Link
                 href="/login"
-                className="rounded-xl px-3 py-2.5 text-sm font-bold text-slate-800 hover:bg-orange-50"
+                className="rounded-xl px-3 py-2.5 text-sm font-bold text-amber-300 hover:bg-white/10"
               >
                 Learner login
               </Link>
             </nav>
 
             <div className="mt-6 space-y-2">
-              <p className="px-1 text-xs font-bold tracking-wide text-slate-500 uppercase">
+              <p className="px-1 text-xs font-bold tracking-wide text-slate-400 uppercase">
                 Portals
               </p>
               {loginPortals.map((portal) => (
                 <Link
                   key={portal.href}
                   href={portal.href}
-                  className="hover-lift block rounded-xl border border-slate-200 px-3 py-3 hover:border-amber-200 hover:bg-orange-50"
+                  className="hover-lift block rounded-xl border border-white/10 bg-white/5 px-3 py-3 hover:border-amber-400/40"
                 >
-                  <span className="block text-sm font-bold text-[var(--eb-navy)]">
-                    {portal.title}
-                  </span>
-                  <span className="mt-0.5 block text-xs text-slate-500">{portal.description}</span>
+                  <span className="block text-sm font-bold text-white">{portal.title}</span>
+                  <span className="mt-0.5 block text-xs text-slate-400">{portal.description}</span>
                 </Link>
               ))}
             </div>

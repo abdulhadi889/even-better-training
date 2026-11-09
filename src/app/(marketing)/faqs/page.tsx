@@ -18,7 +18,7 @@ export default function FaqsPage() {
   return (
     <div className="pft-page-enter">
       <PageHero
-        tone="mist"
+        scene="subtle"
         eyebrow="Help"
         title="Frequently asked questions"
         description="Common questions about courses, subscriptions, certificates, and corporate training."
@@ -29,14 +29,17 @@ export default function FaqsPage() {
       />
 
       <Section tone="mist" className="pt-4 sm:pt-6">
-        <Accordion className="overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white px-4 shadow-[0_24px_60px_-42px_rgba(26,54,93,0.35)] sm:px-6">
+        <Accordion
+          data-animate="fade-up"
+          className="glass-panel overflow-hidden rounded-[1.75rem] px-4 sm:px-6"
+        >
           {faqs.map((faq) => (
-            <AccordionItem key={faq.question} value={faq.question}>
-              <AccordionTrigger className="font-heading text-left text-[var(--eb-navy)]">
+            <AccordionItem key={faq.question} value={faq.question} className="border-white/10">
+              <AccordionTrigger className="font-heading text-left text-white">
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent>
-                <p className="leading-relaxed text-slate-600">{faq.answer}</p>
+                <p className="leading-relaxed text-slate-400">{faq.answer}</p>
               </AccordionContent>
             </AccordionItem>
           ))}

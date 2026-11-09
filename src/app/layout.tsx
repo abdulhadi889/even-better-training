@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree, Sora } from "next/font/google";
 import { brand } from "@/config/brand";
+import { GsapProvider } from "@/components/motion/gsap-provider";
 import "./globals.css";
 
 const sora = Sora({
@@ -32,9 +33,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GB" className={`${sora.variable} ${figtree.variable} h-full`}>
+    <html lang="en-GB" className={`${sora.variable} ${figtree.variable} dark h-full`}>
       <body className={`${figtree.className} flex min-h-full flex-col antialiased`}>
-        {children}
+        <GsapProvider>{children}</GsapProvider>
       </body>
     </html>
   );

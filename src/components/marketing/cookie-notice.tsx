@@ -48,17 +48,17 @@ export function CookieNotice() {
       aria-label="Cookie preferences"
       className="fixed inset-x-0 bottom-0 z-[60] p-4 sm:p-6"
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-4 rounded-[1.5rem] border border-slate-200/80 bg-white/95 p-5 shadow-2xl shadow-slate-900/15 backdrop-blur-md sm:flex-row sm:items-end sm:gap-6">
+      <div className="glass-panel mx-auto flex max-w-3xl flex-col gap-4 rounded-[1.5rem] p-5 sm:flex-row sm:items-end sm:gap-6">
         <div className="flex-1">
-          <p className="font-heading text-base font-bold text-[var(--eb-navy)]">Cookies</p>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="font-heading text-base font-bold text-white">Cookies</p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">
             We use essential cookies to run secure login and remember your cookie choice. Optional
             analytics cookies stay off unless you accept them.{" "}
-            <Link href="/cookies" className="font-bold text-[var(--eb-sky)] underline">
+            <Link href="/cookies" className="font-bold text-amber-200 underline">
               Cookie policy
             </Link>
             {" · "}
-            <Link href="/privacy" className="font-bold text-[var(--eb-sky)] underline">
+            <Link href="/privacy" className="font-bold text-amber-200 underline">
               Privacy
             </Link>
           </p>
@@ -68,7 +68,7 @@ export function CookieNotice() {
             type="button"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "border-slate-300 font-bold text-[var(--eb-navy)]",
+              "border-white/25 bg-white/5 font-bold text-white",
             )}
             onClick={() => {
               writePrefs(false);
@@ -81,7 +81,7 @@ export function CookieNotice() {
             type="button"
             className={cn(
               buttonVariants(),
-              "hover-lift border-0 bg-[var(--eb-navy)] font-bold text-white hover:bg-[#234876]",
+              "hover-lift border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-amber-400",
             )}
             onClick={() => {
               writePrefs(true);

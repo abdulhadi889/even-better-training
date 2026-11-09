@@ -57,7 +57,7 @@ export default function CpdCertificatesPage() {
           href="/courses"
           className={cn(
             buttonVariants({ size: "lg" }),
-            "border-0 bg-[var(--eb-amber)] font-bold text-white hover:bg-amber-600",
+            "border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-amber-400",
           )}
         >
           Browse courses
@@ -66,7 +66,7 @@ export default function CpdCertificatesPage() {
           href="/verify"
           className={cn(
             buttonVariants({ size: "lg", variant: "outline" }),
-            "border-[var(--eb-navy)] font-bold text-[var(--eb-navy)]",
+            "border-white/25 bg-white/5 font-bold text-white",
           )}
         >
           Verify a certificate

@@ -22,14 +22,14 @@ export default function CompanyPage() {
         (Names and Trading Disclosures) Regulations 2015, companies must state their registered
         name and certain particulars on websites.
       </p>
-      <ul className="mt-4 space-y-2 rounded-2xl border border-slate-200 bg-white p-5 text-[var(--eb-navy)] shadow-sm">
+      <ul className="mt-4 space-y-2 rounded-2xl border border-white/15 bg-white/5 p-5 text-slate-100">
         {companyDisclosureLines().map((line) => (
           <li key={line} className="text-sm font-medium">
             {line}
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-sm text-slate-600">
+      <p className="mt-4 text-sm text-slate-400">
         Placeholder phone on marketing materials: {brand.phone} — replace with the live number
         before launch.
       </p>

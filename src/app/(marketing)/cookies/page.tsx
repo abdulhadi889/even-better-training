@@ -32,9 +32,9 @@ export default function CookiesPage() {
       />
 
       <LegalH2>3. Cookies we expect to use</LegalH2>
-      <div className="overflow-x-auto rounded-xl border border-slate-200">
+      <div className="overflow-x-auto rounded-xl border border-white/15">
         <table className="min-w-full text-left text-sm">
-          <thead className="bg-slate-50 text-[var(--eb-navy)]">
+          <thead className="bg-white/5 text-white">
             <tr>
               <th className="px-3 py-2 font-bold">Name / type</th>
               <th className="px-3 py-2 font-bold">Purpose</th>
@@ -42,7 +42,7 @@ export default function CookiesPage() {
               <th className="px-3 py-2 font-bold">Category</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-white/10">
             <tr>
               <td className="px-3 py-2">Supabase / auth session</td>
               <td className="px-3 py-2">Keep you signed in securely</td>

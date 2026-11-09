@@ -14,7 +14,7 @@ export default function CoursesPage() {
   return (
     <div className="pft-page-enter">
       <PageHero
-        tone="navy"
+        scene="section"
         eyebrow="Course catalogue"
         title="Training that builds job-ready skills"
         description={
