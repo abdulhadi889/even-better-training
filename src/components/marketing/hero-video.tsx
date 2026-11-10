@@ -87,7 +87,7 @@ export function HeroVideo({ className }: HeroVideoProps) {
           }}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          aria-label="Positive Futures Training intro — instructor leading an online lesson"
+          aria-label="Even Better Training intro — instructor leading an online lesson"
         >
           {activated ? (
             <>

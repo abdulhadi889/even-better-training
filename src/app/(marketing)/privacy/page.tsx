@@ -21,10 +21,9 @@ export default function PrivacyPage() {
         based in {brand.region}. Contact: {brand.contactEmail}. Support: {brand.supportEmail}.
       </p>
       <p>
-        Where {brand.cicName} is referenced in our branding, confirm the live controller /
-        processor relationship with your solicitor before launch. Website company particulars
-        are listed on our{" "}
-        <a href="/company" className="font-bold text-[var(--eb-sky)] underline">
+        Confirm the live controller / processor relationship with your solicitor before launch.
+        Website company particulars are listed on our{" "}
+        <a href="/company" className="font-bold text-teal-300 underline">
           Company information
         </a>{" "}
         page.

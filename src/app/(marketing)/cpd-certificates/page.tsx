@@ -17,7 +17,7 @@ export default function CpdCertificatesPage() {
       title="CPD hours, points & certificates"
       updated="9 November 2026"
       currentPath="/cpd-certificates"
-      summary="Clear claims language so learners and employers understand what a Positive Futures Training certificate is — and what it is not."
+      summary="Clear claims language so learners and employers understand what an Even Better Training certificate is — and what it is not."
     >
       <CpdClaimsNotice />
 

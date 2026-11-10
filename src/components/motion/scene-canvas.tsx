@@ -47,17 +47,17 @@ export function SceneCanvas({
       const group = new THREE.Group();
       scene.add(group);
 
-      const amber = new THREE.Color("#f59e0b");
-      const teal = new THREE.Color("#34d399");
-      const sky = new THREE.Color("#38bdf8");
-      const ink = new THREE.Color("#0ea5e9");
+      const tangerine = new THREE.Color("#f97316");
+      const teal = new THREE.Color("#14b8a6");
+      const deepTeal = new THREE.Color("#0f766e");
+      const ink = new THREE.Color("#2dd4bf");
 
       // Core icosahedron — growth / structure metaphor
       const coreGeo = new THREE.IcosahedronGeometry(variant === "hero" ? 1.35 : 0.9, 0);
       const coreMat = new THREE.MeshStandardMaterial({
-        color: new THREE.Color("#0f172a"),
-        emissive: amber,
-        emissiveIntensity: 0.18,
+        color: new THREE.Color("#042f2e"),
+        emissive: tangerine,
+        emissiveIntensity: 0.2,
         metalness: 0.55,
         roughness: 0.35,
         wireframe: true,
@@ -68,10 +68,10 @@ export function SceneCanvas({
       const shell = new THREE.Mesh(
         new THREE.IcosahedronGeometry(variant === "hero" ? 1.85 : 1.25, 1),
         new THREE.MeshBasicMaterial({
-          color: sky,
+          color: deepTeal,
           wireframe: true,
           transparent: true,
-          opacity: 0.18,
+          opacity: 0.22,
         }),
       );
       group.add(shell);
@@ -81,7 +81,7 @@ export function SceneCanvas({
       const nodes = new THREE.Group();
       const nodeGeo = new THREE.SphereGeometry(0.035, 10, 10);
       for (let i = 0; i < nodeCount; i++) {
-        const color = i % 3 === 0 ? amber : i % 3 === 1 ? teal : sky;
+        const color = i % 3 === 0 ? tangerine : i % 3 === 1 ? teal : deepTeal;
         const mat = new THREE.MeshBasicMaterial({ color });
         const mesh = new THREE.Mesh(nodeGeo, mat);
         const r = 2.2 + Math.random() * (variant === "hero" ? 2.8 : 1.8);
@@ -143,10 +143,10 @@ export function SceneCanvas({
       );
       scene.add(dust);
 
-      const key = new THREE.DirectionalLight(0xffe0b2, 1.1);
+      const key = new THREE.DirectionalLight(0xfdba74, 1.1);
       key.position.set(4, 3, 5);
       scene.add(key);
-      scene.add(new THREE.AmbientLight(0x93c5fd, 0.55));
+      scene.add(new THREE.AmbientLight(0x5eead4, 0.5));
 
       const clock = new THREE.Clock();
 
@@ -198,7 +198,7 @@ export function SceneCanvas({
     <div className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)} aria-hidden>
       <div className="scene-fallback absolute inset-0" />
       <div ref={mountRef} className="absolute inset-0 [&_canvas]:h-full [&_canvas]:w-full" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#05080f]/20 via-transparent to-[#05080f]/85" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#041416]/20 via-transparent to-[#041416]/85" />
     </div>
   );
 }

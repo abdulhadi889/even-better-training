@@ -7,7 +7,7 @@ import { Section } from "@/components/marketing/section";
 export const metadata: Metadata = {
   title: "Course catalogue",
   description:
-    "Employability, social care, childcare, and compliance courses with clear CPD hours from Positive Futures Training.",
+    "Eight core CPD courses from Even Better Training Ltd — safeguarding, compliance, care induction, EDI, and job-readiness. Bespoke programmes available.",
 };
 
 export default function CoursesPage() {
@@ -16,24 +16,31 @@ export default function CoursesPage() {
       <PageHero
         scene="section"
         eyebrow="Course catalogue"
-        title="Training that builds job-ready skills"
+        title="Eight core CPD courses — plus bespoke on request"
         description={
           <>
-            Browse employability, social care, childcare, mandatory compliance, and wellbeing
-            courses. Every course lists indicative CPD hours and points — see{" "}
-            <Link href="/cpd-certificates" className="font-bold text-amber-300 underline">
+            Safeguarding, health &amp; safety, GDPR, EDI, infection control, social care
+            induction, and job-ready skills. Every course lists indicative CPD hours — see{" "}
+            <Link href="/cpd-certificates" className="font-bold text-orange-300 underline">
               CPD &amp; certificates
             </Link>
             .
           </>
         }
         ctas={[
-          { href: "/categories", label: "Training areas", variant: "secondary" },
-          { href: "/login", label: "Learner login", variant: "ghost" },
+          { href: "/how-to-book", label: "How to book", variant: "secondary" },
+          { href: "/contact", label: "Ask about bespoke", variant: "ghost" },
         ]}
       />
       <Section tone="mist" className="pt-10 sm:pt-12">
         <CatalogueFilters />
+        <p data-animate="fade-up" className="mt-10 text-center text-sm text-slate-500">
+          Need a custom programme for your organisation?{" "}
+          <Link href="/contact" className="font-bold text-teal-300 underline">
+            Enquire about bespoke training
+          </Link>
+          .
+        </p>
       </Section>
     </div>
   );

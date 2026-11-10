@@ -5,7 +5,7 @@ import type { Course } from "@/types/course";
 export const cpdClaims = {
   title: "What our certificates mean",
   summary:
-    "Certificates from Positive Futures Training confirm that a named learner completed a named online course on this platform. They are professional completion records for CPD portfolios and employer evidence — not regulated qualifications.",
+    "Certificates from Even Better Training Ltd confirm that a named learner completed a named online course on this platform. They are professional completion records for CPD portfolios and employer evidence — not regulated qualifications.",
   ofqual:
     "Unless a course page expressly states that it leads to a qualification from an Ofqual-recognised awarding organisation, certificates are not Ofqual-regulated, do not sit on the Regulated Qualifications Framework (RQF), and do not confer a licence to practise or professional registration.",
   hoursPoints:
@@ -19,7 +19,7 @@ export const cpdClaims = {
 } as const;
 
 export const legalReviewBanner =
-  "This page is UK-oriented platform copy for Positive Futures Training. Have a qualified UK solicitor (and, for privacy, a data-protection adviser) review and approve all legal, cookie, checkout, and certificate wording before production launch or paid enrolments.";
+  "This page is UK-oriented platform copy for Even Better Training Ltd. Have a qualified UK solicitor (and, for privacy, a data-protection adviser) review and approve all legal, cookie, checkout, and certificate wording before production launch or paid enrolments.";
 
 export function courseCpdHours(course: Pick<Course, "durationHours">) {
   return course.durationHours;
@@ -39,13 +39,14 @@ export function formatCpdLabel(course: Pick<Course, "durationHours">) {
 export function companyDisclosureLines() {
   const lines = [
     brand.legalName,
-    `Also referenced: ${brand.cicName}`,
+    ...(brand.cicName !== brand.legalName ? [`Also referenced: ${brand.cicName}`] : []),
     `Trading as ${brand.name}`,
     brand.companyNumber
       ? `Company number: ${brand.companyNumber}`
       : "Company number: to be confirmed on Companies House",
     brand.registeredIn,
     `Registered office: ${brand.registeredOffice}`,
+    `Website: ${brand.websiteDisplay}`,
     `Contact: ${brand.contactEmail}`,
     `Support: ${brand.supportEmail}`,
   ];

@@ -44,7 +44,7 @@ export function AuthForm({
     mode === "login"
       ? `Sign in to ${config.product}.`
       : mode === "register"
-        ? "Join Positive Futures Training as a learner."
+        ? "Join Even Better Training as a learner."
         : "Enter your email and we will send reset instructions.";
 
   const submit =

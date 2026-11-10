@@ -6,7 +6,7 @@ import { SceneCanvas } from "@/components/motion/scene-canvas";
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#05080f] text-slate-300">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#041416] text-slate-300">
       <SceneCanvas variant="subtle" className="opacity-50" />
       <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
@@ -16,11 +16,11 @@ export function SiteFooter() {
               alt=""
               width={44}
               height={44}
-              className="size-11 rounded-full object-cover ring-2 ring-amber-400/40"
+              className="size-11 rounded-full object-cover ring-2 ring-teal-400/40"
             />
             <span className="font-heading text-lg font-bold text-white">{brand.shortName}</span>
           </Link>
-          <p className="text-xs font-semibold tracking-[0.16em] text-amber-300 uppercase">
+          <p className="text-xs font-semibold tracking-[0.16em] text-orange-300 uppercase">
             {brand.tagline}
           </p>
           <p className="max-w-xs text-sm leading-relaxed text-slate-400">{brand.description}</p>
@@ -44,7 +44,7 @@ export function SiteFooter() {
           </div>
           <p className="max-w-4xl text-[11px]">
             {companyDisclosureLines().join(" · ")} ·{" "}
-            <Link href="/company" className="text-amber-200 underline hover:text-amber-100">
+            <Link href="/company" className="text-orange-200 underline hover:text-orange-100">
               Full company information
             </Link>
           </p>
@@ -63,7 +63,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h2 className="mb-4 text-sm font-bold tracking-[0.16em] text-amber-300 uppercase">
+      <h2 className="mb-4 text-sm font-bold tracking-[0.16em] text-orange-300 uppercase">
         {title}
       </h2>
       <ul className="space-y-2.5">

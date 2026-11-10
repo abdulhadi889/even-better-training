@@ -115,8 +115,8 @@ export function WhySection() {
   return (
     <Section>
       <SectionHeading
-        eyebrow="Why Positive Futures"
-        title="Why choose Positive Futures?"
+        eyebrow="Why Even Better Training"
+        title="Why choose Even Better Training?"
         description="A complete learning platform — not just a course catalogue."
       />
       <div className="grid gap-5 sm:grid-cols-2">
@@ -363,7 +363,7 @@ export function NewsletterSection() {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-white/90">
             Subscribe for new course launches, learning tips, and platform updates from
-            Positive Futures Training.
+            Even Better Training.
           </p>
           <NewsletterForm />
           <p className="mt-3 text-xs text-white/80">

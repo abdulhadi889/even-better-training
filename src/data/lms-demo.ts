@@ -147,7 +147,7 @@ export const demoTrainers: DemoTrainer[] = [
   {
     id: "tr_1",
     name: "Sarah Mitchell",
-    email: "sarah.mitchell@positivefuturestraining.co.uk",
+    email: "sarah.mitchell@evenbettertraining.co.uk",
     specialty: "Health & Safety",
     courses: 5,
     students: 420,
@@ -157,7 +157,7 @@ export const demoTrainers: DemoTrainer[] = [
   {
     id: "tr_2",
     name: "James Okonkwo",
-    email: "james.okonkwo@positivefuturestraining.co.uk",
+    email: "james.okonkwo@evenbettertraining.co.uk",
     specialty: "Leadership",
     courses: 4,
     students: 310,
@@ -167,7 +167,7 @@ export const demoTrainers: DemoTrainer[] = [
   {
     id: "tr_3",
     name: "Priya Shah",
-    email: "priya.shah@positivefuturestraining.co.uk",
+    email: "priya.shah@evenbettertraining.co.uk",
     specialty: "Customer Service",
     courses: 3,
     students: 510,
@@ -177,7 +177,7 @@ export const demoTrainers: DemoTrainer[] = [
   {
     id: "tr_4",
     name: "Daniel Reeves",
-    email: "daniel.reeves@positivefuturestraining.co.uk",
+    email: "daniel.reeves@evenbettertraining.co.uk",
     specialty: "Cyber Awareness",
     courses: 2,
     students: 640,
@@ -187,7 +187,7 @@ export const demoTrainers: DemoTrainer[] = [
   {
     id: "tr_5",
     name: "Amelia Clarke",
-    email: "amelia.clarke@positivefuturestraining.co.uk",
+    email: "amelia.clarke@evenbettertraining.co.uk",
     specialty: "HR & Compliance",
     courses: 3,
     students: 220,

@@ -45,11 +45,11 @@ export default async function BlogPostPage({ params }: { params: Params }) {
         >
           <p>{post.excerpt}</p>
           <p>
-            This article is part of the Positive Futures Training resource library. Full
+            This article is part of the Even Better Training resource library. Full
             CMS-managed blog content will be editable from the admin panel in a later phase.
           </p>
           <p>
-            Positive Futures Training provides professional training and completion certificates.
+            Even Better Training provides professional training and completion certificates.
             Unless a course explicitly states otherwise, certificates are not Ofqual-regulated
             qualifications.
           </p>

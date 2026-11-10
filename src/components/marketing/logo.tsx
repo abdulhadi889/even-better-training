@@ -23,7 +23,7 @@ export function Logo({
         alt={`${brand.name} logo`}
         width={48}
         height={48}
-        className="size-11 rounded-full object-cover shadow-sm ring-2 ring-white/70 transition group-hover:ring-amber-300/80"
+        className="size-11 rounded-full object-cover shadow-sm ring-2 ring-teal-400/40 transition group-hover:ring-orange-400/70"
         priority
       />
       <span className="min-w-0">

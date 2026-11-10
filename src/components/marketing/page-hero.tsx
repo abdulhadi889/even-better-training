@@ -58,11 +58,11 @@ export function PageHero({
                 alt=""
                 width={72}
                 height={72}
-                className="size-16 rounded-full object-cover ring-2 ring-amber-400/50 sm:size-[4.5rem]"
+                className="size-16 rounded-full object-cover ring-2 ring-orange-400/50 sm:size-[4.5rem]"
                 priority
               />
               <div>
-                <p className="text-xs font-bold tracking-[0.22em] text-amber-300 uppercase">
+                <p className="text-xs font-bold tracking-[0.22em] text-orange-300 uppercase">
                   {brand.legalName}
                 </p>
                 <p className="mt-1 font-heading text-2xl font-bold tracking-tight text-white sm:text-3xl">

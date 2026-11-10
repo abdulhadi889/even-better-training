@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
+import { brand } from "@/config/brand";
 import { pricingPlans } from "@/data/marketing";
 import { PageHero } from "@/components/marketing/page-hero";
 import { Section } from "@/components/marketing/section";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Positive Futures subscription plans and course purchase options.",
+  description: `${brand.name} individual enrolment, Learner Pro, and organisation bulk-licence pricing.`,
 };
 
 export default function PricingPage() {
@@ -18,9 +19,12 @@ export default function PricingPage() {
       <PageHero
         scene="section"
         eyebrow="Pricing"
-        title="Simple plans for individuals and businesses"
-        description="Monthly and annual options will be managed from the admin panel. Example launch prices shown below."
-        ctas={[{ href: "/refunds", label: "Refunds & cancellations", variant: "ghost" }]}
+        title="Plans for individuals, teams, and care homes"
+        description="Individual enrolment by quote, Learner Pro for broader access, and custom organisation packages with bulk licences and dashboards."
+        ctas={[
+          { href: "/how-to-book", label: "How to book" },
+          { href: "/refunds", label: "Refunds & cancellations", variant: "ghost" },
+        ]}
       />
 
       <Section tone="mist" className="pt-10 sm:pt-12">
@@ -31,7 +35,7 @@ export default function PricingPage() {
               className={cn(
                 "hover-lift relative flex h-full flex-col rounded-[1.5rem] p-6",
                 "glass-panel",
-                plan.highlighted && "ring-2 ring-amber-400/60",
+                plan.highlighted && "ring-2 ring-orange-400/60",
               )}
             >
               {plan.highlighted ? (
@@ -59,7 +63,7 @@ export default function PricingPage() {
                 href={plan.href}
                 className={cn(
                   buttonVariants(),
-                  "mt-6 w-full justify-center border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-amber-400",
+                  "mt-6 w-full justify-center border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-orange-400",
                 )}
               >
                 {plan.cta}
@@ -71,10 +75,9 @@ export default function PricingPage() {
           data-animate="fade-up"
           className="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-slate-500"
         >
-          Subscriptions renew automatically unless cancelled. Clear renewal and cancellation
-          details are shown at checkout. VAT treatment is configurable per product and will be
-          confirmed with a UK tax professional before launch. See{" "}
-          <Link href="/refunds" className="font-bold text-amber-200 underline">
+          Organisation and care-home packages are quoted. Subscriptions renew automatically unless
+          cancelled. VAT treatment is confirmed with a UK tax professional before launch. See{" "}
+          <Link href="/refunds" className="font-bold text-orange-200 underline">
             Refunds & cancellations
           </Link>
           .

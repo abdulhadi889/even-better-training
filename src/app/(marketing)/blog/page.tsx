@@ -7,7 +7,7 @@ import { formatUkDate } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Training articles and resources from Positive Futures Training.",
+  description: "Training articles and resources from Even Better Training.",
 };
 
 export default function BlogPage() {

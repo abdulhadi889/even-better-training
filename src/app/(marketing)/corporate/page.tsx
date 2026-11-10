@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
+import { brand } from "@/config/brand";
 import { PageHero } from "@/components/marketing/page-hero";
 import { Section } from "@/components/marketing/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Corporate training",
-  description: "Employer Portal — employee training, assignments, and reporting.",
+  title: "Organisations & care homes",
+  description: `Bulk licences, staff training, progress reporting, and dashboards from ${brand.name}.`,
 };
 
 const features = [
-  "Company registration and organisation administrator",
-  "Employee accounts and bulk invitations",
-  "Team-based enrolment and assigned programmes",
-  "Mandatory training deadlines",
-  "Completion tracking and performance reports",
-  "Downloadable training reports and corporate invoices",
+  "Bulk licences for care homes and multi-site organisations",
+  "Staff enrolment forms and assigned programmes",
+  "Progress reporting and management dashboards",
+  "Completion certificates for CPD records and audits",
+  "Quotes, invoices, and group booking",
+  "Jobcentre partnership pathways on request",
+  "Bespoke programmes beyond the eight core courses",
+  "Clear CPD claims language — not Ofqual qualifications",
 ];
 
 export default function CorporatePage() {
@@ -25,23 +28,23 @@ export default function CorporatePage() {
     <div className="pft-page-enter">
       <PageHero
         scene="hero"
-        eyebrow="Employer Portal"
-        title="Corporate training for UK organisations"
-        description="Purchase training for your employees, invite your team, assign courses, and monitor progress from one dashboard."
+        eyebrow="Organisations"
+        title="Care homes, employers, and national-scale training"
+        description="Commercial CPD training with bulk licences, invoices, progress reporting, and certificates — built for larger contracts without losing a friendly learner experience."
         ctas={[
-          { href: "/contact", label: "Talk to sales" },
-          { href: "/pricing", label: "View pricing", variant: "secondary" },
+          { href: "/contact", label: "Request a quote" },
+          { href: "/how-to-book", label: "How to book", variant: "secondary" },
         ]}
       />
 
       <Section tone="mist">
         <div data-animate="fade-up" className="mb-10 max-w-2xl">
           <h2 className="font-heading text-3xl font-bold text-white">
-            Built for company administrators
+            Built for organisation administrators
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
-            Example: a UK company purchases a 50-user package, invites employees, assigns courses,
-            and tracks completion in one place.
+            Example: a care provider requests a 50-user package, receives a quote, returns an
+            enrolment form, pays by invoice, and tracks completions from the Organisation Portal.
           </p>
         </div>
         <div data-animate="stagger" className="grid gap-4 md:grid-cols-2">
@@ -52,15 +55,24 @@ export default function CorporatePage() {
             </div>
           ))}
         </div>
-        <div className="mt-10">
+        <div className="mt-10 flex flex-wrap gap-3">
           <Link
             href="/contact"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "hover-lift border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-amber-400",
+              "hover-lift border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-orange-400",
             )}
           >
-            Request an employer demo
+            Talk to sales
+          </Link>
+          <Link
+            href="/pricing"
+            className={cn(
+              buttonVariants({ size: "lg", variant: "outline" }),
+              "border-white/30 bg-white/5 font-bold text-white hover:bg-white/10",
+            )}
+          >
+            View pricing
           </Link>
         </div>
       </Section>

@@ -1,35 +1,37 @@
 export const brand = {
-  name: "Positive Futures Training",
-  legalName: "Positive Futures Training LTD",
-  cicName: "Positive Futures Training CIC",
-  shortName: "Positive Futures",
-  tagline: "Building brighter futures through skills & employment",
-  heroHeadline: "Skills for employment. Training that opens doors.",
+  name: "Even Better Training",
+  legalName: "Even Better Training Ltd",
+  cicName: "Even Better Training Ltd",
+  shortName: "Even Better Training",
+  tagline: "Even better training. Even better results.",
+  heroHeadline: "Even better training. Even better results.",
   heroSubheadline:
-    "E-learning for employability, social care, and childcare — built for Greater Manchester learners and care providers, with clear CPD hour records and completion certificates.",
-  parentCompany: "Positive Futures Training LTD",
-  poweredBy: "Positive Futures Training — Improving skills for employment.",
+    "CPD-approved online training for individuals, care homes, organisations, and Jobcentre partnerships — with progress reporting, certificates, and management dashboards.",
+  parentCompany: "Even Better Training Ltd",
+  poweredBy: "Even Better Training Ltd — CPD-approved online training.",
   description:
-    "A mobile-first LMS for Positive Futures Training hosting licensed e-learning, progress tracking, and CPD-style completion certificates for employability and care-sector learners.",
-  supportEmail: "support@positivefuturestraining.co.uk",
-  contactEmail: "hello@positivefuturestraining.co.uk",
+    "A modern LMS for Even Better Training Ltd delivering CPD-approved e-learning, bulk licences, progress tracking, and completion certificates for learners, care providers, and employers.",
+  supportEmail: "support@evenbettertraining.co.uk",
+  contactEmail: "hello@evenbettertraining.co.uk",
   phone: "+44 (0)161 000 0000",
-  address: "Greater Manchester, United Kingdom",
-  region: "Greater Manchester",
+  address: "United Kingdom",
+  region: "United Kingdom",
+  website: "https://www.evenbettertraining.co.uk",
+  websiteDisplay: "www.evenbettertraining.co.uk",
   /** Fill with the live Companies House number before production launch. */
   companyNumber: "",
   registeredIn: "Registered in England and Wales",
-  registeredOffice: "Greater Manchester, United Kingdom (full registered office to be confirmed)",
+  registeredOffice: "United Kingdom (full registered office to be confirmed)",
   icoRegistration: "",
-  logoSrc: "/logos/positive-futures-training.jpg",
+  logoSrc: "/logos/even-better-training.svg",
   certificateDisclaimer:
     "Certificates show training completion and indicative CPD hours only. They are not Ofqual-regulated qualifications, do not confer a licence to practise, and are not a substitute for employer workplace assessment or formal regulatory licensing for paid care roles.",
   products: {
-    academy: "Positive Futures Training",
+    academy: "Even Better Training",
     learn: "Learner Portal",
     courses: "Course Catalogue",
     pro: "Learner Pro",
-    business: "Employer Portal",
+    business: "Organisation Portal",
     certificates: "Certificates & CPD Records",
     admin: "Admin Console",
     instructor: "Trainer Studio",
@@ -37,11 +39,11 @@ export const brand = {
 } as const;
 
 export const navLinks = [
-  { href: "/courses", label: "Course catalogue" },
-  { href: "/categories", label: "Training areas" },
-  { href: "/about", label: "About us" },
-  { href: "/corporate", label: "For employers" },
-  { href: "/faqs", label: "Support & FAQ" },
+  { href: "/courses", label: "Courses" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/how-to-book", label: "How to book" },
+  { href: "/about", label: "About" },
+  { href: "/corporate", label: "Organisations" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -97,11 +99,10 @@ export const adminNav = [
 export const footerLinks = {
   learn: [
     { href: "/courses", label: "Course catalogue" },
-    { href: "/categories", label: "Training areas" },
-    { href: "/cpd-certificates", label: "CPD & certificates" },
-    { href: "/student/certificates", label: "Certificates & CPD" },
-    { href: "/corporate", label: "For employers" },
     { href: "/pricing", label: "Pricing" },
+    { href: "/how-to-book", label: "How to book" },
+    { href: "/cpd-certificates", label: "CPD & certificates" },
+    { href: "/corporate", label: "For organisations" },
   ],
   company: [
     { href: "/about", label: "About us" },
@@ -109,7 +110,6 @@ export const footerLinks = {
     { href: "/contact", label: "Contact" },
     { href: "/faqs", label: "Support & FAQ" },
     { href: "/portals", label: "Login portals" },
-    { href: "/become-instructor", label: "Become a trainer" },
   ],
   legal: [
     { href: "/privacy", label: "Privacy policy" },
@@ -130,4 +130,72 @@ export const policyNav = [
   { href: "/safeguarding", label: "Safeguarding" },
   { href: "/company", label: "Company" },
   { href: "/cpd-certificates", label: "CPD & certificates" },
+] as const;
+
+export const audienceSegments = [
+  {
+    id: "individuals",
+    title: "Individual learners",
+    description:
+      "Flexible CPD-approved courses you can complete around work and life — with clear certificates for your portfolio.",
+    href: "/courses",
+    cta: "Browse courses",
+  },
+  {
+    id: "care-homes",
+    title: "Care homes",
+    description:
+      "Staff training for care teams with bulk licences, progress reporting, and certificates ready for audits.",
+    href: "/corporate",
+    cta: "Train your staff",
+  },
+  {
+    id: "organisations",
+    title: "Organisations",
+    description:
+      "Scale training across teams with enrolment, invoices, dashboards, and management reporting.",
+    href: "/corporate",
+    cta: "Organisation solutions",
+  },
+  {
+    id: "jobcentre",
+    title: "Jobcentre partnerships",
+    description:
+      "Funded and partnership programmes for employability and care pathways — built for referral partners.",
+    href: "/contact",
+    cta: "Talk about partnerships",
+  },
+] as const;
+
+export const bookingSteps = [
+  {
+    step: "1",
+    title: "Enquire",
+    description: "Enquire online or email hello@evenbettertraining.co.uk.",
+  },
+  {
+    step: "2",
+    title: "Quote",
+    description: "Receive a formal quote for individuals or group licences.",
+  },
+  {
+    step: "3",
+    title: "Enrolment form",
+    description: "Complete the enrolment form with learner details.",
+  },
+  {
+    step: "4",
+    title: "Payment / invoice",
+    description: "Arrange payment or invoice for your organisation.",
+  },
+  {
+    step: "5",
+    title: "Access activated",
+    description: "Learners receive login details and start training.",
+  },
+  {
+    step: "6",
+    title: "Certificates",
+    description: "Certificates issued on completion for CPD records.",
+  },
 ] as const;

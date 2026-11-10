@@ -12,7 +12,7 @@ export default function CompanyPage() {
   return (
     <LegalPage
       title="Company information"
-      updated="9 November 2026"
+      updated="10 November 2026"
       currentPath="/company"
       summary="UK companies must disclose certain particulars on their websites. Confirm the live Companies House details with your solicitor before treating this page as final."
     >
@@ -36,15 +36,13 @@ export default function CompanyPage() {
 
       <LegalH2>How our names relate</LegalH2>
       <p>
-        <strong>{brand.name}</strong> is the public product / trading name of the learning
-        platform at evenbettertraining.co.uk.
+        <strong>{brand.legalName}</strong> is the legal entity operating this platform.{" "}
+        <strong>{brand.name}</strong> is the public trading / product name at{" "}
+        {brand.websiteDisplay}.
       </p>
       <p>
-        <strong>{brand.legalName}</strong> is identified in product copy as the legal operator /
-        parent company. <strong>{brand.cicName}</strong> appears in brand description where a
-        community-interest vehicle is referenced. Before launch, confirm which entity is the
-        contracting party, which is the data controller, and whether both names should appear on
-        invoices and certificates.
+        Before launch, confirm the Companies House number, registered office, contracting party,
+        and data-controller details so invoices and certificates match the live entity.
       </p>
 
       <LegalH2>Contact</LegalH2>
@@ -52,6 +50,8 @@ export default function CompanyPage() {
         General: {brand.contactEmail}
         <br />
         Support: {brand.supportEmail}
+        <br />
+        Website: {brand.websiteDisplay}
         <br />
         Region: {brand.address}
       </p>
