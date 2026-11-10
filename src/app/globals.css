@@ -171,23 +171,29 @@
   box-shadow: 0 24px 50px -28px rgba(249, 115, 22, 0.38);
 }
 
+/*
+  Content must stay visible by default.
+  GSAP enhances motion when ready; never rely on opacity:0 CSS or pages
+  go blank when ScrollTrigger misses client-island hydration / route changes.
+*/
 [data-animate="fade-up"],
 [data-animate="fade-in"],
-[data-animate="stagger"] > * {
-  opacity: 0;
-}
+[data-animate="stagger"] > *,
 [data-animate="hero"] {
   opacity: 1;
+  visibility: visible;
 }
 
 .pft-page-enter {
-  animation: pft-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Use forwards only — "both" applies opacity:0 before start and can blank
+     the route shell during interrupted client navigations. */
+  animation: pft-fade-up 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes pft-fade-up {
   from {
-    opacity: 0;
-    transform: translateY(18px);
+    opacity: 0.01;
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -213,6 +219,7 @@
   .pft-page-enter,
   .hover-lift {
     opacity: 1 !important;
+    visibility: visible !important;
     transform: none !important;
     animation: none !important;
     transition: none !important;

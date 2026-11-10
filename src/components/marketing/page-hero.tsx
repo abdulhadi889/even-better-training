@@ -40,11 +40,11 @@ export function PageHero({
         className,
       )}
     >
-      <SceneCanvas variant={scene} />
+      <SceneCanvas variant={scene} className="z-0" />
 
       <div
         className={cn(
-          "relative mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6",
+          "relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6",
           fullBleed
             ? "items-center py-24 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:py-32"
             : "py-16 sm:py-20",

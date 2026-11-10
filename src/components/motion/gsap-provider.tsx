@@ -1,12 +1,31 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 let registered = false;
 
+/** Never leave marketing content stuck invisible. */
+function forceVisible(root: ParentNode = document) {
+  root.querySelectorAll<HTMLElement>("[data-animate]").forEach((el) => {
+    el.style.opacity = "1";
+    el.style.visibility = "visible";
+    el.style.transform = "none";
+  });
+  root.querySelectorAll<HTMLElement>("[data-animate='stagger']").forEach((group) => {
+    group.querySelectorAll<HTMLElement>(":scope > *").forEach((el) => {
+      el.style.opacity = "1";
+      el.style.visibility = "visible";
+      el.style.transform = "none";
+    });
+  });
+}
+
 export function GsapProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (!registered) {
       gsap.registerPlugin(ScrollTrigger);
@@ -15,32 +34,39 @@ export function GsapProvider({ children }: { children: React.ReactNode }) {
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
-      gsap.globalTimeline.pause();
-      document.querySelectorAll<HTMLElement>("[data-animate]").forEach((el) => {
-        el.style.opacity = "1";
-        el.style.transform = "none";
-      });
+      forceVisible();
       return;
     }
 
+    let safetyTimer = 0;
+    let cancelled = false;
+
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-animate='fade-up']").forEach((el) => {
+      const revealFadeUp = (el: HTMLElement) => {
         gsap.fromTo(
           el,
-          { autoAlpha: 0, y: 36 },
+          { autoAlpha: 0, y: 28 },
           {
             autoAlpha: 1,
             y: 0,
-            duration: 1,
+            duration: 0.85,
             ease: "power3.out",
+            immediateRender: false,
             scrollTrigger: {
               trigger: el,
-              start: "top 88%",
+              start: "top 92%",
               toggleActions: "play none none none",
+              once: true,
+            },
+            onComplete: () => {
+              el.style.opacity = "1";
+              el.style.visibility = "visible";
             },
           },
         );
-      });
+      };
+
+      gsap.utils.toArray<HTMLElement>("[data-animate='fade-up']").forEach(revealFadeUp);
 
       gsap.utils.toArray<HTMLElement>("[data-animate='fade-in']").forEach((el) => {
         gsap.fromTo(
@@ -48,11 +74,17 @@ export function GsapProvider({ children }: { children: React.ReactNode }) {
           { autoAlpha: 0 },
           {
             autoAlpha: 1,
-            duration: 0.9,
+            duration: 0.75,
             ease: "power2.out",
+            immediateRender: false,
             scrollTrigger: {
               trigger: el,
-              start: "top 90%",
+              start: "top 94%",
+              once: true,
+            },
+            onComplete: () => {
+              el.style.opacity = "1";
+              el.style.visibility = "visible";
             },
           },
         );
@@ -60,35 +92,47 @@ export function GsapProvider({ children }: { children: React.ReactNode }) {
 
       gsap.utils.toArray<HTMLElement>("[data-animate='stagger']").forEach((group) => {
         const kids = group.querySelectorAll<HTMLElement>(":scope > *");
+        if (!kids.length) return;
         gsap.fromTo(
           kids,
-          { autoAlpha: 0, y: 28 },
+          { autoAlpha: 0, y: 22 },
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.85,
-            stagger: 0.1,
+            duration: 0.75,
+            stagger: 0.08,
             ease: "power3.out",
+            immediateRender: false,
             scrollTrigger: {
               trigger: group,
-              start: "top 86%",
+              start: "top 92%",
+              once: true,
+            },
+            onComplete: () => {
+              kids.forEach((el) => {
+                el.style.opacity = "1";
+                el.style.visibility = "visible";
+              });
             },
           },
         );
       });
 
       gsap.utils.toArray<HTMLElement>("[data-animate='hero']").forEach((el) => {
-        // Enhance only — keep content readable if GSAP is delayed/blocked
         gsap.fromTo(
           el,
-          { y: 22, autoAlpha: 0.35 },
+          { y: 16, autoAlpha: 0.6 },
           {
             y: 0,
             autoAlpha: 1,
-            duration: 1.05,
+            duration: 0.9,
             delay: Number(el.dataset.delay || 0),
             ease: "power3.out",
             clearProps: "transform",
+            onComplete: () => {
+              el.style.opacity = "1";
+              el.style.visibility = "visible";
+            },
           },
         );
       });
@@ -107,9 +151,32 @@ export function GsapProvider({ children }: { children: React.ReactNode }) {
       });
     });
 
-    ScrollTrigger.refresh();
-    return () => ctx.revert();
-  }, []);
+    // Client islands / streaming can mount after the first scan — refresh + re-scan.
+    const refresh = () => {
+      if (cancelled) return;
+      ScrollTrigger.refresh();
+    };
+
+    requestAnimationFrame(() => {
+      refresh();
+      requestAnimationFrame(refresh);
+    });
+
+    safetyTimer = window.setTimeout(() => {
+      if (!cancelled) forceVisible();
+    }, 900);
+
+    const onPageShow = () => forceVisible();
+    window.addEventListener("pageshow", onPageShow);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(safetyTimer);
+      window.removeEventListener("pageshow", onPageShow);
+      ctx.revert();
+      forceVisible();
+    };
+  }, [pathname]);
 
   return <>{children}</>;
 }

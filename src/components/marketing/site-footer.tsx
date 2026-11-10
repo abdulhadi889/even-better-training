@@ -7,8 +7,8 @@ import { SceneCanvas } from "@/components/motion/scene-canvas";
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#041416] text-slate-300">
-      <SceneCanvas variant="subtle" className="opacity-50" />
-      <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+      <SceneCanvas variant="subtle" className="z-0 opacity-50" />
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
           <Link href="/" className="inline-flex items-center gap-2.5">
             <Image
