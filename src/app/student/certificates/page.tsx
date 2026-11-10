@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Download } from "lucide-react";
+import { brand } from "@/config/brand";
 import { LearnerShell } from "@/components/dashboard/learner-shell";
 import { CpdClaimsNotice } from "@/components/marketing/cpd-claims-notice";
 import { formatCpdLabel } from "@/lib/legal/disclaimers";
@@ -67,7 +68,7 @@ export default async function CertificatesPage() {
                   {course.title}
                 </h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Completed · {formatCpdLabel(course)} · ID format PFT-…
+                  Completed · {formatCpdLabel(course)} · ID format {brand.certificatePrefix}-…
                 </p>
               </div>
               <button

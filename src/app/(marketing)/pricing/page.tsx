@@ -18,9 +18,9 @@ export default function PricingPage() {
     <div className="pft-page-enter">
       <PageHero
         scene="section"
-        eyebrow="Pricing"
-        title="Plans for individuals, teams, and care homes"
-        description="Individual enrolment by quote, Learner Pro for broader access, and custom organisation packages with bulk licences and dashboards."
+        eyebrow="Price list"
+        title="Even Better Training Ltd — Price List"
+        description={`${brand.legalName} · CPD-approved online training · ${brand.websiteDisplay}. Individual enrolment, Learner Pro, and organisation packages with bulk licences, invoices, and dashboards.`}
         ctas={[
           { href: "/how-to-book", label: "How to book" },
           { href: "/refunds", label: "Refunds & cancellations", variant: "ghost" },

@@ -49,7 +49,7 @@ export default function CpdCertificatesPage() {
       <LegalH2>Verification</LegalH2>
       <p>
         Employers can use our certificate verification page once issued-record checks are live.
-        Certificate IDs use a <strong>PFT-</strong> prefix.
+        Certificate IDs use an <strong>{brand.certificatePrefix}-</strong> prefix.
       </p>
 
       <div className="mt-8 flex flex-wrap gap-3">

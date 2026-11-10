@@ -43,7 +43,7 @@ export default function VerifyPage() {
             data-delay="0.14"
             className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base"
           >
-            Enter a certificate ID (prefix <strong className="text-slate-200">PFT-</strong>) to
+            Enter a certificate ID (prefix <strong className="text-slate-200">{brand.certificatePrefix}-</strong>) to
             confirm authenticity. A valid ID confirms completion of a named course — not an Ofqual
             qualification.
           </p>
@@ -59,7 +59,7 @@ export default function VerifyPage() {
               <Input
                 id="certificateId"
                 name="certificateId"
-                placeholder="PFT-XXXX-XXXX"
+                placeholder={`${brand.certificatePrefix}-XXXX-XXXX`}
                 autoComplete="off"
                 className="h-12 border-white/15 bg-white/5 text-white placeholder:text-slate-500"
               />

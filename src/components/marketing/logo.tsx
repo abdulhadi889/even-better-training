@@ -35,6 +35,14 @@ export function Logo({
         >
           {compact ? brand.shortName : brand.name}
         </span>
+        <span
+          className={cn(
+            "mt-0.5 block text-[10px] font-semibold tracking-[0.16em] uppercase",
+            light ? "text-orange-200" : "text-orange-700",
+          )}
+        >
+          Ltd
+        </span>
         {showTagline ? (
           <span
             className={cn(

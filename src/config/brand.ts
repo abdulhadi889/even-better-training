@@ -24,6 +24,8 @@ export const brand = {
   registeredOffice: "United Kingdom (full registered office to be confirmed)",
   icoRegistration: "",
   logoSrc: "/logos/even-better-training.svg",
+  /** Certificate IDs for Even Better Training Ltd (replaces the Positive Futures PFT- prefix). */
+  certificatePrefix: "EBT",
   certificateDisclaimer:
     "Certificates show training completion and indicative CPD hours only. They are not Ofqual-regulated qualifications, do not confer a licence to practise, and are not a substitute for employer workplace assessment or formal regulatory licensing for paid care roles.",
   products: {
