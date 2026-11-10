@@ -6,7 +6,7 @@ import { AuthForm } from "@/components/auth/auth-form";
 
 export const metadata: Metadata = {
   title: "Admin login",
-  description: "Sign in to Evenbetters Admin.",
+  description: "Sign in to Admin Console.",
 };
 
 type SearchParams = Promise<{ next?: string }>;

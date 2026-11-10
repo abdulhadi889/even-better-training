@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GraduationCap, Shield, UserRound } from "lucide-react";
-import { loginPortals } from "@/config/brand";
-import { Section, SectionHeading } from "@/components/marketing/section";
+import { brand, loginPortals } from "@/config/brand";
+import { PageHero } from "@/components/marketing/page-hero";
+import { Section } from "@/components/marketing/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Login portals",
-  description: "Student, trainer, and admin login for Evenbetters Academy.",
+  description: `Learner, trainer, and admin login for ${brand.name}.`,
 };
 
 const icons = {
@@ -19,63 +20,49 @@ const icons = {
 
 export default function PortalsPage() {
   return (
-    <Section className="bg-gradient-to-b from-sky-50 via-white to-amber-50/40">
-      <SectionHeading
+    <div className="pft-page-enter">
+      <PageHero
+        scene="hero"
         eyebrow="Access"
-        title="Sign in to Evenbetters Academy"
-        description="Pick the portal that matches your role — student, trainer, or administrator."
-        align="center"
+        title={`Sign in to ${brand.name}`}
+        description="Pick the portal that matches your role — learner, trainer, or administrator."
       />
-      <div className="grid gap-5 md:grid-cols-3">
-        {loginPortals.map((portal) => {
-          const Icon = icons[portal.accent];
-          return (
-            <div
-              key={portal.href}
-              className={cn(
-                "rounded-3xl border p-6 shadow-sm",
-                portal.accent === "sky" && "border-sky-200 bg-gradient-to-br from-sky-50 to-blue-100",
-                portal.accent === "amber" &&
-                  "border-amber-200 bg-gradient-to-br from-amber-50 to-orange-100",
-                portal.accent === "slate" &&
-                  "border-slate-300 bg-gradient-to-br from-slate-50 to-slate-200",
-              )}
-            >
-              <span
-                className={cn(
-                  "inline-flex size-11 items-center justify-center rounded-xl text-white",
-                  portal.accent === "sky" && "bg-sky-500",
-                  portal.accent === "amber" && "bg-amber-500",
-                  portal.accent === "slate" && "bg-slate-800",
-                )}
-              >
-                <Icon className="size-5" />
-              </span>
-              <p className="mt-4 text-xs font-bold tracking-wide text-slate-500 uppercase">
-                {portal.subtitle}
-              </p>
-              <h2 className="mt-1 font-heading text-2xl font-semibold text-[var(--eb-navy)]">
-                {portal.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                {portal.description}
-              </p>
-              <Link
-                href={portal.href}
-                className={cn(
-                  buttonVariants(),
-                  "mt-6 border-0 text-white",
-                  portal.accent === "sky" && "bg-[var(--eb-royal)] hover:bg-blue-600",
-                  portal.accent === "amber" && "bg-amber-600 hover:bg-amber-500",
-                  portal.accent === "slate" && "bg-slate-900 hover:bg-slate-800",
-                )}
-              >
-                Continue to {portal.title.toLowerCase()}
-              </Link>
-            </div>
-          );
-        })}
-      </div>
-    </Section>
+
+      <Section tone="mist" className="pt-10 sm:pt-12">
+        <div data-animate="stagger" className="grid gap-5 md:grid-cols-3">
+          {loginPortals.map((portal) => {
+            const Icon = icons[portal.accent];
+            return (
+              <div key={portal.href} className="hover-lift glass-panel h-full rounded-[1.75rem] p-6">
+                <span
+                  className={cn(
+                    "inline-flex size-12 items-center justify-center rounded-2xl text-slate-950 shadow-lg",
+                    portal.accent === "sky" && "bg-sky-400",
+                    portal.accent === "amber" && "bg-amber-400",
+                    portal.accent === "slate" && "bg-slate-200",
+                  )}
+                >
+                  <Icon className="size-5" />
+                </span>
+                <p className="mt-5 text-xs font-bold tracking-[0.16em] text-slate-500 uppercase">
+                  {portal.subtitle}
+                </p>
+                <h2 className="mt-2 font-heading text-2xl font-bold text-white">{portal.title}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-400">{portal.description}</p>
+                <Link
+                  href={portal.href}
+                  className={cn(
+                    buttonVariants(),
+                    "mt-6 border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-amber-400",
+                  )}
+                >
+                  Continue to {portal.title.toLowerCase()}
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+      </Section>
+    </div>
   );
 }

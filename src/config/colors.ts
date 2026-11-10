@@ -1,51 +1,51 @@
-/** Category accents for Positive Futures Training */
+/** Category accents for Even Better Training Ltd — teal / tangerine system */
 export const categoryColors: Record<
   string,
   { from: string; to: string; soft: string; text: string; ring: string }
 > = {
   employability: {
-    from: "#1a365d",
-    to: "#2b6cb0",
-    soft: "#ebf4ff",
-    text: "#1a365d",
-    ring: "#63b3ed",
+    from: "#0f766e",
+    to: "#14b8a6",
+    soft: "#042f2e",
+    text: "#5eead4",
+    ring: "#2dd4bf",
   },
   "social-care": {
-    from: "#2f855f",
-    to: "#276749",
-    soft: "#f0fff4",
-    text: "#276749",
-    ring: "#68d391",
+    from: "#115e59",
+    to: "#0d9488",
+    soft: "#042f2e",
+    text: "#5eead4",
+    ring: "#14b8a6",
   },
   childcare: {
-    from: "#d97706",
-    to: "#b45309",
-    soft: "#fff7ed",
-    text: "#9a3412",
-    ring: "#f6ad55",
+    from: "#ea580c",
+    to: "#f97316",
+    soft: "#431407",
+    text: "#fdba74",
+    ring: "#fb923c",
   },
   "mandatory-compliance": {
-    from: "#744210",
-    to: "#975a16",
-    soft: "#fffff0",
-    text: "#744210",
-    ring: "#d69e2e",
+    from: "#134e4a",
+    to: "#f97316",
+    soft: "#0f172a",
+    text: "#fdba74",
+    ring: "#f97316",
   },
   wellbeing: {
-    from: "#6b46c1",
-    to: "#553c9a",
-    soft: "#faf5ff",
-    text: "#553c9a",
-    ring: "#b794f4",
+    from: "#0f766e",
+    to: "#38bdf8",
+    soft: "#0b1220",
+    text: "#7dd3fc",
+    ring: "#38bdf8",
   },
 };
 
 export const defaultCategoryColor = {
-  from: "#1a365d",
-  to: "#d97706",
-  soft: "#f7f9fc",
-  text: "#1a365d",
-  ring: "#d97706",
+  from: "#0f766e",
+  to: "#f97316",
+  soft: "#0b1220",
+  text: "#5eead4",
+  ring: "#f97316",
 };
 
 export function getCategoryColor(slug: string) {
@@ -53,21 +53,21 @@ export function getCategoryColor(slug: string) {
 }
 
 export const whyColors = [
-  { bg: "#ebf4ff", icon: "#1a365d" },
-  { bg: "#f0fff4", icon: "#2f855f" },
-  { bg: "#fff7ed", icon: "#d97706" },
-  { bg: "#fffff0", icon: "#975a16" },
+  { bg: "#042f2e", icon: "#14b8a6" },
+  { bg: "#431407", icon: "#f97316" },
+  { bg: "#0f172a", icon: "#2dd4bf" },
+  { bg: "#134e4a", icon: "#fb923c" },
 ] as const;
 
 export const stepColors = [
-  { bg: "#1a365d", soft: "#ebf4ff" },
-  { bg: "#d97706", soft: "#fff7ed" },
-  { bg: "#2f855f", soft: "#f0fff4" },
+  { bg: "#0f766e", soft: "#042f2e" },
+  { bg: "#f97316", soft: "#431407" },
+  { bg: "#14b8a6", soft: "#042f2e" },
 ] as const;
 
 export const planAccents = {
-  free: { border: "#94a3b8", button: "#475569", soft: "#f8fafc" },
-  essential: { border: "#63b3ed", button: "#2b6cb0", soft: "#ebf4ff" },
-  pro: { border: "#68d391", button: "#2f855f", soft: "#f0fff4" },
-  business: { border: "#f6ad55", button: "#d97706", soft: "#fff7ed" },
+  free: { border: "#64748b", button: "#475569", soft: "#0f172a" },
+  essential: { border: "#14b8a6", button: "#0f766e", soft: "#042f2e" },
+  pro: { border: "#f97316", button: "#ea580c", soft: "#431407" },
+  business: { border: "#2dd4bf", button: "#115e59", soft: "#042f2e" },
 } as const;

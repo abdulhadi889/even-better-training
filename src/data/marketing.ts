@@ -16,40 +16,39 @@ export const pricingPlans: PricingPlan[] = [
     name: "Learner Free",
     priceLabel: "£0",
     period: "",
-    description: "For visitors exploring the platform",
+    description: "Explore the catalogue and free intros",
     features: [
-      "Free introductory courses",
-      "Limited learning materials",
-      "Student account",
+      "Browse the 8 core CPD courses",
       "Course previews",
+      "Learner account",
+      "Limited free intros where offered",
     ],
     cta: "Create free account",
     href: "/register",
   },
   {
     id: "essential",
-    name: "Learner Essential",
-    priceLabel: "£19.99",
-    period: "/ month",
-    description: "For individual learners",
+    name: "Individual enrolment",
+    priceLabel: "From quote",
+    period: "",
+    description: "Pay-per-course for individual learners",
     features: [
-      "Access to selected courses",
-      "Video training",
-      "Learning progress",
-      "Course assessments",
-      "Eligible certificates",
+      "Single-course enrolment",
+      "Video lessons & assessments",
+      "Progress tracking",
+      "Completion certificate with CPD hours",
     ],
-    cta: "Start Essential",
-    href: "/register?plan=essential",
+    cta: "Enquire to enrol",
+    href: "/how-to-book",
   },
   {
     id: "pro",
     name: "Learner Pro",
     priceLabel: "£39.99",
     period: "/ month",
-    description: "For serious professional development",
+    description: "Broader access for serious CPD",
     features: [
-      "Access to the Pro course library",
+      "Access across eligible Pro courses",
       "Unlimited eligible video learning",
       "Assessments and quizzes",
       "Eligible certificates",
@@ -62,85 +61,105 @@ export const pricingPlans: PricingPlan[] = [
   },
   {
     id: "business",
-    name: "Employer Portal",
+    name: "Organisation / care home",
     priceLabel: "Custom",
-    period: "pricing",
-    description: "For organisations and teams",
+    period: "quote",
+    description: "Bulk licences, invoices & dashboards",
     features: [
-      "Multiple employee accounts",
-      "Bulk enrolment",
-      "Dedicated company dashboard",
-      "Employee progress reports",
-      "Training assignments",
-      "Organisation-level administration",
+      "Bulk staff licences",
+      "Group booking & enrolment forms",
+      "Management dashboards",
+      "Progress reporting",
+      "Certificates for audits",
+      "Jobcentre partnership options",
     ],
-    cta: "Talk to sales",
-    href: "/corporate",
+    cta: "Request a quote",
+    href: "/contact",
   },
 ];
 
 export const testimonials = [
   {
     name: "Rachel Thompson",
-    role: "Operations Manager",
-    company: "Midlands logistics firm",
+    role: "Care Home Manager",
+    company: "North West care provider",
     quote:
-      "Positive Futures made it simple to onboard new supervisors with consistent training and clear progress tracking.",
+      "Even Better Training made staff CPD simple — bulk licences, clear progress, and certificates ready when auditors ask.",
   },
   {
     name: "Marcus Adeyemi",
     role: "Learner",
-    company: "London",
+    company: "Jobcentre-referred",
     quote:
-      "The courses are practical and easy to follow. I completed my health and safety training around my shift pattern.",
+      "The courses are practical and easy to follow. I completed safeguarding and job-ready modules around my schedule.",
   },
   {
     name: "Sophie Lang",
     role: "HR Lead",
-    company: "Retail group",
+    company: "Multi-site care group",
     quote:
-      "We needed a UK-focused platform for team training. Corporate reporting and assignments are exactly what we required.",
+      "We needed commercial reporting for national potential. Dashboards and invoices are exactly what larger contracts expect.",
   },
 ];
 
 export const faqs = [
   {
-    question: "Are Positive Futures certificates Ofqual-accredited?",
+    question: "Are Even Better Training certificates Ofqual-accredited?",
     answer:
-      "Unless a course explicitly states that it leads to a qualification from a recognised awarding organisation, certificates issued by Positive Futures Training are professional completion certificates confirming that you have completed the training. They are not automatically Ofqual-regulated qualifications.",
+      "No — unless a course page expressly says it leads to a qualification from an Ofqual-recognised awarding organisation. Certificates are professional completion records with indicative CPD hours/points. They are not RQF qualifications and do not confer a licence to practise. See /cpd-certificates.",
+  },
+  {
+    question: "How do CPD hours and points work?",
+    answer:
+      "Each course shows indicative CPD hours based on expected active learning time. We display CPD points on a 1 hour ≈ 1 CPD point convention. Your employer or professional body decides whether to accept them.",
+  },
+  {
+    question: "Does “Skills for Care Aligned” mean I get the Care Certificate?",
+    answer:
+      "No. That tag means topic alignment with common adult social care themes. The Care Certificate requires workplace assessment and employer sign-off; e-learning alone is not enough.",
+  },
+  {
+    question: "How do I book for a care home or organisation?",
+    answer:
+      "Follow How to book: enquire → quote → enrolment form → payment/invoice → access → certificates. Group and bulk licences include progress reporting for managers. See /how-to-book or email hello@evenbettertraining.co.uk.",
+  },
+  {
+    question: "Do you offer Jobcentre partnerships?",
+    answer:
+      "Yes. We support referral and partnership pathways for employability and care induction courses. Contact hello@evenbettertraining.co.uk to discuss funded programmes.",
   },
   {
     question: "Can I cancel my subscription?",
     answer:
-      "Yes. You can cancel recurring subscriptions from your account settings. Access continues until the end of the current billing period unless otherwise stated in your plan terms.",
+      "Yes. Cancel auto-renewal from account settings (when billing is live) or email support. Access usually continues to the end of the paid period. Consumers may also have a 14-day cooling-off right for distance contracts — see /refunds.",
   },
   {
-    question: "Do you offer corporate training packages?",
+    question: "Is bespoke training available?",
     answer:
-      "Yes. Employer Portal supports multiple employee accounts, bulk enrolment, assigned programmes, deadlines, and progress reporting for organisation administrators.",
-  },
-  {
-    question: "How do video lessons work?",
-    answer:
-      "Enrolled learners stream lessons through our secure video player with progress tracking, playback speed controls, and resume support. Videos are not stored as public files on the website.",
+      "Yes. Alongside our eight core CPD courses, bespoke programmes can be scoped for larger organisations. Enquire via /contact.",
   },
   {
     question: "What payment methods do you accept?",
     answer:
-      "Payments are processed securely via Stripe, supporting UK debit and credit cards, with Apple Pay and Google Pay where available.",
+      "Payments will be processed securely via Stripe for card checkout, with invoices available for organisations. VAT treatment will be confirmed before paid launch.",
   },
   {
     question: "Is my data protected under UK GDPR?",
     answer:
-      "We design the platform with UK data protection requirements in mind, including privacy notices, access controls, and processes for data access and deletion requests. See our Privacy Policy for details.",
+      "Yes — we provide a UK GDPR privacy notice, cookie controls, and processes for access and deletion requests. See /privacy and /cookies.",
+  },
+  {
+    question: "How do I get an accessible copy of a course?",
+    answer:
+      "Email support@evenbettertraining.co.uk with “Accessibility” in the subject line. See /accessibility for our Equality Act / WCAG intent statement.",
   },
 ];
 
 export const whyPoints = [
   {
-    title: "UK-focused professional training",
+    title: "Commercial CPD for national scale",
     description:
-      "Courses designed for UK workplaces, compliance awareness, and practical skills development.",
+      "Friendly delivery with the dashboards, licences, and reporting larger contracts need.",
   },
   {
     title: "Learn at your own pace",
@@ -148,32 +167,32 @@ export const whyPoints = [
       "Structured video lessons, assessments, and progress tracking that fit around work and life.",
   },
   {
-    title: "Verifiable certificates",
+    title: "Clear certificates",
     description:
-      "Earn completion certificates with unique IDs and public verification where eligible.",
+      "Completion certificates with unique IDs, indicative CPD hours, and honest claims language.",
   },
   {
-    title: "Built for individuals and teams",
+    title: "Individuals to Jobcentre partners",
     description:
-      "From personal subscriptions to full corporate training programmes with reporting.",
+      "From single enrolment to care-home bulk licences and partnership pathways.",
   },
 ];
 
 export const howItWorks = [
   {
     step: "1",
-    title: "Choose your path",
-    description: "Browse courses or select a subscription that matches your goals.",
+    title: "Enquire & quote",
+    description: "Tell us what you need — individual, group, or partnership — and get a quote.",
   },
   {
     step: "2",
-    title: "Learn with structure",
-    description: "Watch secure video lessons, download resources, and track progress.",
+    title: "Enrol & access",
+    description: "Complete enrolment, arrange payment or invoice, then start training.",
   },
   {
     step: "3",
-    title: "Prove your completion",
-    description: "Pass assessments and download your Positive Futures completion certificate.",
+    title: "Certificates & reporting",
+    description: "Download CPD certificates and track progress from management dashboards.",
   },
 ];
 
@@ -184,7 +203,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Practical ways UK managers can encourage continuous development without overwhelming teams.",
     date: "2026-02-12",
-    author: "Positive Futures Team",
+    author: "Even Better Training Team",
     category: "Corporate training",
   },
   {
@@ -193,16 +212,16 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "From clear outcomes to progress tracking — a buyer’s guide for individuals and businesses.",
     date: "2026-01-28",
-    author: "Positive Futures Team",
+    author: "Even Better Training Team",
     category: "Learning",
   },
   {
     slug: "completion-certificates-explained",
     title: "Completion certificates explained",
     excerpt:
-      "How Positive Futures certificates work, and how they differ from regulated qualifications.",
+      "How Even Better Training certificates work, and how they differ from regulated qualifications.",
     date: "2026-01-10",
-    author: "Positive Futures Team",
+    author: "Even Better Training Team",
     category: "Certificates",
   },
 ];

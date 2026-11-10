@@ -44,7 +44,7 @@ export function AuthForm({
     mode === "login"
       ? `Sign in to ${config.product}.`
       : mode === "register"
-        ? "Join Evenbetters Academy as a learner."
+        ? "Join Even Better Training as a learner."
         : "Enter your email and we will send reset instructions.";
 
   const submit =
@@ -56,21 +56,21 @@ export function AuthForm({
 
   return (
     <div>
-      <p className="text-xs font-bold tracking-wide text-[var(--eb-teal)] uppercase">
+      <p className="text-xs font-bold tracking-wide text-teal-300 uppercase">
         {config.product}
       </p>
-      <h1 className="mt-2 font-heading text-2xl font-semibold text-[var(--eb-navy)]">
+      <h1 className="mt-2 font-heading text-2xl font-semibold text-white">
         {title}
       </h1>
-      <p className="mt-2 text-sm text-slate-600">{description}</p>
+      <p className="mt-2 text-sm text-slate-400">{description}</p>
 
       {state.error ? (
-        <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
+        <div className="mt-4 rounded-xl border border-rose-400/40 bg-rose-500/10 p-3 text-sm text-rose-200">
           {state.error}
         </div>
       ) : null}
       {state.success ? (
-        <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm text-teal-900">
+        <div className="mt-4 rounded-xl border border-teal-400/40 bg-teal-500/10 p-3 text-sm text-teal-100">
           {state.success}
         </div>
       ) : null}
@@ -106,7 +106,7 @@ export function AuthForm({
           disabled={pending}
           className={cn(
             buttonVariants({ size: "lg" }),
-            "w-full justify-center border-0 bg-[var(--eb-amber)] text-lg font-bold text-white hover:bg-amber-600 disabled:opacity-60",
+            "w-full justify-center border-0 bg-[var(--eb-amber)] text-lg font-bold text-slate-950 hover:bg-amber-400 disabled:opacity-60",
           )}
         >
           {pending ? "Please wait…" : submit}
@@ -120,7 +120,7 @@ export function AuthForm({
             type="submit"
             className={cn(
               buttonVariants({ size: "lg", variant: "outline" }),
-              "w-full justify-center border-[var(--eb-navy)] text-base font-bold text-[var(--eb-navy)]",
+              "w-full justify-center border-white/25 bg-white/5 text-base font-bold text-white",
             )}
           >
             Explore demo {config.label.toLowerCase()} portal
@@ -128,25 +128,19 @@ export function AuthForm({
         </form>
       ) : null}
 
-      <div className="mt-6 space-y-2 text-center text-sm text-slate-600">
+      <div className="mt-6 space-y-2 text-center text-sm text-slate-400">
         {mode === "login" ? (
           <>
             {portal === "student" ? (
               <>
                 <p>
-                  <Link
-                    href="/forgot-password"
-                    className="text-[var(--eb-royal)] hover:underline"
-                  >
+                  <Link href="/forgot-password" className="text-amber-200 hover:underline">
                     Forgot password?
                   </Link>
                 </p>
                 <p>
                   New learner?{" "}
-                  <Link
-                    href="/register"
-                    className="font-medium text-[var(--eb-royal)] hover:underline"
-                  >
+                  <Link href="/register" className="font-medium text-amber-200 hover:underline">
                     Create an account
                   </Link>
                 </p>
@@ -160,20 +154,17 @@ export function AuthForm({
               <p className="mb-2 font-medium text-slate-500">Other portals</p>
               <div className="flex flex-wrap justify-center gap-2">
                 {portal !== "student" ? (
-                  <Link href="/login" className="text-[var(--eb-royal)] hover:underline">
+                  <Link href="/login" className="text-amber-200 hover:underline">
                     Student login
                   </Link>
                 ) : null}
                 {portal !== "instructor" ? (
-                  <Link
-                    href="/instructor/login"
-                    className="text-amber-700 hover:underline"
-                  >
+                  <Link href="/instructor/login" className="text-amber-200 hover:underline">
                     Trainer login
                   </Link>
                 ) : null}
                 {portal !== "admin" ? (
-                  <Link href="/admin/login" className="text-slate-800 hover:underline">
+                  <Link href="/admin/login" className="text-slate-200 hover:underline">
                     Admin login
                   </Link>
                 ) : null}
@@ -184,7 +175,7 @@ export function AuthForm({
         {mode === "register" ? (
           <p>
             Already registered?{" "}
-            <Link href="/login" className="font-medium text-[var(--eb-royal)] hover:underline">
+            <Link href="/login" className="font-medium text-amber-200 hover:underline">
               Student login
             </Link>
           </p>
@@ -192,7 +183,7 @@ export function AuthForm({
         {mode === "forgot-password" ? (
           <p>
             Remembered your password?{" "}
-            <Link href="/login" className="font-medium text-[var(--eb-royal)] hover:underline">
+            <Link href="/login" className="font-medium text-amber-200 hover:underline">
               Log in
             </Link>
           </p>

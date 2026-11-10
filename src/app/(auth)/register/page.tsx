@@ -5,7 +5,7 @@ import { AuthForm } from "@/components/auth/auth-form";
 
 export const metadata: Metadata = {
   title: "Register",
-  description: "Create your Evenbetters Academy account.",
+  description: "Create your Even Better Training account.",
 };
 
 export default function RegisterPage() {

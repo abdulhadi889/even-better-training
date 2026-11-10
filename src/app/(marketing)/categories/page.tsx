@@ -1,64 +1,80 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { categories, courses } from "@/data/marketing";
-import { Section, SectionHeading } from "@/components/marketing/section";
+import { getCategoryColor } from "@/config/colors";
+import { PageHero } from "@/components/marketing/page-hero";
+import { Section } from "@/components/marketing/section";
 
 export const metadata: Metadata = {
   title: "Training categories",
-  description: "Browse Evenbetters training by industry and skill area.",
+  description: "Browse Even Better Training training by industry and skill area.",
 };
 
 export default function CategoriesPage() {
   return (
-    <Section>
-      <SectionHeading
-        eyebrow="Categories"
-        title="Training categories"
-        description="Industry-focused course groups for UK professional development."
+    <div className="pft-page-enter">
+      <PageHero
+        scene="section"
+        eyebrow="Training areas"
+        title="Categories built for real UK pathways"
+        description="Industry-focused course groups for employability, care, childcare, compliance, and wellbeing."
+        ctas={[{ href: "/courses", label: "Browse catalogue", variant: "secondary" }]}
       />
-      <div className="space-y-8">
-        {categories.map((category) => {
-          const related = courses.filter((c) => c.categorySlug === category.slug);
-          return (
-            <section
-              key={category.slug}
-              id={category.slug}
-              className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-            >
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <h2 className="font-heading text-2xl font-semibold text-[var(--eb-navy)]">
-                    {category.name}
-                  </h2>
-                  <p className="mt-2 text-sm text-slate-600">{category.description}</p>
+
+      <Section tone="mist" className="pt-10 sm:pt-12">
+        <div data-animate="stagger" className="space-y-6">
+          {categories.map((category) => {
+            const related = courses.filter((c) => c.categorySlug === category.slug);
+            const color = getCategoryColor(category.slug);
+            return (
+              <section
+                key={category.slug}
+                id={category.slug}
+                className="hover-lift scroll-mt-28 overflow-hidden rounded-[1.75rem] glass-panel"
+              >
+                <div
+                  className="h-1.5 w-full"
+                  style={{ background: `linear-gradient(90deg, ${color.from}, ${color.to})` }}
+                />
+                <div className="p-6 sm:p-8">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                      <h2 className="font-heading text-2xl font-bold text-white">{category.name}</h2>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+                        {category.description}
+                      </p>
+                    </div>
+                    <Link href="/courses" className="text-sm font-bold text-amber-200 hover:underline">
+                      View in catalogue
+                    </Link>
+                  </div>
+                  <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+                    {related.length === 0 ? (
+                      <li className="rounded-xl border border-dashed border-white/15 px-4 py-6 text-sm text-slate-500">
+                        Courses coming soon in this area.
+                      </li>
+                    ) : (
+                      related.map((course) => (
+                        <li key={course.id}>
+                          <Link
+                            href={`/courses/${course.slug}`}
+                            className="block rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-amber-400/40 hover:bg-amber-400/10"
+                          >
+                            {course.title}
+                            <span className="mt-1 block text-xs font-medium text-slate-500">
+                              {course.durationHours} CPD hours · {course.durationHours} CPD points
+                            </span>
+                          </Link>
+                        </li>
+                      ))
+                    )}
+                  </ul>
                 </div>
-                <Link
-                  href={`/courses?category=${category.slug}`}
-                  className="text-sm font-medium text-[var(--eb-royal)] hover:underline"
-                >
-                  View in catalogue
-                </Link>
-              </div>
-              <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                {related.length === 0 ? (
-                  <li className="text-sm text-slate-500">Courses coming soon.</li>
-                ) : (
-                  related.map((course) => (
-                    <li key={course.id}>
-                      <Link
-                        href={`/courses/${course.slug}`}
-                        className="text-sm font-medium text-slate-700 hover:text-[var(--eb-navy)]"
-                      >
-                        {course.title}
-                      </Link>
-                    </li>
-                  ))
-                )}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
-    </Section>
+              </section>
+            );
+          })}
+        </div>
+      </Section>
+    </div>
   );
 }

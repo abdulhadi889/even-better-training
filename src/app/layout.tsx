@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
-import { Lato } from "next/font/google";
+import { Figtree, Sora } from "next/font/google";
 import { brand } from "@/config/brand";
+import { GsapProvider } from "@/components/motion/gsap-provider";
 import "./globals.css";
 
-const lato = Lato({
-  variable: "--font-lato",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
   display: "swap",
-  preload: true,
-  weight: ["400", "700", "900"],
-  adjustFontFallback: true,
+  weight: ["500", "600", "700", "800"],
+});
+
+const figtree = Figtree({
+  variable: "--font-figtree",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -27,9 +33,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GB" className={`${lato.variable} h-full`}>
-      <body className={`${lato.className} flex min-h-full flex-col antialiased`}>
-        {children}
+    <html lang="en-GB" className={`${sora.variable} ${figtree.variable} dark h-full`}>
+      <body className={`${figtree.className} flex min-h-full flex-col antialiased`}>
+        <GsapProvider>{children}</GsapProvider>
       </body>
     </html>
   );

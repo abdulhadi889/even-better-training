@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Even Better Training">
+  <defs>
+    <linearGradient id="ebt-teal" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="#042f2e"/>
+  <circle cx="64" cy="64" r="60" fill="none" stroke="#134e4a" stroke-width="4"/>
+  <!-- book -->
+  <path d="M38 44c10 0 16-4 26-4s16 4 26 4v42c-10-2-16-6-26-6s-16 4-26 6V44z" fill="url(#ebt-teal)"/>
+  <path d="M64 40v42" stroke="#042f2e" stroke-width="3" stroke-linecap="round"/>
+  <!-- progress tick / upward arrow accent -->
+  <path d="M78 34l10 8 18-22" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 20v20h-8" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

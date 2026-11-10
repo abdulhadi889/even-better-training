@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
-import { brand } from "@/config/brand";
 import { getCourseBySlug, courses } from "@/data/pft-courses";
+import { CpdClaimsNotice, CpdMetaChips } from "@/components/marketing/cpd-claims-notice";
+import { PageHero } from "@/components/marketing/page-hero";
 import { Section } from "@/components/marketing/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -37,61 +38,99 @@ export default async function CourseDetailPage({
   if (!course) notFound();
 
   return (
-    <Section className="py-10 sm:py-14">
-      <nav className="mb-4 text-sm text-slate-500" aria-label="Breadcrumb">
-        Home › Course Catalogue › {course.title}
-      </nav>
-
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="pft-page-enter">
+      <PageHero
+        scene="section"
+        eyebrow={course.category}
+        title={course.title}
+        description={course.description}
+        ctas={[
+          { href: `/student/learn/${course.slug}`, label: "Start / continue course" },
+          { href: "/login", label: "Learner login", variant: "secondary" },
+          { href: "/cpd-certificates", label: "CPD guidance", variant: "ghost" },
+        ]}
+      >
         <div className="flex flex-wrap gap-2">
           {course.accreditation.map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-[var(--eb-amber)]"
+              className="rounded-full bg-white/5 px-3 py-1 text-xs font-bold tracking-wide text-amber-200 uppercase ring-1 ring-amber-400/30"
             >
               {tag}
             </span>
           ))}
         </div>
-        <h1 className="mt-4 font-heading text-3xl text-[var(--eb-navy)]">{course.title}</h1>
-        <p className="mt-3 max-w-3xl text-base text-slate-600">{course.description}</p>
-        <p className="mt-4 text-sm text-slate-500">
-          {course.durationHours} hours · {course.lessons} lessons · Trainer: {course.instructor}
-        </p>
+      </PageHero>
 
-        <h2 className="mt-8 font-heading text-xl text-[var(--eb-navy)]">Learning aims</h2>
-        <ul className="mt-3 space-y-2 text-base text-slate-700">
-          {course.learningAims.map((aim) => (
-            <li key={aim} className="flex gap-2">
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[var(--eb-completed)]" />
-              {aim}
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-6 text-sm text-slate-500">{brand.certificateDisclaimer}</p>
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href={`/student/learn/${course.slug}`}
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "border-0 bg-[var(--eb-amber)] text-lg font-bold text-white hover:bg-amber-600",
-            )}
-          >
-            Start / continue course
+      <Section tone="mist" className="pt-10 sm:pt-12">
+        <nav className="mb-6 text-sm text-slate-500" aria-label="Breadcrumb">
+          <Link href="/" className="hover:text-white">
+            Home
           </Link>
-          <Link
-            href="/login"
-            className={cn(
-              buttonVariants({ size: "lg", variant: "outline" }),
-              "border-[var(--eb-navy)] font-bold text-[var(--eb-navy)]",
-            )}
-          >
-            Learner login
+          {" › "}
+          <Link href="/courses" className="hover:text-white">
+            Course Catalogue
           </Link>
+          {" › "}
+          <span className="text-slate-300">{course.title}</span>
+        </nav>
+
+        <div data-animate="fade-up" className="glass-panel rounded-[1.75rem] p-6 sm:p-8">
+          <CpdMetaChips course={course} />
+
+          <h2 className="mt-10 font-heading text-xl font-bold text-white">Learning aims</h2>
+          <ul className="mt-4 space-y-3 text-base text-slate-300">
+            {course.learningAims.map((aim) => (
+              <li key={aim} className="flex gap-3">
+                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-teal-300" />
+                {aim}
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-10 font-heading text-xl font-bold text-white">Modules</h2>
+          <ol className="mt-4 space-y-3">
+            {course.modules.map((module, index) => (
+              <li
+                key={module.id}
+                className="rounded-2xl border border-white/10 bg-white/5 px-4 py-4"
+              >
+                <p className="text-sm font-bold text-white">
+                  {index + 1}. {module.title}
+                </p>
+                <p className="mt-1 text-sm text-slate-400">
+                  {module.type} · {module.durationMin} min — {module.summary}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-8">
+            <CpdClaimsNotice course={course} />
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href={`/student/learn/${course.slug}`}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "hover-lift border-0 bg-[var(--eb-amber)] text-lg font-bold text-slate-950 hover:bg-amber-400",
+              )}
+            >
+              Start / continue course
+            </Link>
+            <Link
+              href="/courses"
+              className={cn(
+                buttonVariants({ size: "lg", variant: "outline" }),
+                "border-white/25 bg-white/5 font-bold text-white",
+              )}
+            >
+              Back to catalogue
+            </Link>
+          </div>
         </div>
-      </div>
-    </Section>
+      </Section>
+    </div>
   );
 }

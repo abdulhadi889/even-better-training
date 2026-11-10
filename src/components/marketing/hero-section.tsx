@@ -45,22 +45,22 @@ export function HeroSection() {
         <div className="hero-copy relative z-10">
           <p className="hero-brand-mark mb-5 font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
             <span className="hero-brand-gradient bg-clip-text text-transparent">
-              Evenbetters
+              Even Better
             </span>
             <span className="mt-1 block text-2xl font-semibold tracking-wide text-white/90 sm:text-3xl">
-              Academy
+              Training Ltd
             </span>
           </p>
 
-          <p className="hero-pill mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-amber-200 uppercase backdrop-blur-sm">
-            <Sparkles className="size-3.5 text-amber-300" />
-            Learn Better. Grow Further.
+          <p className="hero-pill mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-orange-200 uppercase backdrop-blur-sm">
+            <Sparkles className="size-3.5 text-orange-300" />
+            {brand.tagline}
           </p>
 
-          <h1 className="font-heading max-w-[14ch] text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-[3.45rem]">
-            Build Your Skills.{" "}
+          <h1 className="font-heading max-w-[16ch] text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-[3.45rem]">
+            Even better training.{" "}
             <span className="hero-headline-gradient bg-clip-text text-transparent">
-              Unlock Your Potential.
+              Even better results.
             </span>
           </h1>
 

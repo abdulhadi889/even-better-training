@@ -23,19 +23,19 @@ export function Logo({
         alt={`${brand.name} logo`}
         width={48}
         height={48}
-        className="size-11 rounded-full object-cover shadow-sm ring-2 ring-white"
+        className="size-11 rounded-full object-cover shadow-sm ring-2 ring-teal-400/40 transition group-hover:ring-orange-400/70"
         priority
       />
       <span className="min-w-0">
         <span
           className={cn(
-            "font-heading block text-[1.05rem] leading-tight font-bold sm:text-lg",
+            "font-heading block text-[1.05rem] leading-tight font-bold tracking-tight sm:text-lg",
             light ? "text-white" : "text-[var(--eb-navy)]",
           )}
         >
           {compact ? brand.shortName : brand.name}
         </span>
-        {showTagline || !compact ? (
+        {showTagline ? (
           <span
             className={cn(
               "mt-0.5 block text-[11px] leading-snug",
