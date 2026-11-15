@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Even Better Services LTD">
+  <defs>
+    <linearGradient id="ebs-field" x1="10" y1="6" x2="86" y2="92" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1a3832"/>
+      <stop offset="1" stop-color="#0b1816"/>
+    </linearGradient>
+    <linearGradient id="ebs-gold" x1="22" y1="20" x2="74" y2="78" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff8ee"/>
+      <stop offset="0.5" stop-color="#e8c48a"/>
+      <stop offset="1" stop-color="#b47a2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="url(#ebs-field)"/>
+  <rect x="3.25" y="3.25" width="89.5" height="89.5" rx="19" fill="none" stroke="url(#ebs-gold)" stroke-width="1.5"/>
+  <text x="48" y="58" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', Palatino, 'Times New Roman', serif" font-size="34" font-weight="700" fill="url(#ebs-gold)" letter-spacing="0.5">EB</text>
+  <path d="M30 70h36" stroke="url(#ebs-gold)" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

@@ -17,7 +17,7 @@ export default function TermsPage() {
     >
       <LegalH2>1. Who we are</LegalH2>
       <p>
-        {brand.legalName} trading as {brand.name} (“we”, “us”). Contact: {brand.contactEmail}.
+        {brand.legalName} (“we”, “us”). Contact: {brand.contactEmail}.
         Company particulars: see{" "}
         <a href="/company" className="font-bold text-[var(--eb-sky)] underline">
           Company information

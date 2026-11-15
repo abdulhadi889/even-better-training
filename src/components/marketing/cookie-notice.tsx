@@ -46,7 +46,7 @@ export function CookieNotice() {
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      className="fixed inset-x-0 bottom-0 z-[60] p-4 sm:p-6"
+      className="fixed inset-x-0 bottom-0 z-[80] p-4 sm:p-6"
     >
       <div className="glass-panel mx-auto flex max-w-3xl flex-col gap-4 rounded-[1.5rem] p-5 sm:flex-row sm:items-end sm:gap-6">
         <div className="flex-1">

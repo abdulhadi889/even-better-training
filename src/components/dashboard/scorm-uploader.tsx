@@ -1,138 +1,250 @@
 "use client";
 
-import { useState } from "react";
-import { Upload, FileArchive, CheckCircle2 } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import { CheckCircle2, Download, FileArchive, Trash2, Upload } from "lucide-react";
+import {
+  deleteCloudScorm,
+  downloadCloudScorm,
+  listCloudScormPackages,
+  saveScormToCloud,
+  uploadUnpackedCourse,
+} from "@/lib/scorm-cloud";
+import {
+  deleteScormPackage,
+  getScormBlob,
+  listScormPackages,
+  saveScormPackage,
+  type ScormRecord,
+} from "@/lib/scorm-library";
+import { extractZip, readScormPackage, type ScormPackageInfo } from "@/lib/scorm-package";
 
-const demoLibrary = [
-  {
-    id: "scorm_1",
-    title: "Safeguarding Adults Awareness.zip",
-    provider: "External CPD partner",
-    status: "Ready",
-    uploadedAt: "2026-10-12",
-  },
-  {
-    id: "scorm_2",
-    title: "Infection Prevention Control.zip",
-    provider: "Skills for Care pack",
-    status: "Ready",
-    uploadedAt: "2026-10-18",
-  },
-  {
-    id: "scorm_3",
-    title: "Moving Handling Awareness.zip",
-    provider: "Licensed supplier",
-    status: "Processing",
-    uploadedAt: "2026-11-02",
-  },
-];
+function formatSize(bytes: number) {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function packageInput(id: string, info: ScormPackageInfo, file: Blob, fileName: string) {
+  return {
+    id,
+    title: info.title,
+    description: info.description,
+    scormVersion: info.scormVersion,
+    launchHref: info.launchHref,
+    lessons: info.lessons,
+    file,
+    fileName,
+  };
+}
 
 export function ScormUploader({ title }: { title: string }) {
-  const [fileName, setFileName] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
+  const [packages, setPackages] = useState<ScormRecord[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState<ScormRecord | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function load() {
+      const local = await listScormPackages().catch(() => [] as ScormRecord[]);
+      try {
+        let cloud = await listCloudScormPackages();
+        for (const item of local) {
+          const already = cloud.some(
+            (row) => row.id === item.id || (row.fileName === item.fileName && row.size === item.size),
+          );
+          if (already || !item.launchHref) continue;
+          const blob = await getScormBlob(item.id);
+          if (!blob) continue;
+          const uploaded = await saveScormToCloud(
+            packageInput(
+              item.id,
+              {
+                title: item.title,
+                description: item.description ?? "",
+                scormVersion: item.scormVersion === "2004" ? "2004" : "1.2",
+                launchHref: item.launchHref,
+                lessons: item.lessons ?? [],
+              },
+              blob,
+              item.fileName,
+            ),
+          );
+          cloud = [uploaded, ...cloud.filter((row) => row.id !== uploaded.id)];
+        }
+        if (!cancelled) {
+          setPackages(cloud);
+          setError(null);
+        }
+      } catch (cause) {
+        if (cancelled) return;
+        setPackages(local);
+        setError(
+          cause instanceof Error
+            ? `${cause.message} Files already on this browser are still listed.`
+            : "Supabase could not be reached.",
+        );
+      }
+    }
+
+    load().catch(() => {
+      if (!cancelled) setError("The course library could not be opened.");
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function onFile(file: File | null) {
+    setError(null);
+    setSaved(null);
+    if (!file) return;
+
+    setBusy(true);
+    let local: ScormRecord | null = null;
+    try {
+      const info = await readScormPackage(file);
+      const id = crypto.randomUUID();
+      local = await saveScormPackage(packageInput(id, info, file, file.name));
+      const cloud = await saveScormToCloud(packageInput(id, info, file, file.name));
+      const files = await extractZip(new Uint8Array(await file.arrayBuffer()));
+      await uploadUnpackedCourse(id, files);
+      setPackages((current) => [cloud, ...current.filter((row) => row.id !== id)]);
+      setSaved(cloud);
+    } catch (cause) {
+      if (local) {
+        const savedLocal = local;
+        setPackages((current) => [
+          savedLocal,
+          ...current.filter((row) => row.id !== savedLocal.id),
+        ]);
+      }
+      const message = cause instanceof Error ? cause.message : "The package could not be saved.";
+      setError(
+        local
+          ? `${message} A copy is on this browser only until Supabase can store it.`
+          : message,
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function download(item: ScormRecord) {
+    if (item.storagePath) {
+      await downloadCloudScorm(item.storagePath, item.fileName);
+      return;
+    }
+    const blob = await getScormBlob(item.id);
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = item.fileName;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function remove(item: ScormRecord) {
+    if (item.storagePath) await deleteCloudScorm(item.id, item.storagePath);
+    await deleteScormPackage(item.id).catch(() => undefined);
+    setPackages((current) => current.filter((row) => row.id !== item.id));
+    if (saved?.id === item.id) setSaved(null);
+  }
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="font-heading text-xl text-[var(--eb-navy)]">{title}</h2>
-        <p className="mt-2 text-base text-slate-600">
-          Upload licensed SCORM packages from partner companies. Packages are stored for course
-          assignment — no autoplay, learner starts content when ready.
+      <form className="portal-panel p-6" onSubmit={(event) => event.preventDefault()}>
+        <h2 className="font-heading text-xl text-[#f4efe6]">{title}</h2>
+        <p className="mt-2 max-w-2xl text-base text-[#cbbfae]">
+          Upload a SCORM zip. The title, version, launch file, and lessons are read from the
+          package and the file is stored in Supabase, so it stays available from any browser.
         </p>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="course-title">Course title</Label>
-            <Input id="course-title" placeholder="e.g. Safeguarding Adults Awareness" />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="accreditation">Accreditation tag</Label>
-            <Input id="accreditation" placeholder="CPD-Accredited / Skills for Care Aligned" />
-          </div>
-        </div>
-
-        <label
-          htmlFor="scorm-file"
-          className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center hover:border-[var(--eb-amber)] hover:bg-orange-50"
-        >
-          <Upload className="size-8 text-[var(--eb-amber)]" />
-          <span className="mt-3 text-base font-bold text-[var(--eb-navy)]">
-            Choose SCORM .zip file
+        <label className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[#d4a574]/40 bg-white/5 px-6 py-10 text-center hover:border-[#d4a574]">
+          <Upload className="size-8 text-[#e4c39a]" />
+          <span className="mt-3 text-base font-semibold text-[#f4efe6]">
+            {busy ? "Saving to Supabase…" : "Upload SCORM .zip"}
           </span>
-          <span className="mt-1 text-sm text-slate-500">
-            SCORM 1.2 / 2004 packages from partner suppliers
-          </span>
+          <span className="mt-1 text-sm text-[#cbbfae]">Up to 80 MB. Details are filled in automatically.</span>
           <input
-            id="scorm-file"
             type="file"
             accept=".zip,application/zip"
             className="sr-only"
+            disabled={busy}
             onChange={(event) => {
-              const file = event.target.files?.[0];
-              setFileName(file?.name ?? null);
-              setSaved(false);
+              const file = event.target.files?.[0] ?? null;
+              event.target.value = "";
+              void onFile(file);
             }}
           />
         </label>
 
-        {fileName ? (
-          <p className="mt-3 flex items-center gap-2 text-sm font-bold text-[var(--eb-navy)]">
-            <FileArchive className="size-4" />
-            {fileName}
-          </p>
+        {error ? <p className="mt-3 text-sm font-semibold text-[#fb7185]">{error}</p> : null}
+        {saved?.storagePath ? (
+          <div className="mt-4 rounded-2xl border border-[#d4a574]/30 bg-white/5 p-4">
+            <p className="flex items-center gap-2 font-semibold text-[#e4c39a]">
+              <CheckCircle2 className="size-4" />
+              Saved in Supabase
+            </p>
+            <p className="mt-2 font-heading text-lg text-[#f4efe6]">{saved.title}</p>
+            <p className="mt-1 text-sm text-[#cbbfae]">
+              SCORM {saved.scormVersion} · {saved.lessons?.length ?? 0} lessons · opens{" "}
+              {saved.launchHref}
+            </p>
+            {saved.description ? (
+              <p className="mt-2 text-sm text-[#d7cfc3]">{saved.description}</p>
+            ) : null}
+          </div>
         ) : null}
+      </form>
 
-        <button
-          type="button"
-          className={cn(
-            buttonVariants({ size: "lg" }),
-            "mt-5 border-0 bg-[var(--eb-amber)] font-bold text-white hover:bg-amber-600",
-          )}
-          onClick={() => setSaved(true)}
-          disabled={!fileName}
-        >
-          Upload SCORM package
-        </button>
-
-        {saved ? (
-          <p className="mt-3 flex items-center gap-2 text-sm font-bold text-[var(--eb-completed)]">
-            <CheckCircle2 className="size-4" />
-            Demo upload recorded — package queued for packaging into a CPD course.
-          </p>
-        ) : null}
-      </section>
-
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h3 className="font-heading text-lg text-[var(--eb-navy)]">SCORM library</h3>
-        <div className="mt-4 divide-y divide-slate-100">
-          {demoLibrary.map((item) => (
-            <div
-              key={item.id}
-              className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div>
-                <p className="font-bold text-[var(--eb-navy)]">{item.title}</p>
-                <p className="text-sm text-slate-500">
-                  {item.provider} · Uploaded {item.uploadedAt}
-                </p>
-              </div>
-              <span
-                className={cn(
-                  "text-sm font-bold",
-                  item.status === "Ready"
-                    ? "text-[var(--eb-completed)]"
-                    : "text-[var(--eb-progress)]",
-                )}
+      <section className="portal-panel p-6">
+        <h3 className="font-heading text-lg text-[#f4efe6]">SCORM library</h3>
+        {packages.length === 0 ? (
+          <p className="mt-3 text-sm text-[#cbbfae]">No packages yet. Upload a zip above.</p>
+        ) : (
+          <div className="mt-4 divide-y divide-[#d4a574]/15">
+            {packages.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
-                {item.status}
-              </span>
-            </div>
-          ))}
-        </div>
+                <div>
+                  <p className="font-semibold text-[#f4efe6]">{item.title}</p>
+                  <p className="text-sm text-[#cbbfae]">
+                    <FileArchive className="mr-1 inline size-3.5 text-[#e4c39a]" />
+                    {item.fileName} · SCORM {item.scormVersion || "package"} · {formatSize(item.size)} ·{" "}
+                    {item.uploadedAt.slice(0, 10)}
+                    {item.storagePath ? " · Supabase" : " · this browser only"}
+                  </p>
+                  {item.lessons && item.lessons.length > 0 ? (
+                    <p className="mt-1 text-sm text-[#d7cfc3]">{item.lessons.join(" · ")}</p>
+                  ) : null}
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => download(item)}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#d4a574]/40 px-3 py-1.5 text-sm font-semibold text-[#f4efe6] hover:bg-[#d4a574]/15"
+                  >
+                    <Download className="size-3.5" />
+                    Download
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => remove(item)}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#d4a574]/20 px-3 py-1.5 text-sm font-semibold text-[#cbbfae] hover:text-[#f4efe6]"
+                  >
+                    <Trash2 className="size-3.5" />
+                    Remove
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

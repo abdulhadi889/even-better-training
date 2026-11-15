@@ -23,7 +23,59 @@ async function getRoles(
     .filter((name: string | undefined): name is Role => Boolean(name));
 }
 
+function hasSessionHint(request: NextRequest) {
+  if (request.cookies.has("pft_demo_portal")) return true;
+  return request.cookies.getAll().some((cookie) => cookie.name.includes("auth-token"));
+}
+
 export async function updateSession(request: NextRequest) {
+  const path = request.nextUrl.pathname;
+  const needsSession =
+    path.startsWith("/student") ||
+    path.startsWith("/admin") ||
+    path.startsWith("/instructor") ||
+    path.startsWith("/business") ||
+    path === "/login" ||
+    path === "/register" ||
+    path === "/forgot-password";
+
+  if (!needsSession) {
+    return NextResponse.next({ request });
+  }
+
+  const signedIn = hasSessionHint(request);
+  const loginPage =
+    path === "/login" ||
+    path === "/register" ||
+    path === "/forgot-password" ||
+    path.endsWith("/login");
+
+  if (!signedIn) {
+    if (path.startsWith("/student") || path.startsWith("/business")) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.searchParams.set("next", path);
+      return NextResponse.redirect(url);
+    }
+    if (path.startsWith("/instructor") && !path.startsWith("/instructor/login")) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/instructor/login";
+      url.searchParams.set("next", path);
+      return NextResponse.redirect(url);
+    }
+    if (path.startsWith("/admin") && !path.startsWith("/admin/login")) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin/login";
+      url.searchParams.set("next", path);
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next({ request });
+  }
+
+  if (!loginPage) {
+    return NextResponse.next({ request });
+  }
+
   let supabaseResponse = NextResponse.next({ request });
   const env = getSupabaseEnv();
 
@@ -51,8 +103,6 @@ export async function updateSession(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  const path = request.nextUrl.pathname;
 
   const publicAuthPaths = [
     "/login",

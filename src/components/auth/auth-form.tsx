@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useState } from "react";
 import {
   resetPassword,
-  signIn,
   signUp,
   type AuthActionState,
 } from "@/features/authentication/actions";
+import { createClient } from "@/lib/supabase/client";
 import { enterDemoAction } from "@/features/authentication/demo-actions";
 import { PORTAL_CONFIG, type Portal } from "@/lib/permissions/roles";
 import { buttonVariants } from "@/components/ui/button";
@@ -28,9 +29,12 @@ export function AuthForm({
   nextPath?: string;
   portal?: Portal;
 }) {
-  const action =
-    mode === "login" ? signIn : mode === "register" ? signUp : resetPassword;
-  const [state, formAction, pending] = useActionState(action, initialState);
+  const action = mode === "register" ? signUp : resetPassword;
+  const [state, formAction, actionPending] = useActionState(action, initialState);
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [loginPending, setLoginPending] = useState(false);
+  const router = useRouter();
+  const pending = mode === "login" ? loginPending : actionPending;
   const config = PORTAL_CONFIG[portal];
 
   const title =
@@ -64,9 +68,9 @@ export function AuthForm({
       </h1>
       <p className="mt-2 text-sm text-slate-400">{description}</p>
 
-      {state.error ? (
+      {loginError || state.error ? (
         <div className="mt-4 rounded-xl border border-rose-400/40 bg-rose-500/10 p-3 text-sm text-rose-200">
-          {state.error}
+          {loginError || state.error}
         </div>
       ) : null}
       {state.success ? (
@@ -75,7 +79,37 @@ export function AuthForm({
         </div>
       ) : null}
 
-      <form action={formAction} className="mt-6 space-y-4">
+      <form
+        action={mode === "login" ? undefined : formAction}
+        className="mt-6 space-y-4"
+        onSubmit={
+          mode === "login"
+            ? async (event) => {
+                event.preventDefault();
+                const form = new FormData(event.currentTarget);
+                setLoginPending(true);
+                setLoginError(null);
+                try {
+                  const supabase = createClient();
+                  const { error } = await supabase.auth.signInWithPassword({
+                    email: String(form.get("email") || ""),
+                    password: String(form.get("password") || ""),
+                  });
+                  if (error) {
+                    setLoginError(error.message);
+                    setLoginPending(false);
+                    return;
+                  }
+                  router.push(nextPath || config.dashboardPath);
+                  router.refresh();
+                } catch (cause) {
+                  setLoginError(cause instanceof Error ? cause.message : "Unable to sign in");
+                  setLoginPending(false);
+                }
+              }
+            : undefined
+        }
+      >
         <input type="hidden" name="portal" value={portal} />
         {nextPath ? <input type="hidden" name="next" value={nextPath} /> : null}
         {mode === "register" ? (
@@ -150,26 +184,6 @@ export function AuthForm({
                 Trainer and admin accounts are created by platform administrators.
               </p>
             )}
-            <div className="pt-3 text-xs">
-              <p className="mb-2 font-medium text-slate-500">Other portals</p>
-              <div className="flex flex-wrap justify-center gap-2">
-                {portal !== "student" ? (
-                  <Link href="/login" className="text-amber-200 hover:underline">
-                    Student login
-                  </Link>
-                ) : null}
-                {portal !== "instructor" ? (
-                  <Link href="/instructor/login" className="text-amber-200 hover:underline">
-                    Trainer login
-                  </Link>
-                ) : null}
-                {portal !== "admin" ? (
-                  <Link href="/admin/login" className="text-slate-200 hover:underline">
-                    Admin login
-                  </Link>
-                ) : null}
-              </div>
-            </div>
           </>
         ) : null}
         {mode === "register" ? (

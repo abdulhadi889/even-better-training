@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { brand, audienceSegments, bookingSteps } from "@/config/brand";
 import { faqs, getPopularCourses, testimonials } from "@/data/marketing";
-import { PageHero } from "@/components/marketing/page-hero";
+import { CoursePackages } from "@/components/marketing/course-packages";
+import { LandingHero } from "@/components/marketing/landing-hero";
 import { Section } from "@/components/marketing/section";
-import { SceneCanvas } from "@/components/motion/scene-canvas";
 import { ContactForm } from "@/components/marketing/contact-form";
 import {
   Accordion,
@@ -19,48 +19,11 @@ export default function HomePage() {
 
   return (
     <div className="pft-page-enter">
-      <PageHero
-        fullBleed
-        showBrandMark
-        scene="hero"
-        title={
-          <>
-            {brand.tagline.split(". ")[0]}.
-            <span className="mt-2 block text-orange-300">
-              {brand.tagline.split(". ").slice(1).join(". ")}
-            </span>
-          </>
-        }
-        description={brand.heroSubheadline}
-        ctas={[
-          { href: "/courses", label: "Browse CPD courses" },
-          { href: "/how-to-book", label: "How to book", variant: "secondary" },
-          { href: "/contact", label: "Enquire now", variant: "ghost" },
-        ]}
-      >
-        <div className="glass-panel w-full max-w-md rounded-[1.75rem] p-6 sm:p-7">
-          <p className="text-xs font-bold tracking-[0.18em] text-orange-300 uppercase">
-            Built for growth
-          </p>
-          <ul className="mt-5 space-y-4 text-base text-slate-200">
-            {[
-              "CPD courses for individuals & teams",
-              "Care home & organisation bulk licences",
-              "Jobcentre partnership pathways",
-              "Progress reporting, certificates & dashboards",
-            ].map((item) => (
-              <li key={item} className="flex gap-3">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-orange-400" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </PageHero>
+      <LandingHero />
 
       <Section tone="mist">
         <div data-animate="fade-up" className="mb-10 max-w-2xl">
-          <p className="text-xs font-bold tracking-[0.2em] text-orange-300 uppercase">
+          <p className="text-xs font-bold tracking-[0.2em] text-[#d4a574] uppercase">
             Who we train
           </p>
           <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
@@ -73,7 +36,7 @@ export default function HomePage() {
         </div>
         <div data-animate="stagger" className="grid gap-5 sm:grid-cols-2">
           {audienceSegments.map((segment) => (
-            <article key={segment.id} className="hover-lift glass-panel rounded-[1.5rem] p-6">
+            <article key={segment.id} className="premium-card rounded-[1.5rem] p-6">
               <h3 className="font-heading text-xl font-bold text-white">{segment.title}</h3>
               <p className="mt-3 text-base leading-relaxed text-slate-400">{segment.description}</p>
               <Link
@@ -90,21 +53,31 @@ export default function HomePage() {
         </div>
       </Section>
 
+      <Section className="bg-[#f4f6fb]">
+        <div data-animate="fade-up" className="mb-10 text-center">
+          <p className="text-xs font-bold tracking-[0.2em] text-[#5b4fc7] uppercase">Packages</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold text-[#1a2744] sm:text-4xl">
+            Buy a course, a 10 in 1 bundle, or a corporate bundle
+          </h2>
+        </div>
+        <CoursePackages />
+      </Section>
+
       <Section>
         <div
           data-animate="fade-up"
           className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-[0.2em] text-orange-300 uppercase">
-              Course catalogue
+            <p className="text-xs font-bold tracking-[0.2em] text-[#d4a574] uppercase">
+              Start courses
             </p>
             <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
-              Eight core CPD courses
+              Start courses
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
-              Safeguarding, compliance, care induction, EDI, and job-readiness — with bespoke
-              programmes available on request.
+              Tailored to each company&apos;s requirements — safeguarding, compliance, care
+              induction, EDI, and job-readiness.
             </p>
           </div>
           <Link
@@ -114,7 +87,7 @@ export default function HomePage() {
               "border-white/25 bg-white/5 font-bold text-white hover:bg-white/10",
             )}
           >
-            View full catalogue
+            Start courses
           </Link>
         </div>
 
@@ -122,13 +95,13 @@ export default function HomePage() {
           {popular.map((course) => (
             <article
               key={course.id}
-              className="hover-lift group glass-panel h-full rounded-[1.5rem] p-6"
+              className="group premium-card h-full p-6"
             >
               <div className="flex flex-wrap gap-2">
                 {course.accreditation.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-orange-400/10 px-2.5 py-1 text-[11px] font-bold tracking-wide text-orange-300 uppercase ring-1 ring-orange-400/30"
+                    className="rounded-full bg-orange-400/10 px-2.5 py-1 text-[11px] font-bold tracking-wide text-[#d4a574] uppercase ring-1 ring-orange-400/30"
                   >
                     {tag}
                   </span>
@@ -147,10 +120,10 @@ export default function HomePage() {
                 href={`/courses/${course.slug}`}
                 className={cn(
                   buttonVariants(),
-                  "mt-5 border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-orange-400",
+                  "btn-gold mt-5 rounded-full px-5 font-bold",
                 )}
               >
-                View course
+                Start course
               </Link>
             </article>
           ))}
@@ -158,17 +131,16 @@ export default function HomePage() {
         <p data-animate="fade-up" className="mt-8 text-center text-sm text-slate-500">
           Need something specific?{" "}
           <Link href="/contact" className="font-bold text-teal-300 underline">
-            Ask about bespoke training
+            Ask about bespoke packages
           </Link>
           .
         </p>
       </Section>
 
-      <section className="relative overflow-hidden border-y border-white/10 py-20">
-        <SceneCanvas variant="section" className="opacity-70" />
+      <section className="relative overflow-hidden border-y border-[#d4a574]/15 bg-[#0c1112] py-20">
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <div data-animate="fade-up" className="mb-10 max-w-2xl">
-            <p className="text-xs font-bold tracking-[0.2em] text-orange-300 uppercase">
+            <p className="text-xs font-bold tracking-[0.2em] text-[#d4a574] uppercase">
               How to book
             </p>
             <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
@@ -180,7 +152,7 @@ export default function HomePage() {
           </div>
           <div data-animate="stagger" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {bookingSteps.map((step) => (
-              <div key={step.step} className="hover-lift glass-panel rounded-2xl p-5">
+              <div key={step.step} className="premium-card rounded-2xl p-5">
                 <span className="inline-flex size-9 items-center justify-center rounded-full bg-teal-600/40 font-heading text-sm font-bold text-teal-200 ring-1 ring-teal-400/40">
                   {step.step}
                 </span>
@@ -194,7 +166,7 @@ export default function HomePage() {
               href="/how-to-book"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "hover-lift border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-orange-400",
+                "btn-gold h-12 rounded-full px-6 font-bold",
               )}
             >
               Full booking guide
@@ -205,7 +177,7 @@ export default function HomePage() {
 
       <Section tone="mist">
         <div data-animate="fade-up" className="mb-10 max-w-2xl">
-          <p className="text-xs font-bold tracking-[0.2em] text-orange-300 uppercase">
+          <p className="text-xs font-bold tracking-[0.2em] text-[#d4a574] uppercase">
             Progress &amp; reporting
           </p>
           <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
@@ -231,7 +203,7 @@ export default function HomePage() {
               body: "Quotes, invoices, and enrolment forms for care homes and larger organisations.",
             },
           ].map((item) => (
-            <article key={item.title} className="hover-lift glass-panel rounded-[1.5rem] p-6">
+            <article key={item.title} className="premium-card rounded-[1.5rem] p-6">
               <h3 className="font-heading text-xl font-bold text-white">{item.title}</h3>
               <p className="mt-3 text-base leading-relaxed text-slate-400">{item.body}</p>
             </article>
@@ -241,7 +213,7 @@ export default function HomePage() {
 
       <Section>
         <div data-animate="fade-up" className="mb-10 max-w-2xl">
-          <p className="text-xs font-bold tracking-[0.2em] text-orange-300 uppercase">
+          <p className="text-xs font-bold tracking-[0.2em] text-[#d4a574] uppercase">
             Testimonials
           </p>
           <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
@@ -250,7 +222,7 @@ export default function HomePage() {
         </div>
         <div data-animate="stagger" className="grid gap-5 md:grid-cols-3">
           {testimonials.map((item) => (
-            <blockquote key={item.name} className="hover-lift glass-panel rounded-[1.5rem] p-6">
+            <blockquote key={item.name} className="premium-card rounded-[1.5rem] p-6">
               <p className="text-base leading-relaxed text-slate-300">
                 &ldquo;{item.quote}&rdquo;
               </p>
@@ -267,14 +239,14 @@ export default function HomePage() {
 
       <Section tone="mist">
         <div data-animate="fade-up" className="mb-8 max-w-2xl">
-          <p className="text-xs font-bold tracking-[0.2em] text-orange-300 uppercase">FAQ</p>
+          <p className="text-xs font-bold tracking-[0.2em] text-[#d4a574] uppercase">FAQ</p>
           <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
             Frequently asked questions
           </h2>
         </div>
         <Accordion
           data-animate="fade-up"
-          className="glass-panel rounded-[1.5rem] px-4 sm:px-6"
+          className="premium-card px-4 sm:px-6"
         >
           {faqs.slice(0, 6).map((faq) => (
             <AccordionItem key={faq.question} value={faq.question}>
@@ -295,7 +267,7 @@ export default function HomePage() {
       <Section>
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div data-animate="fade-up">
-            <p className="text-xs font-bold tracking-[0.2em] text-orange-300 uppercase">
+            <p className="text-xs font-bold tracking-[0.2em] text-[#d4a574] uppercase">
               Enquire
             </p>
             <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
@@ -312,7 +284,7 @@ export default function HomePage() {
               </a>
             </p>
           </div>
-          <div data-animate="fade-up" className="glass-panel rounded-[1.75rem] p-6 sm:p-8">
+          <div data-animate="fade-up" className="premium-card p-6 sm:p-8">
             <ContactForm />
           </div>
         </div>

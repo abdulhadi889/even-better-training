@@ -48,7 +48,7 @@ export function HeroSection() {
               Even Better
             </span>
             <span className="mt-1 block text-2xl font-semibold tracking-wide text-white/90 sm:text-3xl">
-              Training Ltd
+              Services Ltd
             </span>
           </p>
 

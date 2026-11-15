@@ -7,7 +7,7 @@ import { Section } from "@/components/marketing/section";
 export const metadata: Metadata = {
   title: "Course catalogue",
   description:
-    "Eight core CPD courses from Even Better Training Ltd — safeguarding, compliance, care induction, EDI, and job-readiness. Bespoke programmes available.",
+    "CPD courses and bespoke packages from Even Better Services Ltd, tailored to each company's requirements.",
 };
 
 export default function CoursesPage() {
@@ -16,7 +16,7 @@ export default function CoursesPage() {
       <PageHero
         scene="section"
         eyebrow="Course catalogue"
-        title="Eight core CPD courses — plus bespoke on request"
+        title="CPD courses and bespoke packages tailored to each company's requirements"
         description={
           <>
             Safeguarding, health &amp; safety, GDPR, EDI, infection control, social care
@@ -37,7 +37,7 @@ export default function CoursesPage() {
         <p data-animate="fade-up" className="mt-10 text-center text-sm text-slate-500">
           Need a custom programme for your organisation?{" "}
           <Link href="/contact" className="font-bold text-teal-300 underline">
-            Enquire about bespoke training
+            Enquire about bespoke packages
           </Link>
           .
         </p>

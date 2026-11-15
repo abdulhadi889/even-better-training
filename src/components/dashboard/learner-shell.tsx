@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { HelpCircle, Menu, Moon, Minus, Plus, Sun } from "lucide-react";
+import { HelpCircle, Menu, Minus, Plus } from "lucide-react";
 import { useState } from "react";
 import { brand, learnerNav } from "@/config/brand";
-import { signOut } from "@/features/authentication/actions";
+import { LogoMark } from "@/components/marketing/logo";
+import { PortalNav } from "@/components/dashboard/portal-nav";
+import { SignOutButton } from "@/components/dashboard/sign-out-button";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
@@ -26,132 +26,86 @@ export function LearnerShell({
   name: string;
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
   const [textScale, setTextScale] = useState(100);
-  const [dark, setDark] = useState(false);
-
-  const nav = (
-    <nav className="flex flex-col gap-1" aria-label="Learner">
-      {learnerNav.map((item) => {
-        const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={cn(
-              "rounded-lg px-3 py-2.5 text-base font-bold transition",
-              active
-                ? "bg-[var(--eb-amber)] text-white"
-                : "text-white/90 hover:bg-white/10",
-            )}
-          >
-            {item.label}
-          </Link>
-        );
-      })}
-    </nav>
-  );
 
   return (
-    <div
-      className={cn("min-h-full", dark ? "bg-[#2D3748] text-white" : "bg-[var(--eb-surface)]")}
-      style={{ fontSize: `${textScale}%` }}
-    >
-      <header className="sticky top-0 z-40 border-b border-[#234876] bg-[var(--eb-navy)] text-white">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-3">
+    <div className="portal-app min-h-svh lg:grid lg:grid-cols-[272px_minmax(0,1fr)]" style={{ fontSize: `${textScale}%` }}>
+      <aside className="hidden border-r border-[#d4a574]/20 bg-[#0b1011] lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:px-5 lg:py-6">
+        <BrandLockup href="/student/dashboard" />
+        <p className="mt-8 text-[11px] font-bold tracking-[0.18em] text-[#d4a574] uppercase">Learn</p>
+        <div className="mt-3">
+          <PortalNav items={learnerNav} label="Learner" />
+        </div>
+        <div className="mt-auto portal-panel p-4">
+          <p className="text-sm font-semibold text-[#f4efe6]">{name}</p>
+          <p className="mt-1 text-xs break-all text-[#cbbfae]">{email}</p>
+          <SignOutButton className="mt-4 text-sm font-semibold text-[#e4c39a] disabled:opacity-60" />
+        </div>
+      </aside>
+
+      <div className="flex min-w-0 flex-col">
+        <header className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-[#d4a574]/25 bg-[#0b1011]/92 px-4 py-3 backdrop-blur-md lg:px-8">
+          <div className="flex items-center gap-3 lg:hidden">
             <Sheet>
               <SheetTrigger
                 className={cn(
                   buttonVariants({ variant: "outline", size: "icon" }),
-                  "border-white/30 bg-transparent text-white lg:hidden",
+                  "border-[#d4a574]/40 bg-transparent text-[#f4efe6]",
                 )}
                 aria-label="Open menu"
               >
                 <Menu className="size-5" />
               </SheetTrigger>
-              <SheetContent side="left" className="w-[min(100%,18rem)] bg-[var(--eb-navy)] text-white">
+              <SheetContent side="left" className="w-[min(100%,18rem)] border-[#d4a574]/30 bg-[#0b1011] text-[#f4efe6]">
                 <SheetHeader>
-                  <SheetTitle className="text-left text-white">{brand.name}</SheetTitle>
+                  <SheetTitle className="text-left text-base leading-snug text-[#f4efe6]">
+                    {brand.logoName}
+                  </SheetTitle>
                 </SheetHeader>
-                <div className="mt-6">{nav}</div>
+                <div className="mt-6">
+                  <PortalNav items={learnerNav} label="Learner" />
+                </div>
               </SheetContent>
             </Sheet>
-            <Link href="/student/dashboard" className="flex items-center gap-2">
-              <Image
-                src={brand.logoSrc}
-                alt=""
-                width={40}
-                height={40}
-                className="size-10 rounded-full object-cover ring-2 ring-white/70"
-              />
-              <span className="hidden font-bold sm:block">{brand.shortName}</span>
-            </Link>
+            <BrandLockup href="/student/dashboard" compact />
           </div>
-
-          <div className="flex items-center gap-1 sm:gap-2" aria-label="Accessibility tools">
-            <button
-              type="button"
-              className="rounded-md px-2 py-1.5 text-sm font-bold hover:bg-white/10"
-              aria-label="Increase text size"
-              onClick={() => setTextScale((v) => Math.min(130, v + 10))}
-            >
+          <p className="hidden text-sm text-[#cbbfae] lg:block">{name}</p>
+          <div className="ml-auto flex items-center gap-1" aria-label="Accessibility tools">
+            <button type="button" className="rounded-full px-2 py-1.5 text-[#f4efe6] hover:bg-white/5" aria-label="Increase text size" onClick={() => setTextScale((value) => Math.min(130, value + 10))}>
               <Plus className="size-4" />
             </button>
-            <button
-              type="button"
-              className="rounded-md px-2 py-1.5 text-sm font-bold hover:bg-white/10"
-              aria-label="Decrease text size"
-              onClick={() => setTextScale((v) => Math.max(90, v - 10))}
-            >
+            <button type="button" className="rounded-full px-2 py-1.5 text-[#f4efe6] hover:bg-white/5" aria-label="Decrease text size" onClick={() => setTextScale((value) => Math.max(90, value - 10))}>
               <Minus className="size-4" />
             </button>
-            <button
-              type="button"
-              className="rounded-md px-2 py-1.5 text-sm font-bold hover:bg-white/10"
-              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-              onClick={() => setDark((v) => !v)}
-            >
-              {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-            </button>
-            <Link
-              href="/faqs"
-              className="rounded-md px-2 py-1.5 text-sm font-bold hover:bg-white/10"
-              aria-label="Help"
-            >
+            <Link href="/student/support" prefetch className="rounded-full px-2 py-1.5 text-[#f4efe6] hover:bg-white/5" aria-label="Help">
               <HelpCircle className="size-4" />
             </Link>
-            <form action={signOut}>
-              <button
-                type="submit"
-                className="ml-1 rounded-md border border-white/30 px-3 py-1.5 text-sm font-bold hover:bg-white/10"
-              >
-                Sign out
-              </button>
-            </form>
           </div>
-        </div>
-      </header>
+        </header>
 
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[240px_1fr]">
-        <aside className="hidden rounded-2xl bg-[var(--eb-navy)] p-4 text-white lg:block">
-          <p className="mb-4 text-sm text-white/70">{name}</p>
-          <p className="mb-6 text-xs break-all text-white/60">{email}</p>
-          {nav}
-        </aside>
-        <main className="min-w-0">{children}</main>
+        <main className="portal-stage mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-8">{children}</main>
+        <footer className="border-t border-[#d4a574]/20 px-4 py-6 text-center text-sm text-[#cbbfae] sm:px-8">
+          © 2026 {brand.legalName} ·{" "}
+          <Link href="/privacy" className="text-[#f3e2c8] underline">Privacy</Link>
+          {" · "}
+          <Link href="/safeguarding" className="text-[#f3e2c8] underline">Safeguarding statement</Link>
+          <p className="mt-2 text-[11px] text-[#a89886]">{brand.footerTradingNote}</p>
+        </footer>
       </div>
-
-      <footer className="border-t border-slate-200 px-4 py-6 text-center text-sm text-slate-600 sm:px-6">
-        © 2026 {brand.cicName} ·{" "}
-        <Link href="/privacy" className="underline">
-          Privacy
-        </Link>{" "}
-        ·{" "}
-        <Link href="/privacy" className="underline">
-          Safeguarding statement
-        </Link>
-      </footer>
     </div>
+  );
+}
+
+function BrandLockup({ href, compact = false }: { href: string; compact?: boolean }) {
+  return (
+    <Link href={href} className="inline-flex min-w-0 items-center gap-2.5">
+      <LogoMark className={cn("shrink-0", compact ? "size-12" : "size-14")} />
+      <span className="min-w-0 text-left">
+        <span className={cn("block font-heading leading-none font-semibold tracking-tight whitespace-nowrap text-[#f7f3ea]", compact ? "text-sm" : "text-base")}>
+          {brand.logoName}
+        </span>
+        <span className="mt-1 block text-[11px] leading-none text-[#d4a574]">For even better experiences</span>
+      </span>
+    </Link>
   );
 }

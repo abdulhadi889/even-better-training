@@ -48,8 +48,8 @@ export default function ContactPage() {
                 <dd className="mt-1 text-slate-400">{brand.websiteDisplay}</dd>
               </div>
               <div>
-                <dt className="font-bold text-white">Legal entity</dt>
-                <dd className="mt-1 text-slate-400">{brand.legalName}</dd>
+                <dt className="font-bold text-white">Company</dt>
+                <dd className="mt-1 text-slate-400">{brand.tradingAs}</dd>
               </div>
             </dl>
             <p className="mt-8 text-sm text-slate-500">

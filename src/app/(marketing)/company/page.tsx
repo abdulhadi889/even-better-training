@@ -36,8 +36,7 @@ export default function CompanyPage() {
 
       <LegalH2>How our names relate</LegalH2>
       <p>
-        <strong>{brand.legalName}</strong> is the legal entity operating this platform.{" "}
-        <strong>{brand.name}</strong> is the public trading / product name at{" "}
+        <strong>{brand.tradingAs}</strong>. {brand.footerTradingNote} The platform is at{" "}
         {brand.websiteDisplay}.
       </p>
       <p>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Even Better Training">
+  <defs>
+    <linearGradient id="ebt-field" x1="12" y1="4" x2="84" y2="92" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#21483f"/>
+      <stop offset="1" stop-color="#0c1c19"/>
+    </linearGradient>
+    <linearGradient id="ebt-gold" x1="24" y1="16" x2="74" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff8ee"/>
+      <stop offset="0.42" stop-color="#f0d7a8"/>
+      <stop offset="1" stop-color="#a56b22"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="28" fill="url(#ebt-field)"/>
+  <circle cx="48" cy="49" r="31" fill="none" stroke="url(#ebt-gold)" stroke-width="1.35"/>
+  <circle cx="48" cy="49" r="27.4" fill="none" stroke="#f0d7a8" stroke-width="0.45" opacity="0.75"/>
+  <path fill="url(#ebt-gold)" d="M48 16.2l1.55 3.15 3.48.5-2.52 2.46.6 3.47L48 24.15l-3.11 1.63.6-3.47-2.52-2.46 3.48-.5z"/>
+  <path fill="url(#ebt-gold)" d="M27.5 36.5h16.2v4.6h-11.4v5.1h8.8v4.5h-8.8v5.2h11.4V61H27.5V36.5z"/>
+  <path fill="url(#ebt-gold)" fill-rule="evenodd" d="M48.2 36.5h8.6c5 0 8.2 2.5 8.2 6.4 0 2.7-1.5 4.7-4 5.6 2.9.9 4.7 3 4.7 6 0 4.3-3.6 7-9.2 7H48.2V36.5zm4.8 9.2h2.8c2 0 3.1-.9 3.1-2.3s-1.1-2.2-3.1-2.2h-2.8v4.5zm0 10.6h3.4c2.2 0 3.4-1 3.4-2.6s-1.2-2.5-3.4-2.5h-3.4v5.1z"/>
+</svg>

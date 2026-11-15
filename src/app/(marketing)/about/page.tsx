@@ -44,9 +44,9 @@ export default function AboutPage() {
             <p className="text-xs font-bold tracking-[0.18em] text-orange-300 uppercase">
               Legal entity
             </p>
-            <h2 className="mt-3 font-heading text-2xl font-bold text-white">{brand.legalName}</h2>
+            <h2 className="mt-3 font-heading text-2xl font-bold text-white">{brand.tradingAs}</h2>
             <p className="mt-4 text-base leading-relaxed text-slate-400">
-              {brand.legalName} operates {brand.name} at {brand.websiteDisplay}. Product areas
+              {brand.footerTradingNote} The platform is at {brand.websiteDisplay}. Product areas
               include the Course Catalogue, Learner Portal, Organisation Portal, Trainer Studio,
               Admin Console, and Certificates &amp; CPD Records.
             </p>

@@ -1,6 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
-import { brand } from "@/config/brand";
 import { SceneCanvas } from "@/components/motion/scene-canvas";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -41,6 +39,7 @@ export function PageHero({
       )}
     >
       <SceneCanvas variant={scene} className="z-0" />
+      <div className="hero-atmosphere pointer-events-none absolute inset-0 z-[1]" aria-hidden />
 
       <div
         className={cn(
@@ -52,24 +51,13 @@ export function PageHero({
       >
         <div className={cn(!fullBleed && "max-w-3xl")}>
           {showBrandMark ? (
-            <div data-animate="hero" data-delay="0" className="mb-8 flex items-center gap-4">
-              <Image
-                src={brand.logoSrc}
-                alt=""
-                width={72}
-                height={72}
-                className="size-16 rounded-full object-cover ring-2 ring-orange-400/50 sm:size-[4.5rem]"
-                priority
-              />
-              <div>
-                <p className="text-xs font-bold tracking-[0.22em] text-orange-300 uppercase">
-                  {brand.legalName}
-                </p>
-                <p className="mt-1 font-heading text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                  {brand.name}
-                </p>
-              </div>
-            </div>
+            <p
+              data-animate="hero"
+              className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#99f6e4]/30 bg-[#0c3f3c]/55 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#ccfbf1] uppercase"
+            >
+              <span className="size-1.5 rounded-full bg-[#fb923c]" aria-hidden />
+              CPD-approved online training
+            </p>
           ) : null}
 
           {eyebrow ? (
@@ -114,12 +102,10 @@ export function PageHero({
                   className={cn(
                     buttonVariants({ size: "lg" }),
                     "hover-lift h-12 px-5 text-base font-bold",
-                    cta.variant === "secondary" &&
-                      "border-white/35 bg-white/5 text-white hover:bg-white/10",
+                    cta.variant === "secondary" && "btn-quiet",
                     cta.variant === "ghost" &&
-                      "border-0 bg-transparent text-amber-200 underline-offset-4 hover:underline",
-                    (!cta.variant || cta.variant === "primary") &&
-                      "border-0 bg-[var(--eb-amber)] text-slate-950 hover:bg-amber-400",
+                      "border-0 bg-transparent text-[#fdba74] underline-offset-4 hover:text-white hover:underline",
+                    (!cta.variant || cta.variant === "primary") && "btn-brand",
                   )}
                 >
                   {cta.label}

@@ -19,16 +19,24 @@ export default async function InstructorDashboardPage() {
       roles={access.roles}
       portal="instructor"
     >
-      <div className="grid gap-4 sm:grid-cols-3">
+      <p className="text-[11px] font-semibold tracking-[0.2em] text-[#d4a574] uppercase">
+        Trainer studio
+      </p>
+      <h1 className="mt-2 font-heading text-3xl text-[#f4efe6]">Your learners</h1>
+      <p className="mt-2 max-w-2xl text-[#cbbfae]">
+        Progress, grading, and course material for the people assigned to you.
+      </p>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-3">
         <Card label="Assigned courses" value={String(stats.assignedCourses)} />
         <Card label="Active students" value={String(stats.activeStudents)} />
         <Card label="Pending grading" value={String(stats.pendingGrading)} />
       </div>
 
-      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <section className="portal-panel mt-6 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-heading text-xl text-[var(--eb-navy)]">Your students</h2>
-          <Link href="/instructor/students" className="text-sm font-bold text-[var(--eb-amber)]">
+          <h2 className="font-heading text-xl text-[#f4efe6]">Your students</h2>
+          <Link href="/instructor/students" className="text-sm font-semibold text-[#e4c39a]">
             Manage all
           </Link>
         </div>
@@ -36,15 +44,21 @@ export default async function InstructorDashboardPage() {
           {demoTrainerStudents.slice(0, 4).map((student) => (
             <div
               key={student.id}
-              className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3"
+              className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d4a574]/15 pb-3 last:border-0 last:pb-0"
             >
-              <div>
-                <p className="font-bold text-[var(--eb-navy)]">{student.name}</p>
-                <p className="text-sm text-slate-500">
+              <div className="min-w-0">
+                <p className="font-semibold text-[#f4efe6]">{student.name}</p>
+                <p className="text-sm text-[#cbbfae]">
                   {student.course} · {student.progress}%
                 </p>
+                <div className="mt-2 h-1.5 w-40 overflow-hidden rounded-full bg-white/10">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#b8884f] to-[#e4c39a]"
+                    style={{ width: `${student.progress}%` }}
+                  />
+                </div>
               </div>
-              <span className="text-xs font-bold tracking-wide text-slate-500 uppercase">
+              <span className="rounded-full border border-[#d4a574]/30 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-[#f3e2c8] uppercase">
                 {student.status.replace("_", " ")}
               </span>
             </div>
@@ -52,21 +66,24 @@ export default async function InstructorDashboardPage() {
         </div>
       </section>
 
-      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <section className="portal-panel mt-6 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-heading text-xl text-[var(--eb-navy)]">Recent lectures / SCORM</h2>
-          <Link href="/instructor/scorm" className="text-sm font-bold text-[var(--eb-amber)]">
+          <h2 className="font-heading text-xl text-[#f4efe6]">Recent lectures / SCORM</h2>
+          <Link href="/instructor/scorm" className="text-sm font-semibold text-[#e4c39a]">
             Upload SCORM
           </Link>
         </div>
         <div className="mt-4 space-y-3">
           {demoLectures.slice(0, 4).map((lecture) => (
-            <div key={lecture.id} className="flex items-center justify-between gap-3 text-sm">
+            <div
+              key={lecture.id}
+              className="flex items-center justify-between gap-3 border-b border-[#d4a574]/15 pb-3 text-sm last:border-0 last:pb-0"
+            >
               <div>
-                <p className="font-bold text-[var(--eb-navy)]">{lecture.title}</p>
-                <p className="text-slate-500">{lecture.courseTitle}</p>
+                <p className="font-semibold text-[#f4efe6]">{lecture.title}</p>
+                <p className="text-[#cbbfae]">{lecture.courseTitle}</p>
               </div>
-              <span className="capitalize text-slate-500">{lecture.status}</span>
+              <span className="capitalize text-[#d4a574]">{lecture.status}</span>
             </div>
           ))}
         </div>
@@ -77,9 +94,9 @@ export default async function InstructorDashboardPage() {
 
 function Card({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">{label}</p>
-      <p className="mt-2 font-heading text-2xl text-[var(--eb-navy)]">{value}</p>
+    <div className="portal-panel p-5">
+      <p className="text-xs font-semibold tracking-wide text-[#cbbfae] uppercase">{label}</p>
+      <p className="mt-2 font-heading text-3xl text-[#e4c39a]">{value}</p>
     </div>
   );
 }

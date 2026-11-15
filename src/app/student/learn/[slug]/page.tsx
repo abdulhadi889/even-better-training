@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, PlayCircle } from "lucide-react";
-import { LearnerShell } from "@/components/dashboard/learner-shell";
-import { CpdClaimsNotice } from "@/components/marketing/cpd-claims-notice";
-import { formatCpdLabel } from "@/lib/legal/disclaimers";
+import { CompleteCourse } from "@/components/learning/complete-course";
 import { getCourseBySlug } from "@/data/pft-courses";
 import { requirePortalAccess } from "@/lib/portal-access";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export const instant = false;
 
@@ -32,10 +27,8 @@ export default async function LearnCoursePage({
   const course = getCourseBySlug(slug);
   if (!course) notFound();
 
-  const complete = course.status === "completed" || (course.progress ?? 0) >= 100;
-
   return (
-    <LearnerShell email={access.email} name={access.name}>
+    <>
       <nav className="mb-4 text-sm text-slate-500" aria-label="Breadcrumb">
         Home › Course Catalogue › {course.title}
       </nav>
@@ -68,18 +61,6 @@ export default async function LearnCoursePage({
           </ul>
         </div>
 
-        <div className="mt-5">
-          <div className="mb-2 flex items-center justify-between text-sm">
-            <span className="font-bold text-slate-600">Progress</span>
-            <span className="font-bold text-[var(--eb-navy)]">{course.progress ?? 0}%</span>
-          </div>
-          <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
-            <div
-              className="h-full rounded-full bg-[var(--eb-amber)]"
-              style={{ width: `${course.progress ?? 0}%` }}
-            />
-          </div>
-        </div>
       </section>
 
       <section className="mt-6 space-y-4">
@@ -115,48 +96,15 @@ export default async function LearnCoursePage({
                 Knowledge check with no strict time lock — take the time you need.
               </div>
             ) : null}
-            <button
-              type="button"
-              className={cn(
-                buttonVariants(),
-                "mt-4 border-0 bg-[var(--eb-navy)] font-bold text-white hover:bg-[#234876]",
-              )}
-            >
-              {index === course.modules.length - 1 ? "Finish module" : "Next module"}
-            </button>
           </article>
         ))}
       </section>
 
-      {complete ? (
-        <section className="mt-8 space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
-          <h2 className="font-heading text-xl font-bold text-[var(--eb-completed)]">
-            You have finished this course
-          </h2>
-          <p className="text-base font-bold text-emerald-950">{formatCpdLabel(course)}</p>
-          <CpdClaimsNotice course={course} compact />
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/student/certificates"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "border-0 bg-[var(--eb-amber)] text-lg font-bold text-white hover:bg-amber-600",
-              )}
-            >
-              Download Certificate & CPD Record
-            </Link>
-            <Link
-              href="/student/dashboard"
-              className={cn(
-                buttonVariants({ size: "lg", variant: "outline" }),
-                "border-[var(--eb-navy)] font-bold text-[var(--eb-navy)]",
-              )}
-            >
-              Return to Dashboard
-            </Link>
-          </div>
-        </section>
-      ) : null}
-    </LearnerShell>
+      <CompleteCourse
+        courseKey={`catalogue:${course.slug}`}
+        courseTitle={course.title}
+        learnerName={access.name}
+      />
+    </>
   );
 }

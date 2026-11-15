@@ -19,7 +19,7 @@ const features = [
   "Completion certificates for CPD records and audits",
   "Quotes, invoices, and group booking",
   "Jobcentre partnership pathways on request",
-  "Bespoke programmes beyond the eight core courses",
+  "Bespoke packages tailored to each company's requirements",
   "Clear CPD claims language — not Ofqual qualifications",
 ];
 

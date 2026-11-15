@@ -66,7 +66,7 @@ export function LoginMenu({ className }: { className?: string }) {
         onClick={() => setOpen((value) => !value)}
         className={cn(
           buttonVariants({ variant: "outline" }),
-          "h-10 gap-1.5 border-white/40 bg-white/10 px-3.5 font-bold text-white shadow-sm hover:bg-white/20",
+          "h-10 gap-1.5 rounded-full border-[#d4a574]/40 bg-transparent px-3.5 font-bold text-[#f4efe6] shadow-none hover:border-[#d4a574] hover:bg-[#d4a574]/10",
         )}
       >
         Log in
@@ -81,7 +81,7 @@ export function LoginMenu({ className }: { className?: string }) {
           className="absolute top-[calc(100%+0.6rem)] right-0 z-50 w-[min(100vw-2rem,22rem)] overflow-hidden rounded-2xl border border-sky-100 bg-white p-2 shadow-[0_20px_50px_rgba(15,23,42,0.16)]"
         >
           <div className="rounded-xl bg-[linear-gradient(135deg,#eff6ff_0%,#ecfeff_50%,#fffbeb_100%)] px-3 py-2.5">
-            <p className="text-xs font-bold tracking-wide text-[var(--eb-navy)] uppercase">
+            <p className="text-xs font-bold tracking-wide text-teal-800 uppercase">
               Choose your portal
             </p>
             <p className="mt-0.5 text-xs text-slate-500">
@@ -114,7 +114,7 @@ export function LoginMenu({ className }: { className?: string }) {
                   </span>
                   <span className="min-w-0">
                     <span className="flex items-center gap-2">
-                      <span className="font-heading text-sm font-semibold text-[var(--eb-navy)]">
+                      <span className="font-heading text-sm font-semibold text-teal-950">
                         {portal.title}
                       </span>
                       <span

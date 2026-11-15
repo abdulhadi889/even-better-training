@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     >
       <LegalH2>1. Who we are</LegalH2>
       <p>
-        The data controller for this platform is {brand.legalName}, trading as {brand.name},
+        The data controller for this platform is {brand.legalName},
         based in {brand.region}. Contact: {brand.contactEmail}. Support: {brand.supportEmail}.
       </p>
       <p>

@@ -1,88 +1,53 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
 import { brand } from "@/config/brand";
-import { pricingPlans } from "@/data/marketing";
-import { PageHero } from "@/components/marketing/page-hero";
-import { Section } from "@/components/marketing/section";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { CourseCatalogue, CoursePackages, PricingTrust } from "@/components/marketing/course-packages";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: `${brand.name} individual enrolment, Learner Pro, and organisation bulk-licence pricing.`,
+  description: `${brand.name} course packages. Every paid package uses the same bank transfer.`,
 };
 
 export default function PricingPage() {
   return (
-    <div className="pft-page-enter">
-      <PageHero
-        scene="section"
-        eyebrow="Price list"
-        title="Even Better Training Ltd — Price List"
-        description={`${brand.legalName} · CPD-approved online training · ${brand.websiteDisplay}. Individual enrolment, Learner Pro, and organisation packages with bulk licences, invoices, and dashboards.`}
-        ctas={[
-          { href: "/how-to-book", label: "How to book" },
-          { href: "/refunds", label: "Refunds & cancellations", variant: "ghost" },
-        ]}
-      />
-
-      <Section tone="mist" className="pt-10 sm:pt-12">
-        <div data-animate="stagger" className="grid gap-5 lg:grid-cols-4">
-          {pricingPlans.map((plan) => (
-            <div
-              key={plan.id}
-              className={cn(
-                "hover-lift relative flex h-full flex-col rounded-[1.5rem] p-6",
-                "glass-panel",
-                plan.highlighted && "ring-2 ring-orange-400/60",
-              )}
-            >
-              {plan.highlighted ? (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[var(--eb-amber)] px-3 py-1 text-[11px] font-bold tracking-wide text-slate-950 uppercase">
-                  Recommended
-                </span>
-              ) : null}
-              <h2 className="font-heading text-lg font-bold text-white">{plan.name}</h2>
-              <p className="mt-1 text-sm text-slate-400">{plan.description}</p>
-              <p className="mt-5">
-                <span className="font-heading text-3xl font-bold text-white">{plan.priceLabel}</span>
-                {plan.period ? (
-                  <span className="ml-1 text-sm text-slate-500">{plan.period}</span>
-                ) : null}
-              </p>
-              <ul className="mt-5 flex-1 space-y-2.5">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-sm text-slate-300">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-teal-300" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={plan.href}
-                className={cn(
-                  buttonVariants(),
-                  "mt-6 w-full justify-center border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-orange-400",
-                )}
-              >
-                {plan.cta}
-              </Link>
-            </div>
-          ))}
+    <div className="bg-[#f4f6fb] text-[#1a2744]">
+      <section className="mx-auto w-full max-w-6xl px-4 py-14 text-center sm:px-6 sm:py-16">
+        <p className="text-xs font-bold tracking-[0.18em] text-[#5b4fc7] uppercase">Price list</p>
+        <h1 className="mt-3 font-heading text-4xl font-bold text-[#1a2744] sm:text-5xl">Plans for every learner</h1>
+        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#4b5a70]">
+          Pay for one course, a 10 in 1 bundle, or a corporate package. Every paid package opens the same bank-transfer page.
+        </p>
+        <div className="mt-10">
+          <PricingTrust />
         </div>
-        <p
-          data-animate="fade-up"
-          className="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-slate-500"
-        >
-          Organisation and care-home packages are quoted. Subscriptions renew automatically unless
-          cancelled. VAT treatment is confirmed with a UK tax professional before launch. See{" "}
-          <Link href="/refunds" className="font-bold text-orange-200 underline">
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-4 pb-8 sm:px-6">
+        <CoursePackages />
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-[#4b5a70]">
+          Send the amount on the package, upload the screenshot, and an admin accepts it before the courses open. See{" "}
+          <Link href="/refunds" className="font-bold text-[#5b4fc7] underline">
             Refunds & cancellations
           </Link>
           .
         </p>
-      </Section>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-bold tracking-[0.18em] text-[#5b4fc7] uppercase">Courses</p>
+            <h2 className="mt-2 font-heading text-3xl font-bold text-[#1a2744]">Start a course</h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#4b5a70]">
+              Each course is £49 on its own. Ten courses together are £199.
+            </p>
+          </div>
+          <Link href="/courses" className="text-sm font-bold text-[#5b4fc7] underline">
+            Browse the full list
+          </Link>
+        </div>
+        <CourseCatalogue />
+      </section>
     </div>
   );
 }

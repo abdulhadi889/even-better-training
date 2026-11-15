@@ -18,7 +18,7 @@ export const pricingPlans: PricingPlan[] = [
     period: "",
     description: "Explore the catalogue and free intros",
     features: [
-      "Browse the 8 core CPD courses",
+      "Browse CPD courses and bespoke packages",
       "Course previews",
       "Learner account",
       "Limited free intros where offered",
@@ -136,7 +136,7 @@ export const faqs = [
   {
     question: "Is bespoke training available?",
     answer:
-      "Yes. Alongside our eight core CPD courses, bespoke programmes can be scoped for larger organisations. Enquire via /contact.",
+      "Yes. We offer CPD courses and bespoke packages tailored to each company's requirements. Enquire via /contact.",
   },
   {
     question: "What payment methods do you accept?",

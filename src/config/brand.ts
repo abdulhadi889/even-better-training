@@ -1,16 +1,20 @@
 export const brand = {
   name: "Even Better Training",
-  legalName: "Even Better Training Ltd",
-  cicName: "Even Better Training Ltd",
+  legalName: "Even Better Services Ltd",
+  logoName: "Even Better Services",
+  tradingAs: "Even Better Services Ltd trading as Even Better Training",
+  footerTradingNote:
+    "Even Better Training is a trading name of Even Better Services Limited.",
+  cicName: "Even Better Services Ltd",
   shortName: "Even Better Training",
   tagline: "Even better training. Even better results.",
   heroHeadline: "Even better training. Even better results.",
   heroSubheadline:
     "CPD-approved online training for individuals, care homes, organisations, and Jobcentre partnerships — with progress reporting, certificates, and management dashboards.",
-  parentCompany: "Even Better Training Ltd",
-  poweredBy: "Even Better Training Ltd — CPD-approved online training.",
+  parentCompany: "Even Better Services Ltd",
+  poweredBy: "Even Better Services Ltd — CPD-approved online training.",
   description:
-    "A modern LMS for Even Better Training Ltd delivering CPD-approved e-learning, bulk licences, progress tracking, and completion certificates for learners, care providers, and employers.",
+    "A modern LMS for Even Better Services Ltd delivering CPD-approved e-learning, bulk licences, progress tracking, and completion certificates for learners, care providers, and employers.",
   supportEmail: "support@evenbettertraining.co.uk",
   contactEmail: "hello@evenbettertraining.co.uk",
   phone: "+44 (0)161 000 0000",
@@ -23,8 +27,8 @@ export const brand = {
   registeredIn: "Registered in England and Wales",
   registeredOffice: "United Kingdom (full registered office to be confirmed)",
   icoRegistration: "",
-  logoSrc: "/logos/even-better-training.svg",
-  /** Certificate IDs for Even Better Training Ltd (replaces the Positive Futures PFT- prefix). */
+  logoSrc: "/logos/even-better-mark.png",
+  /** Certificate IDs for Even Better Services Ltd (replaces the Positive Futures PFT- prefix). */
   certificatePrefix: "EBT",
   certificateDisclaimer:
     "Certificates show training completion and indicative CPD hours only. They are not Ofqual-regulated qualifications, do not confer a licence to practise, and are not a substitute for employer workplace assessment or formal regulatory licensing for paid care roles.",
@@ -76,9 +80,9 @@ export const loginPortals = [
 export const learnerNav = [
   { href: "/student/dashboard", label: "Dashboard" },
   { href: "/student/courses", label: "My Courses" },
-  { href: "/courses", label: "Course Catalogue" },
+  { href: "/student/catalogue", label: "Start courses" },
   { href: "/student/certificates", label: "Certificates & CPD Records" },
-  { href: "/faqs", label: "Support & FAQ" },
+  { href: "/student/support", label: "Support & FAQ" },
 ] as const;
 
 export const trainerNav = [
@@ -95,6 +99,8 @@ export const adminNav = [
   { href: "/admin/trainers", label: "Trainers" },
   { href: "/admin/courses", label: "Courses" },
   { href: "/admin/scorm", label: "SCORM library" },
+  { href: "/admin/enquiries", label: "Enquiries" },
+  { href: "/admin/payments", label: "Payments" },
   { href: "/admin/revenue", label: "Revenue" },
 ] as const;
 

@@ -1,16 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Even Better Training">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Even Better Services LTD">
   <defs>
-    <linearGradient id="ebt-teal" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0f766e"/>
-      <stop offset="1" stop-color="#14b8a6"/>
+    <linearGradient id="ebs-field" x1="10" y1="6" x2="86" y2="92" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1a3832"/>
+      <stop offset="1" stop-color="#0b1816"/>
+    </linearGradient>
+    <linearGradient id="ebs-gold" x1="22" y1="20" x2="74" y2="78" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff8ee"/>
+      <stop offset="0.5" stop-color="#e8c48a"/>
+      <stop offset="1" stop-color="#b47a2c"/>
     </linearGradient>
   </defs>
-  <circle cx="64" cy="64" r="60" fill="#042f2e"/>
-  <circle cx="64" cy="64" r="60" fill="none" stroke="#134e4a" stroke-width="4"/>
-  <!-- book -->
-  <path d="M38 44c10 0 16-4 26-4s16 4 26 4v42c-10-2-16-6-26-6s-16 4-26 6V44z" fill="url(#ebt-teal)"/>
-  <path d="M64 40v42" stroke="#042f2e" stroke-width="3" stroke-linecap="round"/>
-  <!-- progress tick / upward arrow accent -->
-  <path d="M78 34l10 8 18-22" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M96 20v20h-8" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="96" height="96" rx="22" fill="url(#ebs-field)"/>
+  <rect x="3.25" y="3.25" width="89.5" height="89.5" rx="19" fill="none" stroke="url(#ebs-gold)" stroke-width="1.5"/>
+  <text x="48" y="58" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', Palatino, 'Times New Roman', serif" font-size="34" font-weight="700" fill="url(#ebs-gold)" letter-spacing="0.5">EB</text>
+  <path d="M30 70h36" stroke="url(#ebs-gold)" stroke-width="1.5" stroke-linecap="round"/>
 </svg>

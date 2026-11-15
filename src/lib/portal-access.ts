@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { getCurrentUserRoles } from "@/features/authentication/roles";
 import { demoIdentity, getDemoPortal } from "@/lib/demo-auth";
@@ -10,7 +11,7 @@ import {
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
-export async function requirePortalAccess(portal: Portal) {
+export const requirePortalAccess = cache(async function requirePortalAccess(portal: Portal) {
   const config = PORTAL_CONFIG[portal];
   const demo = await getDemoPortal();
 
@@ -54,4 +55,4 @@ export async function requirePortalAccess(portal: Portal) {
     name: (user.user_metadata?.full_name as string) || user.email || "Learner",
     roles,
   };
-}
+});

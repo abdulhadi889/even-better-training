@@ -42,7 +42,7 @@ export const categories: Category[] = [
   },
 ];
 
-/** Option 2 pack — 8 core CPD courses (+ bespoke on request). */
+/** CPD courses. Bespoke packages are tailored to each company's requirements. */
 export const courses: Course[] = [
   {
     id: "1",

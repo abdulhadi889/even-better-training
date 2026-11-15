@@ -61,7 +61,7 @@ export default function AccessibilityPage() {
 
       <LegalH2>6. Preparation of this statement</LegalH2>
       <p>
-        Prepared for {brand.legalName} trading as {brand.name}, United Kingdom. Review this
+        Prepared for {brand.legalName}, United Kingdom. Review this
         statement at least annually or after major interface changes.
       </p>
     </LegalPage>
