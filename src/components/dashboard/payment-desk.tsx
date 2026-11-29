@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { listPaymentProofs, reviewPayment, type PaymentProof } from "@/lib/payments";
+import { listPaymentProofs, type PaymentProof } from "@/lib/payments";
+import { reviewPaymentAction } from "@/features/payments/review-actions";
 
 export function PaymentDesk() {
   const [rows, setRows] = useState<PaymentProof[] | null>(null);
@@ -21,7 +22,7 @@ export function PaymentDesk() {
   }, []);
 
   async function decide(id: string, status: "approved" | "rejected") {
-    await reviewPayment(id, status);
+    await reviewPaymentAction(id, status);
     load();
     window.dispatchEvent(new Event("ebt-payments-changed"));
   }
@@ -32,7 +33,8 @@ export function PaymentDesk() {
     <div>
       <h1 className="font-heading text-3xl text-[#f4efe6]">Payments</h1>
       <p className="mt-2 max-w-2xl text-[#cbbfae]">
-        Screenshots sent from the website. Accept a payment to open course access for that email, or decline it.
+        Screenshots sent from the website. Accept a payment to open learner course access.
+        Organisation Portal workspaces are free and do not need payment approval.
       </p>
       {pending > 0 ? (
         <p className="mt-4 rounded-2xl border border-[#d4a574] bg-[#d4a574]/15 px-4 py-3 text-sm font-semibold text-[#f4efe6]">

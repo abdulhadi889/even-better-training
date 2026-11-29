@@ -14,11 +14,15 @@ export type PaymentProof = {
   createdAt: string;
 };
 
+/** Test accounts that can open every course without payment. */
 const OPEN_EMAILS = new Set([
   "student@evenbetters.com",
   "student.test@gmail.com",
   "admin@evenbetters.com",
   "trainer@evenbetters.com",
+  "learner@evenbettertraining.co.uk",
+  "admin@evenbettertraining.co.uk",
+  "trainer@evenbettertraining.co.uk",
 ]);
 
 type PaymentRow = {
@@ -103,14 +107,46 @@ export async function currentLearnerCanStudy() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const email = user?.email?.toLowerCase() ?? "";
-  if (OPEN_EMAILS.has(email)) return true;
+  const email = (user?.email ?? "").trim().toLowerCase();
+  if (email && OPEN_EMAILS.has(email)) return true;
+
+  // Demo cookie logins may not have a Supabase user yet.
+  try {
+    const cookie = document.cookie
+      .split(";")
+      .map((part) => part.trim())
+      .find((part) => part.startsWith("pft_demo_portal="));
+    if (cookie?.endsWith("student") || cookie?.endsWith("admin") || cookie?.endsWith("instructor")) {
+      return true;
+    }
+  } catch {
+    // ignore
+  }
+
+  if (!email) return false;
   const { data, error } = await supabase
     .from("payment_proofs")
     .select("id")
     .eq("status", "approved")
     .ilike("email", email)
     .limit(1);
-  if (error) return true;
-  return (data?.length ?? 0) > 0;
+  if (!error && (data?.length ?? 0) > 0) return true;
+
+  // Organisation seat holders with an active/invited membership can study assigned courses.
+  if (user?.id) {
+    const { data: byUser } = await supabase
+      .from("organisation_members")
+      .select("id")
+      .eq("user_id", user.id)
+      .neq("status", "paused")
+      .limit(1);
+    if ((byUser?.length ?? 0) > 0) return true;
+  }
+  const { data: byEmail } = await supabase
+    .from("organisation_members")
+    .select("id")
+    .ilike("email", email)
+    .neq("status", "paused")
+    .limit(1);
+  return (byEmail?.length ?? 0) > 0;
 }

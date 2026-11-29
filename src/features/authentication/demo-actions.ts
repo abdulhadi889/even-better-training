@@ -19,7 +19,7 @@ export async function enterDemo(portal: Portal) {
 export async function enterDemoAction(formData: FormData) {
   const portalRaw = String(formData.get("portal") || "student");
   const portal = (
-    ["student", "instructor", "admin"].includes(portalRaw) ? portalRaw : "student"
+    ["student", "instructor", "admin", "business"].includes(portalRaw) ? portalRaw : "student"
   ) as Portal;
   await enterDemo(portal);
 }

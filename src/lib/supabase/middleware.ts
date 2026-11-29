@@ -51,9 +51,15 @@ export async function updateSession(request: NextRequest) {
     path.endsWith("/login");
 
   if (!signedIn) {
-    if (path.startsWith("/student") || path.startsWith("/business")) {
+    if (path.startsWith("/student")) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
+      url.searchParams.set("next", path);
+      return NextResponse.redirect(url);
+    }
+    if (path.startsWith("/business") && !path.startsWith("/business/login")) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/business/login";
       url.searchParams.set("next", path);
       return NextResponse.redirect(url);
     }
@@ -110,6 +116,7 @@ export async function updateSession(request: NextRequest) {
     "/forgot-password",
     "/instructor/login",
     "/admin/login",
+    "/business/login",
   ];
 
   if (path.startsWith("/student") && !user) {
@@ -137,9 +144,9 @@ export async function updateSession(request: NextRequest) {
     }
   }
 
-  if (path.startsWith("/business") && !user) {
+  if (path.startsWith("/business") && !path.startsWith("/business/login") && !user) {
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
+    url.pathname = "/business/login";
     url.searchParams.set("next", path);
     return NextResponse.redirect(url);
   }
@@ -161,6 +168,13 @@ export async function updateSession(request: NextRequest) {
       );
       url.pathname = allowed
         ? PORTAL_CONFIG.instructor.dashboardPath
+        : PORTAL_CONFIG.student.dashboardPath;
+    } else if (path.startsWith("/business/login")) {
+      const allowed = roles.some((r) =>
+        PORTAL_CONFIG.business.allowedRoles.includes(r),
+      );
+      url.pathname = allowed
+        ? PORTAL_CONFIG.business.dashboardPath
         : PORTAL_CONFIG.student.dashboardPath;
     } else {
       url.pathname = PORTAL_CONFIG.student.dashboardPath;

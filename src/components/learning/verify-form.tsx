@@ -78,6 +78,14 @@ export function VerifyForm() {
       ) : null}
       {record ? (
         <div className="mt-4 rounded-2xl border border-emerald-400/40 bg-emerald-950/40 p-5 text-emerald-50">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={brand.logoSrc}
+            alt={brand.name}
+            width={280}
+            height={85}
+            className="mb-4 h-10 w-auto object-contain brightness-0 invert"
+          />
           <p className="text-xs font-bold tracking-[0.16em] text-emerald-300 uppercase">Verified</p>
           <p className="mt-2 font-heading text-xl">{record.courseTitle}</p>
           <p className="mt-2 text-sm">

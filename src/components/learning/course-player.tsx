@@ -29,7 +29,7 @@ export function CoursePlayer({
   const [courseDone, setCourseDone] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [fallback, setFallback] = useState(false);
-  const [allowed, setAllowed] = useState(true);
+  const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
     void currentLearnerCanStudy().then(setAllowed);

@@ -36,6 +36,14 @@ yarn-error.log*
 # vercel
 .vercel
 
+# editor / local agent
+.cursor/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local course archives
+*.zip
+All Courses*.zip
+

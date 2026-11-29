@@ -30,10 +30,10 @@ export default function CorporatePage() {
         scene="hero"
         eyebrow="Organisations"
         title="Care homes, employers, and national-scale training"
-        description="Commercial CPD training with bulk licences, invoices, progress reporting, and certificates — built for larger contracts without losing a friendly learner experience."
+        description="Free organisation portal for care homes and employers — invite staff, assign courses, track progress, and issue certificates without a team payment."
         ctas={[
-          { href: "/contact", label: "Request a quote" },
-          { href: "/how-to-book", label: "How to book", variant: "secondary" },
+          { href: "/business/login", label: "Start free organisation portal" },
+          { href: "/contact", label: "Talk to us", variant: "secondary" },
         ]}
       />
 
@@ -43,8 +43,8 @@ export default function CorporatePage() {
             Built for organisation administrators
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
-            Example: a care provider requests a 50-user package, receives a quote, returns an
-            enrolment form, pays by invoice, and tracks completions from the Organisation Portal.
+            Sign in, open a free workspace, invite your team, assign library courses, and track
+            completions from the Organisation Portal — no corporate payment step.
           </p>
         </div>
         <div data-animate="stagger" className="grid gap-4 md:grid-cols-2">
@@ -57,13 +57,13 @@ export default function CorporatePage() {
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
           <Link
-            href="/contact"
+            href="/business/login"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "hover-lift border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-orange-400",
+              "hover-lift border-0 bg-teal-400 font-bold text-slate-950 hover:bg-teal-300",
             )}
           >
-            Talk to sales
+            Organisation portal
           </Link>
           <Link
             href="/pricing"
@@ -73,6 +73,15 @@ export default function CorporatePage() {
             )}
           >
             View pricing
+          </Link>
+          <Link
+            href="/contact"
+            className={cn(
+              buttonVariants({ size: "lg", variant: "outline" }),
+              "border-white/30 bg-white/5 font-bold text-white hover:bg-white/10",
+            )}
+          >
+            Talk to sales
           </Link>
         </div>
       </Section>

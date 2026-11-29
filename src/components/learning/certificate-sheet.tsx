@@ -42,7 +42,17 @@ export function CertificateSheet({ code }: { code: string }) {
       <article className="mx-auto max-w-3xl bg-[#14332f] p-3 shadow-[0_16px_40px_rgba(20,25,23,0.18)] print:shadow-none">
         <div className="bg-[#d4a574] p-px">
           <div className="bg-[#fffdf8] px-8 py-12 sm:px-14">
-            <p className="cert-gold text-center text-[11px] font-bold tracking-[0.22em] uppercase">
+            <div className="flex justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={brand.logoSrc}
+                alt={brand.name}
+                width={560}
+                height={170}
+                className="h-auto w-full max-w-[18rem] object-contain sm:max-w-[22rem]"
+              />
+            </div>
+            <p className="cert-gold mt-4 text-center text-[11px] font-bold tracking-[0.22em] uppercase">
               {brand.tradingAs}
             </p>
             <div className="mx-auto mt-5 h-px w-24 bg-[#d4a574]" />

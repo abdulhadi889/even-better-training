@@ -6,7 +6,7 @@ export type ScormPackageInfo = {
   lessons: string[];
 };
 
-const MAX_BYTES = 80 * 1024 * 1024;
+const MAX_BYTES = 150 * 1024 * 1024;
 
 function u16(bytes: Uint8Array, offset: number) {
   return bytes[offset] | (bytes[offset + 1] << 8);
@@ -221,7 +221,7 @@ export async function readScormPackage(file: File): Promise<ScormPackageInfo> {
     throw new Error("SCORM packages must be .zip files.");
   }
   if (file.size > MAX_BYTES) {
-    throw new Error("That file is larger than 80 MB.");
+    throw new Error("That file is larger than 150 MB.");
   }
 
   const bytes = new Uint8Array(await file.arrayBuffer());

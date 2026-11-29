@@ -1,0 +1,7 @@
+﻿All Courses*.zip
+*.zip
+node_modules
+.next
+.git
+.cursor
+supabase/.temp

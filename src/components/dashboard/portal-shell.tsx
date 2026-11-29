@@ -39,7 +39,7 @@ export function PortalShell({
     <div className="portal-app min-h-svh lg:grid lg:grid-cols-[272px_minmax(0,1fr)]">
       <aside className="hidden border-r border-[#d4a574]/20 bg-[#0b1011] lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:px-5 lg:py-6">
         <Link href={home} className="inline-flex min-w-0 items-center gap-2.5">
-          <LogoMark className="size-14 shrink-0" />
+          <LogoMark className="size-16" />
           <span className="min-w-0 text-left">
             <span className="block font-heading text-base leading-none font-semibold tracking-tight text-[#f7f3ea]">{brand.logoName}</span>
             <span className="mt-1 block text-[11px] leading-none text-[#d4a574]">For even better experiences</span>

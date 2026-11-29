@@ -39,11 +39,11 @@ export function CatalogueFilters() {
         ))}
       </div>
 
-      <div data-animate="stagger" className="mt-8 grid gap-5 md:grid-cols-2">
+      <div className="mt-8 grid min-h-[28rem] gap-5 md:grid-cols-2">
         {visible.map((course) => (
           <article
             key={course.id}
-            className="hover-lift group glass-panel rounded-[1.5rem] p-6"
+            className="group glass-panel rounded-[1.5rem] p-6 transition-colors"
           >
             <div className="flex flex-wrap gap-2">
               {course.accreditation.map((tag) => (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
+  Building2,
   ChevronDown,
   GraduationCap,
   Shield,
@@ -14,6 +15,7 @@ import { cn } from "@/lib/utils";
 
 const icons = {
   sky: UserRound,
+  teal: Building2,
   amber: GraduationCap,
   slate: Shield,
 } as const;
@@ -23,6 +25,11 @@ const accents = {
     chip: "bg-sky-100 text-sky-700",
     hover: "hover:bg-sky-50 hover:border-sky-200",
     icon: "bg-sky-500 text-white",
+  },
+  teal: {
+    chip: "bg-teal-100 text-teal-800",
+    hover: "hover:bg-teal-50 hover:border-teal-200",
+    icon: "bg-teal-500 text-white",
   },
   amber: {
     chip: "bg-amber-100 text-amber-800",
@@ -34,6 +41,13 @@ const accents = {
     hover: "hover:bg-slate-50 hover:border-slate-300",
     icon: "bg-slate-800 text-white",
   },
+} as const;
+
+const accentLabels = {
+  sky: "User",
+  teal: "Org",
+  amber: "Trainer",
+  slate: "Admin",
 } as const;
 
 export function LoginMenu({ className }: { className?: string }) {
@@ -85,7 +99,7 @@ export function LoginMenu({ className }: { className?: string }) {
               Choose your portal
             </p>
             <p className="mt-0.5 text-xs text-slate-500">
-              Student, trainer, or admin access
+              Learner, organisation, trainer, or admin
             </p>
           </div>
 
@@ -123,11 +137,7 @@ export function LoginMenu({ className }: { className?: string }) {
                           tone.chip,
                         )}
                       >
-                        {portal.accent === "sky"
-                          ? "User"
-                          : portal.accent === "amber"
-                            ? "Trainer"
-                            : "Admin"}
+                        {accentLabels[portal.accent]}
                       </span>
                     </span>
                     <span className="mt-0.5 block text-xs font-medium text-slate-500">

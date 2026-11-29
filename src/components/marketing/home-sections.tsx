@@ -255,25 +255,36 @@ export function CorporateSection() {
       <div className="grid items-center gap-10 lg:grid-cols-2">
         <div>
           <p className="mb-2 text-sm font-bold tracking-wide text-amber-300 uppercase">
-            Employer Portal
+            Organisation Portal
           </p>
           <h2 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
             Corporate training that scales with your teams
           </h2>
           <p className="mt-4 text-base leading-relaxed text-orange-50/90">
-            Invite employees, assign mandatory programmes, track completion, and download
-            reports — all from one organisation dashboard.
+            Invite staff, allocate seats by package, assign courses, and track completions from one
+            organisation dashboard.
           </p>
-          <Link
-            href="/corporate"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "mt-8 border-0 bg-amber-400 text-slate-900 hover:bg-amber-300",
-            )}
-          >
-            Explore corporate training
-            <ArrowRight className="size-4" />
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/business/login"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "border-0 bg-amber-400 text-slate-900 hover:bg-amber-300",
+              )}
+            >
+              Open organisation portal
+              <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              href="/corporate"
+              className={cn(
+                buttonVariants({ size: "lg", variant: "outline" }),
+                "border-white/30 bg-white/10 text-white hover:bg-white/15",
+              )}
+            >
+              How it works
+            </Link>
+          </div>
         </div>
         <div className="rounded-3xl border border-white/20 bg-white/10 p-6">
           <Building2 className="size-8 text-amber-300" />

@@ -27,7 +27,7 @@ export const brand = {
   registeredIn: "Registered in England and Wales",
   registeredOffice: "United Kingdom (full registered office to be confirmed)",
   icoRegistration: "",
-  logoSrc: "/logos/even-better-mark.png",
+  logoSrc: "/logos/even-better-training-logo.svg",
   /** Certificate IDs for Even Better Services Ltd (replaces the Positive Futures PFT- prefix). */
   certificatePrefix: "EBT",
   certificateDisclaimer:
@@ -62,6 +62,13 @@ export const loginPortals = [
     accent: "sky",
   },
   {
+    href: "/business/login",
+    title: "Organisation login",
+    subtitle: "Organisation Portal",
+    description: "Allocate seats, assign training & track teams",
+    accent: "teal",
+  },
+  {
     href: "/instructor/login",
     title: "Trainer login",
     subtitle: "Trainer Studio",
@@ -75,6 +82,13 @@ export const loginPortals = [
     description: "Platform, users & revenue",
     accent: "slate",
   },
+] as const;
+
+export const businessNav = [
+  { view: "overview" as const, label: "Packages" },
+  { view: "people" as const, label: "People & seats" },
+  { view: "training" as const, label: "Course library" },
+  { view: "reports" as const, label: "Insights" },
 ] as const;
 
 export const learnerNav = [
@@ -101,6 +115,7 @@ export const adminNav = [
   { href: "/admin/scorm", label: "SCORM library" },
   { href: "/admin/enquiries", label: "Enquiries" },
   { href: "/admin/payments", label: "Payments" },
+  { href: "/admin/organisations", label: "Organisations" },
   { href: "/admin/revenue", label: "Revenue" },
 ] as const;
 

@@ -4,13 +4,20 @@ import { cn } from "@/lib/utils";
 
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <img
-      src="/logos/even-better-mark.png"
-      alt=""
-      width={898}
-      height={804}
-      className={cn("object-contain", className)}
-    />
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-[0_0_0_1px_rgba(212,165,116,0.28)]",
+        className,
+      )}
+    >
+      <img
+        src="/logos/even-better-mark.svg"
+        alt=""
+        width={120}
+        height={120}
+        className="size-full object-contain p-[8%]"
+      />
+    </span>
   );
 }
 
@@ -23,22 +30,18 @@ type LogoProps = {
 
 export function Logo({ className, compact = false, light = false }: LogoProps) {
   return (
-    <Link href="/" className={cn("inline-flex min-w-0 items-center gap-2.5", className)}>
-      <LogoMark className={cn("shrink-0", compact ? "size-16" : "size-20")} />
-      <span className="min-w-0 text-left">
-        <span
-          className={cn(
-            "block font-heading leading-none font-semibold tracking-tight whitespace-nowrap",
-            compact ? "text-[0.95rem]" : "text-lg",
-            light ? "text-[#f7f3ea]" : "text-[#1c1915]",
-          )}
-        >
-          {brand.logoName}
-        </span>
-        <span className={cn("mt-1 block text-[11px] leading-none", light ? "text-[#d4a574]" : "text-[#8a5a12]")}>
-          For even better experiences
-        </span>
-      </span>
+    <Link href="/" className={cn("inline-flex min-w-0 items-center", className)} aria-label={brand.name}>
+      <img
+        src="/logos/even-better-training-logo.svg"
+        alt={brand.name}
+        width={560}
+        height={170}
+        className={cn(
+          "h-auto w-auto object-contain object-left",
+          compact ? "max-h-10 max-w-[11rem] sm:max-h-11 sm:max-w-[13rem]" : "max-h-12 max-w-[14rem] sm:max-h-14 sm:max-w-[16rem]",
+          light && "brightness-0 invert",
+        )}
+      />
     </Link>
   );
 }

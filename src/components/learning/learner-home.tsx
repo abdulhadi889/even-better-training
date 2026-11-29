@@ -2,31 +2,38 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { CourseAccessGate } from "@/components/learning/course-access-gate";
 import { listMyCertificates, listMyProgress } from "@/lib/learning-records";
+import { currentLearnerCanStudy } from "@/lib/payments";
 import type { ScormRecord } from "@/lib/scorm-library";
 
 export function LearnerHome({ name, courses }: { name: string; courses: ScormRecord[] }) {
   const [progress, setProgress] = useState<Record<string, number>>({});
   const [certificates, setCertificates] = useState(0);
+  const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
-    Promise.all([listMyProgress(), listMyCertificates()])
-      .then(([rows, certs]) => {
+    Promise.all([listMyProgress(), listMyCertificates(), currentLearnerCanStudy()])
+      .then(([rows, certs, canStudy]) => {
         setProgress(Object.fromEntries(rows.map((row) => [row.courseKey, row.progress])));
         setCertificates(certs.length);
+        setAllowed(canStudy);
       })
       .catch(() => {
         setProgress({});
         setCertificates(0);
+        setAllowed(false);
       });
   }, []);
 
-  const values = courses.map((course) => progress[`scorm:${course.id}`] ?? 0);
+  const visibleCourses = allowed ? courses : [];
+  const values = visibleCourses.map((course) => progress[`scorm:${course.id}`] ?? 0);
   const inProgress = values.filter((value) => value > 0 && value < 100).length;
-  const resume = courses.find((course) => {
-    const value = progress[`scorm:${course.id}`] ?? 0;
-    return value > 0 && value < 100;
-  }) ?? courses[0];
+  const resume =
+    visibleCourses.find((course) => {
+      const value = progress[`scorm:${course.id}`] ?? 0;
+      return value > 0 && value < 100;
+    }) ?? visibleCourses[0];
 
   return (
     <div>
@@ -36,8 +43,9 @@ export function LearnerHome({ name, courses }: { name: string; courses: ScormRec
         <div className="p-6 sm:p-8">
           <h1 className="font-heading text-3xl text-[#f4efe6] sm:text-4xl">Welcome, {name}</h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#cbbfae]">
-            Your courses are the packages in the library. Open one, work through the lessons, and
-            issue a certificate when you finish.
+            {allowed
+              ? "Your courses open after payment is accepted. Work through the lessons and collect a certificate when you finish."
+              : "Courses stay hidden until your bank transfer is accepted. Choose a plan, send payment, and upload the screenshot."}
           </p>
           {resume ? (
             <Link
@@ -47,13 +55,15 @@ export function LearnerHome({ name, courses }: { name: string; courses: ScormRec
               {(progress[`scorm:${resume.id}`] ?? 0) > 0 ? "Continue course" : "Start course"}
             </Link>
           ) : (
-            <p className="mt-6 text-sm text-[#cbbfae]">No courses have been added yet.</p>
+            <Link href="/pricing" className="btn-gold mt-6 inline-flex rounded-full px-5 py-2.5 text-sm font-bold">
+              View pricing
+            </Link>
           )}
         </div>
       </section>
 
       <section className="mt-6 grid gap-4 sm:grid-cols-3">
-        <Stat label="Courses" value={String(courses.length)} />
+        <Stat label="Courses" value={String(visibleCourses.length)} />
         <Stat label="In progress" value={String(inProgress)} />
         <Stat label="Certificates" value={String(certificates)} />
       </section>
@@ -65,31 +75,30 @@ export function LearnerHome({ name, courses }: { name: string; courses: ScormRec
             View all
           </Link>
         </div>
-        <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          {courses.slice(0, 4).map((course) => {
-            const value = progress[`scorm:${course.id}`] ?? 0;
-            return (
-              <article key={course.id} className="portal-panel p-5">
-                <p className="text-[11px] font-bold tracking-[0.16em] text-[#e4c39a] uppercase">
-                  {course.lessons?.length ?? 0} lessons
-                </p>
-                <h3 className="mt-2 font-heading text-lg text-[#f4efe6]">{course.title}</h3>
-                <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
-                  <div
-                    className="h-full rounded-full bg-[#e4c39a]"
-                    style={{ width: `${value}%` }}
-                  />
-                </div>
-                <Link
-                  href={`/student/learn/package/${course.id}`}
-                  className="mt-4 inline-flex text-sm font-bold text-[#e4c39a]"
-                >
-                  {value >= 100 ? "Review" : "Start course"} →
-                </Link>
-              </article>
-            );
-          })}
-        </div>
+        <CourseAccessGate>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            {visibleCourses.slice(0, 4).map((course) => {
+              const value = progress[`scorm:${course.id}`] ?? 0;
+              return (
+                <article key={course.id} className="portal-panel p-5">
+                  <p className="text-[11px] font-bold tracking-[0.16em] text-[#e4c39a] uppercase">
+                    {course.lessons?.length ?? 0} lessons
+                  </p>
+                  <h3 className="mt-2 font-heading text-lg text-[#f4efe6]">{course.title}</h3>
+                  <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
+                    <div className="h-full rounded-full bg-[#e4c39a]" style={{ width: `${value}%` }} />
+                  </div>
+                  <Link
+                    href={`/student/learn/package/${course.id}`}
+                    className="mt-4 inline-flex text-sm font-bold text-[#e4c39a]"
+                  >
+                    {value >= 100 ? "Review" : "Start course"} →
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        </CourseAccessGate>
       </section>
     </div>
   );

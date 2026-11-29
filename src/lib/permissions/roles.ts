@@ -10,7 +10,7 @@ export const ROLES = [
 
 export type Role = (typeof ROLES)[number];
 
-export type Portal = "student" | "instructor" | "admin";
+export type Portal = "student" | "instructor" | "admin" | "business";
 
 export const PORTAL_CONFIG: Record<
   Portal,
@@ -43,6 +43,13 @@ export const PORTAL_CONFIG: Record<
     dashboardPath: "/admin/dashboard",
     allowedRoles: ["admin", "super_admin", "support_agent"],
   },
+  business: {
+    label: "Organisation",
+    product: "Organisation Portal",
+    loginPath: "/business/login",
+    dashboardPath: "/business/dashboard",
+    allowedRoles: ["corporate_admin", "admin", "super_admin"],
+  },
 };
 
 export function hasAnyRole(userRoles: Role[], allowed: Role[]) {
@@ -52,5 +59,6 @@ export function hasAnyRole(userRoles: Role[], allowed: Role[]) {
 export function defaultPortalForRoles(roles: Role[]): Portal {
   if (hasAnyRole(roles, ["super_admin", "admin", "support_agent"])) return "admin";
   if (hasAnyRole(roles, ["instructor"])) return "instructor";
+  if (hasAnyRole(roles, ["corporate_admin"])) return "business";
   return "student";
 }

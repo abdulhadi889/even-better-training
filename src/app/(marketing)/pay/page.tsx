@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { PaymentForm } from "@/components/marketing/payment-form";
 import { PageHero } from "@/components/marketing/page-hero";
 import { Section } from "@/components/marketing/section";
@@ -15,6 +16,10 @@ export default async function PayPage({
   const params = await searchParams;
   const packageId = (params.package || "single") as StudyPackageId;
   const pack = packageById(packageId);
+
+  if (pack.id === "corporate" || Number(pack.amount) === 0) {
+    redirect("/business/login");
+  }
 
   return (
     <div className="pft-page-enter">

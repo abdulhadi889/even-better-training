@@ -15,16 +15,14 @@ export const requirePortalAccess = cache(async function requirePortalAccess(port
   const config = PORTAL_CONFIG[portal];
   const demo = await getDemoPortal();
 
-  if (demo === portal || (demo && portal === "student" && demo === "student")) {
-    if (demo === portal) {
-      const identity = demoIdentity(demo);
-      return {
-        mode: "demo" as const,
-        email: identity.email,
-        name: identity.name,
-        roles: identity.roles as Role[],
-      };
-    }
+  if (demo === portal) {
+    const identity = demoIdentity(demo);
+    return {
+      mode: "demo" as const,
+      email: identity.email,
+      name: identity.name,
+      roles: identity.roles as Role[],
+    };
   }
 
   if (demo && demo !== portal) {
@@ -45,7 +43,13 @@ export const requirePortalAccess = cache(async function requirePortalAccess(port
   }
 
   const roles = await getCurrentUserRoles();
-  if (!hasAnyRole(roles, config.allowedRoles) && portal !== "student") {
+  // Business portal: any signed-in account may enter; org linkage is checked on the page.
+  // Student portal stays open to authenticated learners.
+  if (
+    !hasAnyRole(roles, config.allowedRoles) &&
+    portal !== "student" &&
+    portal !== "business"
+  ) {
     redirect("/student/dashboard");
   }
 

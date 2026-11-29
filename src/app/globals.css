@@ -263,6 +263,27 @@
   }
 }
 
+.pricing-card {
+  animation: pricing-card-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -24px rgba(20, 28, 45, 0.45);
+}
+
+@keyframes pricing-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .hero-orb {
   position: absolute;
   border-radius: 999px;
@@ -449,6 +470,32 @@ html.course-open body {
   to { opacity: 1; transform: none; }
 }
 
+.org-portal {
+  background:
+    radial-gradient(ellipse 50% 40% at 100% -10%, rgba(45, 212, 191, 0.16), transparent 50%),
+    radial-gradient(ellipse 40% 30% at 0% 100%, rgba(212, 165, 116, 0.08), transparent 45%),
+    #071112;
+}
+
+.org-rise {
+  animation: org-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.org-ring {
+  transition: stroke-dasharray 600ms ease;
+}
+
+@keyframes org-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (max-width: 800px) {
   .course-player {
     grid-template-columns: 1fr;
@@ -512,7 +559,9 @@ html.course-open body {
   .hero-panel-back,
   .mask-line-inner,
   .hero-float-card,
-  .sale-marquee {
+  .sale-marquee,
+  .org-rise,
+  .org-ring {
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;

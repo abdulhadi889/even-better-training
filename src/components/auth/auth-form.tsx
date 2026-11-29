@@ -147,7 +147,7 @@ export function AuthForm({
         </button>
       </form>
 
-      {mode === "login" ? (
+      {mode === "login" && portal !== "business" ? (
         <form action={enterDemoAction} className="mt-3">
           <input type="hidden" name="portal" value={portal} />
           <button
@@ -181,7 +181,9 @@ export function AuthForm({
               </>
             ) : (
               <p className="text-xs text-slate-500">
-                Trainer and admin accounts are created by platform administrators.
+                {portal === "business"
+                  ? "Organisation access is free — sign in or create an account to open your workspace."
+                  : "Trainer and admin accounts are created by platform administrators."}
               </p>
             )}
           </>

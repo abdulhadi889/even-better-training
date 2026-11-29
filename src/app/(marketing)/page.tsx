@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { brand, audienceSegments, bookingSteps } from "@/config/brand";
 import { faqs, getPopularCourses, testimonials } from "@/data/marketing";
-import { CoursePackages } from "@/components/marketing/course-packages";
 import { LandingHero } from "@/components/marketing/landing-hero";
 import { Section } from "@/components/marketing/section";
 import { ContactForm } from "@/components/marketing/contact-form";
@@ -51,16 +50,6 @@ export default function HomePage() {
             </article>
           ))}
         </div>
-      </Section>
-
-      <Section className="bg-[#f4f6fb]">
-        <div data-animate="fade-up" className="mb-10 text-center">
-          <p className="text-xs font-bold tracking-[0.2em] text-[#5b4fc7] uppercase">Packages</p>
-          <h2 className="mt-3 font-heading text-3xl font-bold text-[#1a2744] sm:text-4xl">
-            Buy a course, a 10 in 1 bundle, or a corporate bundle
-          </h2>
-        </div>
-        <CoursePackages />
       </Section>
 
       <Section>

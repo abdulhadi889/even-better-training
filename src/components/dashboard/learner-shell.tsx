@@ -99,7 +99,7 @@ export function LearnerShell({
 function BrandLockup({ href, compact = false }: { href: string; compact?: boolean }) {
   return (
     <Link href={href} className="inline-flex min-w-0 items-center gap-2.5">
-      <LogoMark className={cn("shrink-0", compact ? "size-12" : "size-14")} />
+      <LogoMark className={cn(compact ? "size-12" : "size-16")} />
       <span className="min-w-0 text-left">
         <span className={cn("block font-heading leading-none font-semibold tracking-tight whitespace-nowrap text-[#f7f3ea]", compact ? "text-sm" : "text-base")}>
           {brand.logoName}
