@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CertificateList } from "@/components/learning/certificate-list";
-import { CpdClaimsNotice } from "@/components/marketing/cpd-claims-notice";
+import { CpdClaimsNotice } from "@/components/marketing/certificate-claims-notice";
 
 export const instant = false;
-export const metadata: Metadata = { title: "Certificates & CPD Records" };
+export const metadata: Metadata = { title: "Certificates & training records" };
 
 export default function CertificatesPage() {
   return (

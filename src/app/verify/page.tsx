@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { brand } from "@/config/brand";
-import { CpdClaimsNotice } from "@/components/marketing/cpd-claims-notice";
+import { CpdClaimsNotice } from "@/components/marketing/certificate-claims-notice";
 import { Logo } from "@/components/marketing/logo";
 import { SceneCanvas } from "@/components/motion/scene-canvas";
 import { VerifyForm } from "@/components/learning/verify-form";
 
 export const metadata: Metadata = {
   title: "Certificate verification",
-  description: `Verify a ${brand.name} completion certificate and CPD record.`,
+  description: `Verify a ${brand.name} completion certificate and training record.`,
 };
 
 export default function VerifyPage() {

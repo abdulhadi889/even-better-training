@@ -18,7 +18,7 @@ export default function AboutPage() {
         scene="section"
         eyebrow="About us"
         title="Even better training for larger contracts and national potential"
-        description={`${brand.legalName} delivers CPD-approved online training with a sleeker commercial identity — friendly for learners, robust enough for care homes, organisations, and Jobcentre partnerships.`}
+        description={`${brand.legalName} delivers online training with a sleeker commercial identity — friendly for learners, robust enough for care homes, organisations, and Jobcentre partnerships.`}
         ctas={[
           { href: "/contact", label: "Enquire now" },
           { href: "/company", label: "Company information", variant: "secondary" },
@@ -32,7 +32,7 @@ export default function AboutPage() {
               Our approach
             </p>
             <h2 className="mt-3 font-heading text-2xl font-bold text-white">
-              Growth-oriented CPD with clear commercial process
+              Growth-oriented training with a clear commercial process
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-400">
               From individual enrolment to bulk licences and partnership pathways, we combine
@@ -48,7 +48,7 @@ export default function AboutPage() {
             <p className="mt-4 text-base leading-relaxed text-slate-400">
               {brand.footerTradingNote} The platform is at {brand.websiteDisplay}. Product areas
               include the Course Catalogue, Learner Portal, Organisation Portal, Trainer Studio,
-              Admin Console, and Certificates &amp; CPD Records.
+              Admin Console, and Certificates &amp; training records.
             </p>
             <p className="mt-5 text-sm font-semibold text-teal-300">{brand.poweredBy}</p>
             <Link

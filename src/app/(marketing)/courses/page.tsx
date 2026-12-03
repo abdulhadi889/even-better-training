@@ -7,7 +7,7 @@ import { Section } from "@/components/marketing/section";
 export const metadata: Metadata = {
   title: "Course catalogue",
   description:
-    "CPD courses and bespoke packages from Even Better Services Ltd, tailored to each company's requirements.",
+    "Training courses and bespoke packages from Even Better Services Ltd, tailored to each company's requirements.",
 };
 
 export default function CoursesPage() {
@@ -16,13 +16,13 @@ export default function CoursesPage() {
       <PageHero
         scene="section"
         eyebrow="Course catalogue"
-        title="CPD courses uploaded as SCORM bundles"
+        title="Courses uploaded as SCORM bundles"
         description={
           <>
             The previous built-in catalogue has been cleared. New courses are added as SCORM zip
             bundles and then appear here for learners. See{" "}
-            <Link href="/cpd-certificates" className="font-bold text-orange-300 underline">
-              CPD &amp; certificates
+            <Link href="/certificate-guidance" className="font-bold text-orange-300 underline">
+              Certificates
             </Link>
             .
           </>

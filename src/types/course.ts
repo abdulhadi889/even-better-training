@@ -1,6 +1,6 @@
 export type CourseDifficulty = "Beginner" | "Intermediate" | "Advanced";
 
-export type AccreditationTag = "CPD-Accredited" | "Skills for Care Aligned" | "Mandatory Compliance";
+export type AccreditationTag = "Professional development" | "Skills for Care Aligned" | "Mandatory Compliance";
 
 export type CourseFilter =
   | "all"

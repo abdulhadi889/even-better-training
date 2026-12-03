@@ -19,7 +19,7 @@ export default function SafeguardingPage() {
       <p>
         We deliver e-learning modules that help learners recognise harm, raise concerns, and
         understand reporting pathways in care and community settings. Completing a module supports
-        knowledge development for CPD records and employer induction programmes.
+        knowledge development for training records and employer induction programmes.
       </p>
 
       <LegalH2>2. What completion does not mean</LegalH2>

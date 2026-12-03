@@ -131,7 +131,7 @@ export function OfferNote() {
     <p className="mt-5 text-sm text-[#d7cfc3]">
       {offer
         ? `${offer.discount} off until ${offer.endsLabel.replace("Offer ends ", "")}. `
-        : "CPD courses and bespoke packages. "}
+        : "Training courses and bespoke packages. "}
       <Link href="/pricing" className="text-[#e4c39a] underline">
         T&Cs apply
       </Link>

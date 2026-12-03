@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "How to book",
-  description: `How to enquire, get a quote, enrol, and access CPD training with ${brand.name}.`,
+  description: `How to enquire, get a quote, enrol, and access training with ${brand.name}.`,
 };
 
 export default function HowToBookPage() {

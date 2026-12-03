@@ -16,11 +16,11 @@ const features = [
   "Bulk licences for care homes and multi-site organisations",
   "Staff enrolment forms and assigned programmes",
   "Progress reporting and management dashboards",
-  "Completion certificates for CPD records and audits",
+  "Completion certificates for training records and audits",
   "Quotes, invoices, and group booking",
   "Jobcentre partnership pathways on request",
   "Bespoke packages tailored to each company's requirements",
-  "Clear CPD claims language — not Ofqual qualifications",
+  "Clear certificate claims language — not Ofqual qualifications",
 ];
 
 export default function CorporatePage() {

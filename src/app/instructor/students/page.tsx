@@ -19,7 +19,7 @@ export default async function InstructorStudentsPage() {
     >
       <h1 className="font-heading text-2xl text-[var(--eb-navy)]">Manage students</h1>
       <p className="mt-2 text-base text-slate-600">
-        Track learner progress across your assigned CPD courses.
+        Track learner progress across your assigned courses.
       </p>
       <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
         <table className="min-w-full text-left text-sm">

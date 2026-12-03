@@ -1,6 +1,6 @@
 # Even Better Training
 
-**CPD-approved online training platform** for individuals, care providers, organisations, and partners — with learner portals, organisation workspaces, SCORM course delivery, progress tracking, and verifiable certificates.
+**Online training platform** for individuals, care providers, organisations, and partners — with learner portals, organisation workspaces, SCORM course delivery, progress tracking, and verifiable certificates.
 
 ### Live website
 
@@ -16,7 +16,7 @@ Trading as **Even Better Training** under **Even Better Services Ltd**.
 
 ## Features
 
-- **Learner portal** — browse packages, take courses, track progress, download CPD certificates
+- **Learner portal** — browse packages, take courses, track progress, download completion certificates
 - **Organisation portal** — free workspace provisioning, seat allocation, team training, and reporting
 - **Trainer studio** — SCORM package upload and learner management
 - **Admin console** — platform users, organisations, and operations

@@ -76,7 +76,7 @@ export default function CategoriesPage() {
                           >
                             {course.title}
                             <span className="mt-1 block text-xs font-medium text-slate-500">
-                              {course.durationHours} CPD hours · {course.durationHours} CPD points
+                              {course.durationHours} learning hours · {course.durationHours} learning points
                             </span>
                           </Link>
                         </li>

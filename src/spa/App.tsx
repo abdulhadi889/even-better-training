@@ -32,7 +32,8 @@ export function App() {
               <Route path="portals" element={<Page module={() => import("@/app/(marketing)/portals/page")} />} />
               <Route path="company" element={<Page module={() => import("@/app/(marketing)/company/page")} />} />
               <Route path="how-to-book" element={<Page module={() => import("@/app/(marketing)/how-to-book/page")} />} />
-              <Route path="cpd-certificates" element={<Page module={() => import("@/app/(marketing)/cpd-certificates/page")} />} />
+              <Route path="certificate-guidance" element={<Page module={() => import("@/app/(marketing)/certificate-guidance/page")} />} />
+              <Route path="cpd-certificates" element={<Navigate to="/certificate-guidance" replace />} />
               <Route path="become-instructor" element={<Page module={() => import("@/app/(marketing)/become-instructor/page")} />} />
               <Route path="faqs" element={<Page module={() => import("@/app/(marketing)/faqs/page")} />} />
               <Route path="blog" element={<Page module={() => import("@/app/(marketing)/blog/page")} />} />

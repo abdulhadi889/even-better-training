@@ -24,7 +24,7 @@ export function CpdClaimsNotice({
         "glass-panel rounded-[1.5rem] p-5 text-sm leading-relaxed text-slate-300",
         className,
       )}
-      aria-label="Certificate and CPD claims"
+      aria-label="Certificate claims"
     >
       <p className="font-heading text-base font-bold text-white">{cpdClaims.title}</p>
       {course ? (
@@ -46,8 +46,8 @@ export function CpdClaimsNotice({
       ) : (
         <p className="mt-2 text-slate-400">
           Not Ofqual-regulated unless expressly stated.{" "}
-          <Link href="/cpd-certificates" className="font-bold text-amber-200 underline underline-offset-2">
-            Read full CPD & certificate guidance
+          <Link href="/certificate-guidance" className="font-bold text-amber-200 underline underline-offset-2">
+            Read full certificate guidance
           </Link>
           .
         </p>
@@ -55,10 +55,10 @@ export function CpdClaimsNotice({
       {!compact ? (
         <p className="mt-4">
           <Link
-            href="/cpd-certificates"
+            href="/certificate-guidance"
             className="font-bold text-sky-300 underline underline-offset-2"
           >
-            Full CPD & certificate guidance
+            Full certificate guidance
           </Link>
         </p>
       ) : null}
@@ -73,8 +73,8 @@ export function CpdMetaChips({
 }) {
   return (
     <dl className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <MetaChip label="CPD hours" value={`${course.durationHours} (indicative)`} />
-      <MetaChip label="CPD points" value={`${course.durationHours} (1:1 convention)`} />
+      <MetaChip label="Learning hours" value={`${course.durationHours} (indicative)`} />
+      <MetaChip label="Learning points" value={`${course.durationHours} (1:1 convention)`} />
       <MetaChip label="Lessons" value={String(course.lessons)} />
       <MetaChip label="Trainer" value={course.instructor} />
     </dl>

@@ -56,7 +56,7 @@ export function PageHero({
               className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#99f6e4]/30 bg-[#0c3f3c]/55 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#ccfbf1] uppercase"
             >
               <span className="size-1.5 rounded-full bg-[#fb923c]" aria-hidden />
-              CPD-approved online training
+              Online training
             </p>
           ) : null}
 

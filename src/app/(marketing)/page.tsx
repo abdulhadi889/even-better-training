@@ -29,7 +29,7 @@ export default function HomePage() {
             Training that scales from one learner to national contracts
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
-            Friendly, commercial CPD training for individuals, care homes, organisations, and
+            Friendly, commercial training for individuals, care homes, organisations, and
             Jobcentre partners — with the reporting larger contracts expect.
           </p>
         </div>
@@ -121,7 +121,7 @@ export default function HomePage() {
                   {course.shortDescription}
                 </p>
                 <p className="mt-4 text-xs font-bold tracking-[0.14em] text-slate-500 uppercase">
-                  {course.durationHours} CPD hours · {course.durationHours} CPD points
+                  {course.durationHours} learning hours · {course.durationHours} learning points
                 </p>
                 <Link
                   href={`/courses/${course.slug}`}
@@ -189,7 +189,7 @@ export default function HomePage() {
             Dashboards, certificates, and audit-ready records
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
-            Managers see enrolment, progress, and completions. Learners download CPD certificates
+            Managers see enrolment, progress, and completions. Learners download completion certificates
             with clear claims language.
           </p>
         </div>
@@ -201,7 +201,7 @@ export default function HomePage() {
             },
             {
               title: "Completion certificates",
-              body: "Named certificates with indicative CPD hours — not Ofqual qualifications.",
+              body: "Named certificates with indicative learning hours — not Ofqual qualifications.",
             },
             {
               title: "Group booking",

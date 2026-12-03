@@ -74,8 +74,8 @@ export function LandingHero() {
           <div className="premium-card hero-float-card p-6 sm:p-7">
             <div className="grid grid-cols-3 gap-3 border-b border-white/10 pb-5">
               {[
-                ["CPD", "Courses"],
-                ["CPD", "Certificates"],
+                ["Online", "Courses"],
+                ["Completion", "Certificates"],
                 ["UK", "Partnerships"],
               ].map(([value, label]) => (
                 <div key={label}>

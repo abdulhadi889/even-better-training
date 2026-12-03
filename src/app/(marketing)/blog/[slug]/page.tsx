@@ -54,8 +54,8 @@ export default async function BlogPostPage({ params }: { params: Params }) {
             qualifications.
           </p>
           <p>
-            <Link href="/cpd-certificates" className="font-bold text-amber-200 underline">
-              Read CPD & certificate guidance
+            <Link href="/certificate-guidance" className="font-bold text-amber-200 underline">
+              Read certificate guidance
             </Link>
           </p>
         </article>

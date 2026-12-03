@@ -22,6 +22,7 @@ const routes = [
   "portals",
   "company",
   "how-to-book",
+  "certificate-guidance",
   "cpd-certificates",
   "become-instructor",
   "faqs",

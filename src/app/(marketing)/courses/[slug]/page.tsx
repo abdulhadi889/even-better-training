@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { getCourseBySlug, courses } from "@/data/pft-courses";
-import { CpdClaimsNotice, CpdMetaChips } from "@/components/marketing/cpd-claims-notice";
+import { CpdClaimsNotice, CpdMetaChips } from "@/components/marketing/certificate-claims-notice";
 import { PageHero } from "@/components/marketing/page-hero";
 import { Section } from "@/components/marketing/section";
 import { buttonVariants } from "@/components/ui/button";
@@ -47,7 +47,7 @@ export default async function CourseDetailPage({
         ctas={[
           { href: `/student/learn/${course.slug}`, label: "Start / continue course" },
           { href: "/login", label: "Learner login", variant: "secondary" },
-          { href: "/cpd-certificates", label: "CPD guidance", variant: "ghost" },
+          { href: "/certificate-guidance", label: "Certificate guidance", variant: "ghost" },
         ]}
       >
         <div className="flex flex-wrap gap-2">

@@ -44,10 +44,10 @@ export default function TermsPage() {
         ]}
       />
 
-      <LegalH2>4. Courses, CPD, and certificates</LegalH2>
+      <LegalH2>4. Courses and certificates</LegalH2>
       <LegalList
         items={[
-          "Course pages state indicative CPD hours and points. See /cpd-certificates for full guidance.",
+          "Course pages state indicative learning hours and points. See /certificate-guidance for full guidance.",
           "Unless expressly stated, certificates are professional completion records — not Ofqual-regulated qualifications, RQF awards, or licences to practise.",
           "“Skills for Care Aligned” describes topic alignment only; it is not Care Certificate award or Skills for Care endorsement.",
           "You must not misrepresent a completion certificate as a regulated qualification or competence to deliver regulated care without employer assessment.",

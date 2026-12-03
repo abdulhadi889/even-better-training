@@ -18,7 +18,7 @@ export const pricingPlans: PricingPlan[] = [
     period: "",
     description: "Explore the catalogue and free intros",
     features: [
-      "Browse CPD courses and bespoke packages",
+      "Browse training courses and bespoke packages",
       "Course previews",
       "Learner account",
       "Limited free intros where offered",
@@ -36,7 +36,7 @@ export const pricingPlans: PricingPlan[] = [
       "Single-course enrolment",
       "Video lessons & assessments",
       "Progress tracking",
-      "Completion certificate with CPD hours",
+      "Completion certificate with learning hours",
     ],
     cta: "Enquire to enrol",
     href: "/how-to-book",
@@ -46,7 +46,7 @@ export const pricingPlans: PricingPlan[] = [
     name: "Learner Pro",
     priceLabel: "£39.99",
     period: "/ month",
-    description: "Broader access for serious CPD",
+    description: "Broader access for serious study",
     features: [
       "Access across eligible Pro courses",
       "Unlimited eligible video learning",
@@ -84,7 +84,7 @@ export const testimonials = [
     role: "Care Home Manager",
     company: "North West care provider",
     quote:
-      "Even Better Training made staff CPD simple — bulk licences, clear progress, and certificates ready when auditors ask.",
+      "Even Better Training made staff training simple — bulk licences, clear progress, and certificates ready when auditors ask.",
   },
   {
     name: "Marcus Adeyemi",
@@ -106,12 +106,12 @@ export const faqs = [
   {
     question: "Are Even Better Training certificates Ofqual-accredited?",
     answer:
-      "No — unless a course page expressly says it leads to a qualification from an Ofqual-recognised awarding organisation. Certificates are professional completion records with indicative CPD hours/points. They are not RQF qualifications and do not confer a licence to practise. See /cpd-certificates.",
+      "No — unless a course page expressly says it leads to a qualification from an Ofqual-recognised awarding organisation. Certificates are professional completion records with indicative learning hours and points. They are not RQF qualifications and do not confer a licence to practise. See /certificate-guidance.",
   },
   {
-    question: "How do CPD hours and points work?",
+    question: "How do learning hours and points work?",
     answer:
-      "Each course shows indicative CPD hours based on expected active learning time. We display CPD points on a 1 hour ≈ 1 CPD point convention. Your employer or professional body decides whether to accept them.",
+      "Each course shows indicative learning hours based on expected active learning time. We display learning points on a 1 hour ≈ 1 learning point convention. Your employer or professional body decides whether to accept them.",
   },
   {
     question: "Does “Skills for Care Aligned” mean I get the Care Certificate?",
@@ -136,7 +136,7 @@ export const faqs = [
   {
     question: "Is bespoke training available?",
     answer:
-      "Yes. We offer CPD courses and bespoke packages tailored to each company's requirements. Enquire via /contact.",
+      "Yes. We offer training courses and bespoke packages tailored to each company's requirements. Enquire via /contact.",
   },
   {
     question: "What payment methods do you accept?",
@@ -157,7 +157,7 @@ export const faqs = [
 
 export const whyPoints = [
   {
-    title: "Commercial CPD for national scale",
+    title: "Commercial training for national scale",
     description:
       "Friendly delivery with the dashboards, licences, and reporting larger contracts need.",
   },
@@ -169,7 +169,7 @@ export const whyPoints = [
   {
     title: "Clear certificates",
     description:
-      "Completion certificates with unique IDs, indicative CPD hours, and honest claims language.",
+      "Completion certificates with unique IDs, indicative learning hours, and honest claims language.",
   },
   {
     title: "Individuals to Jobcentre partners",
@@ -192,7 +192,7 @@ export const howItWorks = [
   {
     step: "3",
     title: "Certificates & reporting",
-    description: "Download CPD certificates and track progress from management dashboards.",
+    description: "Download completion certificates and track progress from management dashboards.",
   },
 ];
 

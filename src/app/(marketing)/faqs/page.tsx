@@ -24,7 +24,7 @@ export default function FaqsPage() {
         description="Common questions about courses, subscriptions, certificates, and corporate training."
         ctas={[
           { href: "/contact", label: "Contact support" },
-          { href: "/cpd-certificates", label: "CPD guidance", variant: "secondary" },
+          { href: "/certificate-guidance", label: "Certificate guidance", variant: "secondary" },
         ]}
       />
 

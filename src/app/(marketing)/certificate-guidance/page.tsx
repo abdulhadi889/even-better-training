@@ -1,38 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { brand } from "@/config/brand";
-import { CpdClaimsNotice } from "@/components/marketing/cpd-claims-notice";
+import { CpdClaimsNotice } from "@/components/marketing/certificate-claims-notice";
 import { LegalH2, LegalList, LegalPage } from "@/components/marketing/legal-page";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "CPD & certificates",
-  description: `How CPD hours, points, and completion certificates work at ${brand.name}.`,
+  title: "Certificates",
+  description: `How learning hours, points, and completion certificates work at ${brand.name}.`,
 };
 
 export default function CpdCertificatesPage() {
   return (
     <LegalPage
-      title="CPD hours, points & certificates"
+      title="Learning hours, points & certificates"
       updated="9 November 2026"
-      currentPath="/cpd-certificates"
+      currentPath="/certificate-guidance"
       summary="Clear claims language so learners and employers understand what an Even Better Training certificate is — and what it is not."
     >
       <CpdClaimsNotice />
 
-      <LegalH2>How we show CPD time</LegalH2>
+      <LegalH2>How we show learning time</LegalH2>
       <LegalList
         items={[
-          "Each course lists indicative CPD hours based on expected active learning time (reading, video, and knowledge checks).",
-          "We display CPD points using a 1 hour ≈ 1 CPD point convention — a common UK recording approach.",
+          "Each course lists indicative learning hours based on expected active learning time (reading, video, and knowledge checks).",
+          "We display learning points using a 1 hour ≈ 1 learning point convention — a common UK recording approach.",
           "Your employer, professional body, insurer, or Jobcentre adviser decides whether those hours/points count for their scheme.",
         ]}
       />
 
       <LegalH2>Ofqual and regulated qualifications</LegalH2>
       <p>
-        CPD completion certificates from this platform are <strong>not</strong> Ofqual-regulated
+        Completion certificates from this platform are <strong>not</strong> Ofqual-regulated
         qualifications unless a specific course page expressly says so and names the awarding
         organisation. They do not automatically carry an RQF level and do not grant a licence to
         practise.

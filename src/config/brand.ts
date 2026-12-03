@@ -10,11 +10,11 @@ export const brand = {
   tagline: "Even better training. Even better results.",
   heroHeadline: "Even better training. Even better results.",
   heroSubheadline:
-    "CPD-approved online training for individuals, care homes, organisations, and Jobcentre partnerships — with progress reporting, certificates, and management dashboards.",
+    "Online training for individuals, care homes, organisations, and Jobcentre partnerships — with progress reporting, certificates, and management dashboards.",
   parentCompany: "Even Better Services Ltd",
-  poweredBy: "Even Better Services Ltd — CPD-approved online training.",
+  poweredBy: "Even Better Services Ltd — online training.",
   description:
-    "A modern LMS for Even Better Services Ltd delivering CPD-approved e-learning, bulk licences, progress tracking, and completion certificates for learners, care providers, and employers.",
+    "A modern LMS for Even Better Services Ltd delivering online e-learning, bulk licences, progress tracking, and completion certificates for learners, care providers, and employers.",
   supportEmail: "support@evenbettertraining.co.uk",
   contactEmail: "hello@evenbettertraining.co.uk",
   phone: "+44 (0)161 000 0000",
@@ -31,14 +31,14 @@ export const brand = {
   /** Certificate IDs for Even Better Services Ltd (replaces the Positive Futures PFT- prefix). */
   certificatePrefix: "EBT",
   certificateDisclaimer:
-    "Certificates show training completion and indicative CPD hours only. They are not Ofqual-regulated qualifications, do not confer a licence to practise, and are not a substitute for employer workplace assessment or formal regulatory licensing for paid care roles.",
+    "Certificates show training completion and indicative learning hours only. They are not Ofqual-regulated qualifications, do not confer a licence to practise, and are not a substitute for employer workplace assessment or formal regulatory licensing for paid care roles.",
   products: {
     academy: "Even Better Training",
     learn: "Learner Portal",
     courses: "Course Catalogue",
     pro: "Learner Pro",
     business: "Organisation Portal",
-    certificates: "Certificates & CPD Records",
+    certificates: "Certificates & training records",
     admin: "Admin Console",
     instructor: "Trainer Studio",
   },
@@ -58,7 +58,7 @@ export const loginPortals = [
     href: "/login",
     title: "Learner login",
     subtitle: "Learner Portal",
-    description: "Courses, progress & CPD certificates",
+    description: "Courses, progress & completion certificates",
     accent: "sky",
   },
   {
@@ -95,7 +95,7 @@ export const learnerNav = [
   { href: "/student/dashboard", label: "Dashboard" },
   { href: "/student/courses", label: "My Courses" },
   { href: "/student/catalogue", label: "Start courses" },
-  { href: "/student/certificates", label: "Certificates & CPD Records" },
+  { href: "/student/certificates", label: "Certificates & training records" },
   { href: "/student/support", label: "Support & FAQ" },
 ] as const;
 
@@ -124,7 +124,7 @@ export const footerLinks = {
     { href: "/courses", label: "Course catalogue" },
     { href: "/pricing", label: "Pricing" },
     { href: "/how-to-book", label: "How to book" },
-    { href: "/cpd-certificates", label: "CPD & certificates" },
+    { href: "/certificate-guidance", label: "Certificates" },
     { href: "/corporate", label: "For organisations" },
   ],
   company: [
@@ -152,7 +152,7 @@ export const policyNav = [
   { href: "/accessibility", label: "Accessibility" },
   { href: "/safeguarding", label: "Safeguarding" },
   { href: "/company", label: "Company" },
-  { href: "/cpd-certificates", label: "CPD & certificates" },
+  { href: "/certificate-guidance", label: "Certificates" },
 ] as const;
 
 export const audienceSegments = [
@@ -160,7 +160,7 @@ export const audienceSegments = [
     id: "individuals",
     title: "Individual learners",
     description:
-      "Flexible CPD-approved courses you can complete around work and life — with clear certificates for your portfolio.",
+      "Flexible online courses you can complete around work and life — with clear certificates for your portfolio.",
     href: "/courses",
     cta: "Browse courses",
   },
@@ -219,6 +219,6 @@ export const bookingSteps = [
   {
     step: "6",
     title: "Certificates",
-    description: "Certificates issued on completion for CPD records.",
+    description: "Certificates issued on completion for training records.",
   },
 ] as const;
