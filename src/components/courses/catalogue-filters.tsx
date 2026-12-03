@@ -8,6 +8,29 @@ import { formatCourseSize, type ScormRecord } from "@/lib/scorm-library";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+/** Courses moved from Bundles into EBT for testing. The public site lists only these. */
+const frontCourseTitles = new Set([
+  "Can I be a Hotel Porter or Events Assistant?",
+  "Can I Succeed at a Job Interview?",
+  "Getting Work Ready: CVs, Applications and Interviews",
+  "Food Safety — Safe Food Handling for Care & Catering",
+  "Safeguarding Adults in Care — Levels 1, 2 & 3 Complete",
+  "Life Dysmorphia: Module 1 - What Is Life Dysmorphia & Why Do We Feel This Way?",
+  "Mental Health Awareness — Recognising Signs & Supporting Others",
+  "Understanding OCD: Awareness & Support",
+  "Understanding Self-Harm: Awareness & Safe Support",
+  "PACE - Module 6 - PACE Through the Residential Day",
+  "PACE in Residential Childcare: Relational Practice",
+  "PACE Module 5 - Empathy: Being With Before Fixing",
+  "Life Skills for Independence",
+  "PBS Module 2 - Behaviour as Communication: Functions and ABC Observation",
+  "PBS Module 6 - Responding in the Moment: Low-Arousal De-Escalation",
+]);
+
+function coursesForFront(courses: ScormRecord[]) {
+  return courses.filter((course) => frontCourseTitles.has(course.title));
+}
+
 export function CatalogueFilters() {
   const [courses, setCourses] = useState<ScormRecord[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -18,13 +41,14 @@ export function CatalogueFilters() {
     listCloudScormPackages()
       .then((rows) => {
         if (!live) return;
-        setCourses(rows.length > 0 ? rows : publishedCourses);
+        const source = rows.length > 0 ? rows : publishedCourses;
+        setCourses(coursesForFront(source));
         setError(null);
       })
-      .catch((cause) => {
+      .catch(() => {
         if (!live) return;
-        setCourses([]);
-        setError(cause instanceof Error ? cause.message : "Courses could not be loaded.");
+        setCourses(coursesForFront(publishedCourses));
+        setError(null);
       })
       .finally(() => {
         if (live) setLoading(false);
