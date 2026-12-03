@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CatalogueFilters } from "@/components/courses/catalogue-filters";
 import { categories, courses } from "@/data/marketing";
 import { getCategoryColor } from "@/config/colors";
 import { PageHero } from "@/components/marketing/page-hero";
@@ -25,17 +26,7 @@ export default function CategoriesPage() {
       />
 
       <Section tone="mist" className="pt-10 sm:pt-12">
-        {categories.length === 0 ? (
-          <div
-            data-animate="fade-up"
-            className="glass-panel rounded-[1.75rem] border-dashed px-6 py-14 text-center"
-          >
-            <p className="font-heading text-xl font-bold text-white">No categories yet</p>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-400">
-              Previous courses were removed. Upload SCORM zip bundles to rebuild the catalogue.
-            </p>
-          </div>
-        ) : null}
+        {categories.length === 0 ? <CatalogueFilters /> : null}
         <div data-animate="stagger" className="space-y-6">
           {categories.map((category) => {
             const related = courses.filter((c) => c.categorySlug === category.slug);

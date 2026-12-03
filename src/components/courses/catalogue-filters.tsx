@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { publishedCourses } from "@/data/published-courses";
 import { listCloudScormPackages } from "@/lib/scorm-cloud";
 import { formatCourseSize, type ScormRecord } from "@/lib/scorm-library";
 import { buttonVariants } from "@/components/ui/button";
@@ -17,7 +18,7 @@ export function CatalogueFilters() {
     listCloudScormPackages()
       .then((rows) => {
         if (!live) return;
-        setCourses(rows);
+        setCourses(rows.length > 0 ? rows : publishedCourses);
         setError(null);
       })
       .catch((cause) => {
