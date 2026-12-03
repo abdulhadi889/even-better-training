@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { publishedCourses } from "@/data/published-courses";
 import { listCloudScormPackages } from "@/lib/scorm-cloud";
-import { formatCourseSize, type ScormRecord } from "@/lib/scorm-library";
+import type { ScormRecord } from "@/lib/scorm-library";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -95,15 +95,7 @@ export function CatalogueFilters() {
             key={course.id}
             className="group glass-panel rounded-[1.5rem] p-6 transition-colors"
           >
-            <div className="flex flex-wrap gap-2">
-              <span className="rounded-full bg-amber-400/10 px-2.5 py-1 text-[11px] font-bold tracking-wide text-amber-300 uppercase ring-1 ring-amber-400/30">
-                SCORM {course.scormVersion || "1.2"}
-              </span>
-              <span className="rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-bold tracking-wide text-slate-300 uppercase ring-1 ring-white/15">
-                {formatCourseSize(course.size)}
-              </span>
-            </div>
-            <h2 className="mt-4 font-heading text-xl font-bold text-white transition group-hover:text-amber-200">
+            <h2 className="font-heading text-xl font-bold text-white transition group-hover:text-amber-200">
               {course.title}
             </h2>
             <p className="mt-2 text-base leading-relaxed text-slate-400">
