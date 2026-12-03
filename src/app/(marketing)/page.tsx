@@ -80,43 +80,59 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div data-animate="stagger" className="grid gap-5 md:grid-cols-2">
-          {popular.map((course) => (
-            <article
-              key={course.id}
-              className="group premium-card h-full p-6"
+        {popular.length === 0 ? (
+          <div
+            data-animate="fade-up"
+            className="premium-card rounded-[1.5rem] border-dashed px-6 py-12 text-center"
+          >
+            <p className="font-heading text-2xl font-bold text-white">Courses will appear here</p>
+            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-400">
+              The previous catalogue was cleared. New courses are added as SCORM zip bundles from
+              the Admin or Trainer SCORM library.
+            </p>
+            <Link
+              href="/admin/scorm"
+              className={cn(
+                buttonVariants(),
+                "btn-gold mt-6 rounded-full px-5 font-bold",
+              )}
             >
-              <div className="flex flex-wrap gap-2">
-                {course.accreditation.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-orange-400/10 px-2.5 py-1 text-[11px] font-bold tracking-wide text-[#d4a574] uppercase ring-1 ring-orange-400/30"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <h3 className="mt-4 font-heading text-2xl font-bold text-white transition group-hover:text-orange-200">
-                {course.title}
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-slate-400">
-                {course.shortDescription}
-              </p>
-              <p className="mt-4 text-xs font-bold tracking-[0.14em] text-slate-500 uppercase">
-                {course.durationHours} CPD hours · {course.durationHours} CPD points
-              </p>
-              <Link
-                href={`/courses/${course.slug}`}
-                className={cn(
-                  buttonVariants(),
-                  "btn-gold mt-5 rounded-full px-5 font-bold",
-                )}
-              >
-                Start course
-              </Link>
-            </article>
-          ))}
-        </div>
+              Upload a course bundle
+            </Link>
+          </div>
+        ) : (
+          <div data-animate="stagger" className="grid gap-5 md:grid-cols-2">
+            {popular.map((course) => (
+              <article key={course.id} className="group premium-card h-full p-6">
+                <div className="flex flex-wrap gap-2">
+                  {course.accreditation.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-orange-400/10 px-2.5 py-1 text-[11px] font-bold tracking-wide text-[#d4a574] uppercase ring-1 ring-orange-400/30"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 className="mt-4 font-heading text-2xl font-bold text-white transition group-hover:text-orange-200">
+                  {course.title}
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-slate-400">
+                  {course.shortDescription}
+                </p>
+                <p className="mt-4 text-xs font-bold tracking-[0.14em] text-slate-500 uppercase">
+                  {course.durationHours} CPD hours · {course.durationHours} CPD points
+                </p>
+                <Link
+                  href={`/courses/${course.slug}`}
+                  className={cn(buttonVariants(), "btn-gold mt-5 rounded-full px-5 font-bold")}
+                >
+                  Start course
+                </Link>
+              </article>
+            ))}
+          </div>
+        )}
         <p data-animate="fade-up" className="mt-8 text-center text-sm text-slate-500">
           Need something specific?{" "}
           <Link href="/contact" className="font-bold text-teal-300 underline">

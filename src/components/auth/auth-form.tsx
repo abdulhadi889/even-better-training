@@ -148,7 +148,18 @@ export function AuthForm({
       </form>
 
       {mode === "login" && portal !== "business" ? (
-        <form action={enterDemoAction} className="mt-3">
+        <form
+          className="mt-3"
+          onSubmit={async (event) => {
+            event.preventDefault();
+            const form = new FormData(event.currentTarget);
+            try {
+              await enterDemoAction(form);
+            } catch {
+              // redirect() assigns window.location; ignore thrown RedirectError
+            }
+          }}
+        >
           <input type="hidden" name="portal" value={portal} />
           <button
             type="submit"

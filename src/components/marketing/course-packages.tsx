@@ -1,10 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Award, Check, Clock3, ShieldCheck } from "lucide-react";
 import { studyPackages } from "@/config/packages";
-import { courses } from "@/data/pft-courses";
 import { cn } from "@/lib/utils";
 
 const planStyles = {
@@ -87,63 +85,26 @@ export function CoursePackages() {
 }
 
 export function CourseCatalogue() {
-  const filters = useMemo(() => ["All", ...new Set(courses.map((course) => course.category))], []);
-  const [filter, setFilter] = useState("All");
-  const visible = useMemo(
-    () => (filter === "All" ? courses : courses.filter((course) => course.category === filter)),
-    [filter],
-  );
-
   return (
-    <div>
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Course categories">
-        {filters.map((item) => (
-          <button
-            key={item}
-            type="button"
-            role="tab"
-            aria-selected={filter === item}
-            onClick={() => setFilter(item)}
-            className={cn(
-              "rounded-full px-3.5 py-1.5 text-sm font-bold transition-colors",
-              filter === item ? "bg-[#5b4fc7] text-white" : "bg-white text-[#1a2744] ring-1 ring-[#d5deea]",
-            )}
-          >
-            {item}
-          </button>
-        ))}
-      </div>
-      <div className="mt-5 min-h-[24rem] space-y-3">
-        {visible.map((course) => (
-          <article
-            key={course.id}
-            className="grid gap-4 bg-white p-4 shadow-[0_8px_24px_rgba(20,28,45,0.06)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-5"
-          >
-            <div>
-              <p className="text-xs font-bold tracking-wide text-[#5b4fc7] uppercase">{course.category}</p>
-              <h3 className="mt-1 font-heading text-xl font-bold text-[#1a2744]">{course.title}</h3>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4b5a70]">{course.shortDescription}</p>
-              <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-[#5c6b82]">
-                <span>{course.durationHours} CPD hours</span>
-                <span>Online</span>
-                <span>Certificate included</span>
-              </p>
-            </div>
-            <div className="flex items-center justify-between gap-4 sm:block sm:text-right">
-              <p>
-                <span className="block text-sm font-semibold text-[#8a94a6] line-through">£5</span>
-                <span className="block font-heading text-3xl font-bold text-[#1a2744]">£1</span>
-                <span className="text-xs font-semibold text-[#5c6b82]">or the £59 bundle</span>
-              </p>
-              <Link
-                href="/pay?package=single"
-                className="mt-0 inline-flex rounded-md bg-[#5b4fc7] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#4c41b3] sm:mt-3"
-              >
-                Pay by bank transfer
-              </Link>
-            </div>
-          </article>
-        ))}
+    <div className="min-h-[12rem] rounded-2xl border border-dashed border-[#d5deea] bg-white px-6 py-12 text-center shadow-[0_8px_24px_rgba(20,28,45,0.06)]">
+      <p className="font-heading text-2xl font-bold text-[#1a2744]">Course list cleared</p>
+      <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4b5a70]">
+        Previous courses were removed. Add new ones as SCORM zip bundles in the Admin or Trainer
+        SCORM library — they will then appear in the catalogue and learner portals.
+      </p>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <Link
+          href="/admin/scorm"
+          className="inline-flex rounded-md bg-[#5b4fc7] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#4c41b3]"
+        >
+          Upload course bundle
+        </Link>
+        <Link
+          href="/courses"
+          className="inline-flex rounded-md bg-white px-4 py-2.5 text-sm font-bold text-[#1a2744] ring-1 ring-[#d5deea] hover:bg-[#f4f7fb]"
+        >
+          View catalogue
+        </Link>
       </div>
     </div>
   );

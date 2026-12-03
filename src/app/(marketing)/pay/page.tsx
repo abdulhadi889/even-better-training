@@ -11,10 +11,14 @@ export const metadata: Metadata = { title: "Pay by bank transfer" };
 export default async function PayPage({
   searchParams,
 }: {
-  searchParams: Promise<{ package?: string }>;
+  searchParams?: Promise<{ package?: string } | URLSearchParams>;
 }) {
-  const params = await searchParams;
-  const packageId = (params.package || "single") as StudyPackageId;
+  const raw = searchParams ? await searchParams : {};
+  const packageParam =
+    raw instanceof URLSearchParams
+      ? raw.get("package") || undefined
+      : (raw as { package?: string }).package;
+  const packageId = (packageParam || "single") as StudyPackageId;
   const pack = packageById(packageId);
 
   if (pack.id === "corporate" || Number(pack.amount) === 0) {

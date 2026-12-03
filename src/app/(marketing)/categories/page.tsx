@@ -17,11 +17,25 @@ export default function CategoriesPage() {
         scene="section"
         eyebrow="Training areas"
         title="Categories built for real UK pathways"
-        description="Industry-focused course groups for employability, care, childcare, compliance, and wellbeing."
-        ctas={[{ href: "/courses", label: "Browse catalogue", variant: "secondary" }]}
+        description="Categories refill automatically when SCORM course bundles are uploaded to the library."
+        ctas={[
+          { href: "/admin/scorm", label: "Upload course bundle", variant: "secondary" },
+          { href: "/courses", label: "Browse catalogue", variant: "ghost" },
+        ]}
       />
 
       <Section tone="mist" className="pt-10 sm:pt-12">
+        {categories.length === 0 ? (
+          <div
+            data-animate="fade-up"
+            className="glass-panel rounded-[1.75rem] border-dashed px-6 py-14 text-center"
+          >
+            <p className="font-heading text-xl font-bold text-white">No categories yet</p>
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-400">
+              Previous courses were removed. Upload SCORM zip bundles to rebuild the catalogue.
+            </p>
+          </div>
+        ) : null}
         <div data-animate="stagger" className="space-y-6">
           {categories.map((category) => {
             const related = courses.filter((c) => c.categorySlug === category.slug);

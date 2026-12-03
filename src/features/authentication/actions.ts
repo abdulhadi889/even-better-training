@@ -1,5 +1,3 @@
-"use server";
-
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { rolesFromMetadata } from "@/lib/auth/roles-from-user";

@@ -102,11 +102,20 @@ export function PopularCoursesSection() {
           View all courses
         </Link>
       </div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {popular.map((course) => (
-          <CourseCard key={course.id} course={course} />
-        ))}
-      </div>
+      {popular.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-sky-200 bg-white px-6 py-12 text-center shadow-[0_8px_28px_rgba(37,99,235,0.08)]">
+          <p className="font-heading text-2xl font-bold text-[var(--eb-navy)]">No courses listed yet</p>
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-600">
+            Upload new courses as SCORM zip bundles to populate this section.
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {popular.map((course) => (
+            <CourseCard key={course.id} course={course} />
+          ))}
+        </div>
+      )}
     </Section>
   );
 }

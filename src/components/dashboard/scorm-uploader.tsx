@@ -158,16 +158,19 @@ export function ScormUploader({ title }: { title: string }) {
       <form className="portal-panel p-6" onSubmit={(event) => event.preventDefault()}>
         <h2 className="font-heading text-xl text-[#f4efe6]">{title}</h2>
         <p className="mt-2 max-w-2xl text-base text-[#cbbfae]">
-          Upload a SCORM zip. The title, version, launch file, and lessons are read from the
-          package and the file is stored in Supabase, so it stays available from any browser.
+          Upload each new course as a SCORM zip bundle. Title, version, launch file, and lessons
+          are read from the package and stored in Supabase so the course appears in the catalogue
+          and learner portals.
         </p>
 
         <label className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[#d4a574]/40 bg-white/5 px-6 py-10 text-center hover:border-[#d4a574]">
           <Upload className="size-8 text-[#e4c39a]" />
           <span className="mt-3 text-base font-semibold text-[#f4efe6]">
-            {busy ? "Saving to Supabase…" : "Upload SCORM .zip"}
+            {busy ? "Saving course bundle…" : "Upload course bundle (.zip)"}
           </span>
-          <span className="mt-1 text-sm text-[#cbbfae]">Up to 80 MB. Details are filled in automatically.</span>
+          <span className="mt-1 text-sm text-[#cbbfae]">
+            SCORM 1.2 / 2004 zip only. Up to 80 MB. Details are filled in automatically.
+          </span>
           <input
             type="file"
             accept=".zip,application/zip"

@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Admin dashboard" };
 const manageLinks = [
   { href: "/admin/students", label: "Manage students", detail: "Enrolments and progress" },
   { href: "/admin/trainers", label: "Manage trainers", detail: "Studio access" },
-  { href: "/admin/scorm", label: "SCORM library", detail: "Uploads and packages" },
+  { href: "/admin/scorm", label: "Course bundles", detail: "Upload SCORM zip bundles" },
   { href: "/admin/payments", label: "Payments", detail: "Accept or decline transfers" },
   { href: "/admin/enquiries", label: "Enquiries", detail: "Contact and applications" },
   { href: "/admin/courses", label: "Course catalogue", detail: "Uploaded courses" },

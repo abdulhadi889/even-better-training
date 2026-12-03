@@ -1,11 +1,17 @@
-import { cookies } from "next/headers";
 import type { Portal } from "@/lib/permissions/roles";
 
 export const DEMO_COOKIE = "pft_demo_portal";
 
+function readCookie(name: string) {
+  if (typeof document === "undefined") return undefined;
+  const match = document.cookie.match(
+    new RegExp(`(?:^|; )${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}=([^;]*)`),
+  );
+  return match ? decodeURIComponent(match[1]) : undefined;
+}
+
 export async function getDemoPortal(): Promise<Portal | null> {
-  const jar = await cookies();
-  const value = jar.get(DEMO_COOKIE)?.value;
+  const value = readCookie(DEMO_COOKIE);
   if (value === "student" || value === "instructor" || value === "admin" || value === "business") {
     return value;
   }

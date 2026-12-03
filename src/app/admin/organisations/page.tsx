@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { readFile } from "fs/promises";
-import path from "path";
 import { PortalShell } from "@/components/dashboard/portal-shell";
 import { OrgInstallPanel } from "@/components/business/org-install-panel";
 import { organisationsReady } from "@/lib/organisations";
@@ -12,10 +10,9 @@ export const metadata: Metadata = { title: "Organisations setup" };
 export default async function AdminOrganisationsPage() {
   const access = await requirePortalAccess("admin");
   const ready = await organisationsReady();
-  const sql = await readFile(
-    path.join(process.cwd(), "supabase", "migrations", "20261125120000_organisations.sql"),
-    "utf8",
-  );
+  // SQL is applied via Supabase migrations; keep panel copy-friendly without Node fs.
+  const sql =
+    "-- Run supabase/migrations/20261125120000_organisations.sql in the Supabase SQL editor if needed.";
 
   return (
     <PortalShell

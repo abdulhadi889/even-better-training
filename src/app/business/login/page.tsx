@@ -12,9 +12,13 @@ export const metadata: Metadata = {
 export default async function BusinessLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams?: Promise<{ next?: string } | URLSearchParams>;
 }) {
-  const params = await searchParams;
+  const raw = searchParams ? await searchParams : {};
+  const next =
+    raw instanceof URLSearchParams
+      ? raw.get("next") || undefined
+      : (raw as { next?: string }).next;
 
   return (
     <div className="relative min-h-svh overflow-hidden bg-[#071112] text-[#f4efe6]">
@@ -43,7 +47,7 @@ export default async function BusinessLoginPage({
         </div>
 
         <div className="rounded-[1.75rem] border border-teal-400/20 bg-[#0b1415]/90 p-6 shadow-[0_0_0_1px_rgba(45,212,191,0.05)] backdrop-blur sm:p-8">
-          <AuthForm mode="login" portal="business" nextPath={params.next || "/business/dashboard"} />
+          <AuthForm mode="login" portal="business" nextPath={next || "/business/dashboard"} />
           <p className="mt-6 border-t border-teal-400/15 pt-6 text-center text-xs text-[#7f9a94]">
             New organisation?{" "}
             <Link href="/register?next=/business/dashboard" className="text-teal-200 underline">

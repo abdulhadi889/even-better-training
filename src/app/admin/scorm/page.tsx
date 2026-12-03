@@ -4,7 +4,7 @@ import { ScormUploader } from "@/components/dashboard/scorm-uploader";
 import { requirePortalAccess } from "@/lib/portal-access";
 
 export const instant = false;
-export const metadata: Metadata = { title: "SCORM library" };
+export const metadata: Metadata = { title: "Course bundles" };
 
 export default async function AdminScormPage() {
   const access = await requirePortalAccess("admin");
@@ -12,12 +12,12 @@ export default async function AdminScormPage() {
   return (
     <PortalShell
       product="Admin Console"
-      title="SCORM"
+      title="Course bundles"
       email={access.email}
       roles={access.roles}
       portal="admin"
     >
-      <ScormUploader title="Upload partner SCORM packages" />
+      <ScormUploader title="Upload course bundles (SCORM zip)" />
     </PortalShell>
   );
 }

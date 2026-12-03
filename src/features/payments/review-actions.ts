@@ -1,5 +1,3 @@
-"use server";
-
 import { provisionOrganisationFromPayment } from "@/lib/organisations";
 import { createClient } from "@/lib/supabase/server";
 

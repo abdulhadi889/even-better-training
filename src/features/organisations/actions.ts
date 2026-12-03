@@ -1,5 +1,3 @@
-"use server";
-
 import { revalidatePath } from "next/cache";
 import { entitlementForPackage } from "@/config/org-packages";
 import {

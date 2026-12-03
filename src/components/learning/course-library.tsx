@@ -31,7 +31,7 @@ export function CourseLibrary({
         <div className="portal-panel mt-6 px-6 py-14 text-center">
           <p className="font-heading text-2xl text-[#f4efe6]">No courses yet</p>
           <p className="mx-auto mt-3 max-w-md text-sm text-[#cbbfae]">
-            Courses appear here when a package is added to the library.
+            Courses appear here after an admin or trainer uploads a SCORM zip bundle.
           </p>
         </div>
       ) : (

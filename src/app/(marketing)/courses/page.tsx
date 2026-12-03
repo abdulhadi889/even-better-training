@@ -16,11 +16,11 @@ export default function CoursesPage() {
       <PageHero
         scene="section"
         eyebrow="Course catalogue"
-        title="CPD courses and bespoke packages tailored to each company's requirements"
+        title="CPD courses uploaded as SCORM bundles"
         description={
           <>
-            Safeguarding, health &amp; safety, GDPR, EDI, infection control, social care
-            induction, and job-ready skills. Every course lists indicative CPD hours — see{" "}
+            The previous built-in catalogue has been cleared. New courses are added as SCORM zip
+            bundles and then appear here for learners. See{" "}
             <Link href="/cpd-certificates" className="font-bold text-orange-300 underline">
               CPD &amp; certificates
             </Link>
@@ -28,7 +28,7 @@ export default function CoursesPage() {
           </>
         }
         ctas={[
-          { href: "/how-to-book", label: "How to book", variant: "secondary" },
+          { href: "/admin/scorm", label: "Upload course bundle", variant: "secondary" },
           { href: "/contact", label: "Ask about bespoke", variant: "ghost" },
         ]}
       />

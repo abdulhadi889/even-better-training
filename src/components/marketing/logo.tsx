@@ -32,14 +32,17 @@ export function Logo({ className, compact = false, light = false }: LogoProps) {
   return (
     <Link href="/" className={cn("inline-flex min-w-0 items-center", className)} aria-label={brand.name}>
       <img
-        src="/logos/even-better-training-logo.svg"
+        src={
+          light
+            ? "/logos/even-better-training-logo-on-dark.svg"
+            : "/logos/even-better-training-logo.svg"
+        }
         alt={brand.name}
         width={560}
         height={170}
         className={cn(
           "h-auto w-auto object-contain object-left",
           compact ? "max-h-10 max-w-[11rem] sm:max-h-11 sm:max-w-[13rem]" : "max-h-12 max-w-[14rem] sm:max-h-14 sm:max-w-[16rem]",
-          light && "brightness-0 invert",
         )}
       />
     </Link>

@@ -9,10 +9,10 @@ import { saveCourseProgress } from "@/lib/learning-records";
 import { currentLearnerCanStudy } from "@/lib/payments";
 import { parseCourseOutline, parseExePackage, type CourseOutline } from "@/lib/course-outline";
 import type { ScormRecord } from "@/lib/scorm-library";
+import { cachedScormAssetUrl } from "@/lib/scorm-assets";
 
-function launchUrl(id: string, href: string) {
-  const relative = href.replace(/^\/+/, "");
-  return new URL(relative, `${location.origin}/scorm-runtime/${id}/`).href;
+async function launchUrl(id: string, href: string) {
+  return cachedScormAssetUrl(id, href.replace(/^\/+/, ""));
 }
 
 export function CoursePlayer({
@@ -64,13 +64,14 @@ export function CoursePlayer({
     setFallback(false);
     setOutline(null);
     let cancelled = false;
-    void fetch(launchUrl(record.id, "xml/information.xml"))
+    void launchUrl(record.id, "xml/information.xml")
+      .then((url) => fetch(url))
       .then(async (response) => {
         if (response.ok) {
           const parsed = parseCourseOutline(await response.text());
           if (parsed.slides.length) return parsed;
         }
-        const exe = await fetch(launchUrl(record.id, "content.xml"));
+        const exe = await fetch(await launchUrl(record.id, "content.xml"));
         if (!exe.ok) throw new Error("no outline");
         const parsed = parseExePackage(await exe.text());
         if (!parsed?.slides.length) throw new Error("no outline");

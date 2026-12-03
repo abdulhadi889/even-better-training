@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import qrcode from "@/vendor/qrcode/svg-entry";
+import QRCode from "qrcode";
 
 export function CertificateQr({ value }: { value: string }) {
   const [svg, setSvg] = useState("");
 
   useEffect(() => {
     let live = true;
-    qrcode.toString(value, {
+    QRCode.toString(value, {
+      type: "svg",
       margin: 0,
       errorCorrectionLevel: "M",
       color: { dark: "#14332f", light: "#00000000" },

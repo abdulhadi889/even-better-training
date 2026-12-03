@@ -1,18 +1,14 @@
-"use server";
-
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { DEMO_COOKIE } from "@/lib/demo-auth";
 import { PORTAL_CONFIG, type Portal } from "@/lib/permissions/roles";
 
+function setDemoCookie(portal: Portal) {
+  if (typeof document === "undefined") return;
+  document.cookie = `${DEMO_COOKIE}=${encodeURIComponent(portal)}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
+}
+
 export async function enterDemo(portal: Portal) {
-  const jar = await cookies();
-  jar.set(DEMO_COOKIE, portal, {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 7,
-  });
+  setDemoCookie(portal);
   redirect(PORTAL_CONFIG[portal].dashboardPath);
 }
 
@@ -25,6 +21,6 @@ export async function enterDemoAction(formData: FormData) {
 }
 
 export async function clearDemo() {
-  const jar = await cookies();
-  jar.delete(DEMO_COOKIE);
+  if (typeof document === "undefined") return;
+  document.cookie = `${DEMO_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
 }

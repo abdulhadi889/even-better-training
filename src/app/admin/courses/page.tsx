@@ -24,7 +24,7 @@ export default async function AdminCoursesPage() {
       </p>
       <h1 className="mt-2 font-heading text-3xl text-[#f4efe6]">Courses</h1>
       <p className="mt-3 max-w-2xl text-base text-[#cbbfae]">
-        These are the courses stored in the library. Learners see this same list in My Courses.
+        Only SCORM zip bundles appear here. Learners see this same list once a bundle is uploaded.
       </p>
       <CourseCatalogue courses={courses} error={error} uploadHref="/admin/scorm" />
     </PortalShell>

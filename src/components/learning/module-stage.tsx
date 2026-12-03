@@ -3,10 +3,7 @@
 import { useEffect, useState } from "react";
 import { MediaBar, NarrationBar } from "@/components/learning/media-bar";
 import { isGenericNarrator, spokenWords, type CourseSlide, type QuizQuestion } from "@/lib/course-outline";
-
-function asset(courseId: string, path: string) {
-  return `/scorm-runtime/${courseId}/${path.replace(/^\/+/, "")}`;
-}
+import { useScormSrc, useScormSrcList } from "@/spa/hooks/use-scorm-src";
 
 function Quiz({
   questions,
@@ -146,11 +143,14 @@ export function ModuleStage({
   slide: CourseSlide;
   onReady: () => void;
 }) {
-  const tracks = [slide.audio, ...slide.narration].filter(Boolean);
+  const tracks = [slide.audio, ...slide.narration].filter(Boolean) as string[];
   const portrait = Boolean(slide.video && isGenericNarrator(slide.video));
   const waitsForMedia = Boolean(slide.video || tracks.length || slide.html);
   const [mediaDone, setMediaDone] = useState(!waitsForMedia);
   const [quizDone, setQuizDone] = useState(slide.questions.length === 0);
+  const imageSrc = useScormSrc(courseId, slide.image);
+  const videoSrc = useScormSrc(courseId, slide.video);
+  const trackSrcs = useScormSrcList(courseId, tracks);
 
   useEffect(() => {
     if (mediaDone && quizDone) onReady();
@@ -159,21 +159,21 @@ export function ModuleStage({
   return (
     <div className="flex h-full min-h-0 flex-col bg-[#efe8dc]">
       <div className="relative min-h-0 flex-1 overflow-y-auto">
-        {slide.image ? (
+        {slide.image && imageSrc ? (
           // The picture is the course artwork for this screen only.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={asset(courseId, slide.image)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={imageSrc} alt="" className="absolute inset-0 h-full w-full object-cover" />
         ) : null}
         <div className="relative z-10 mx-auto flex max-w-3xl flex-col gap-4 p-4 sm:p-8">
           <article className="overflow-hidden rounded-3xl bg-white/95 text-[#1c1915] shadow [&_blockquote]:my-3 [&_blockquote]:border-l-4 [&_blockquote]:border-[#e4c39a] [&_blockquote]:pl-3 [&_h3]:mt-4 [&_h3]:font-heading [&_h3]:text-xl [&_table]:my-3 [&_table]:w-full [&_table]:text-sm [&_td]:border [&_td]:border-[#eadfce] [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:border-[#eadfce] [&_th]:px-2 [&_th]:py-1">
-            {slide.video && !portrait ? (
-              <MediaBar key={slide.video} tone="paper" kind="video" src={asset(courseId, slide.video)} onComplete={() => setMediaDone(true)} />
+            {slide.video && !portrait && videoSrc ? (
+              <MediaBar key={slide.video} tone="paper" kind="video" src={videoSrc} onComplete={() => setMediaDone(true)} />
             ) : null}
             <div className="p-5 sm:p-6">
-              {portrait ? (
+              {portrait && videoSrc ? (
                 <video
                   key={slide.video}
-                  src={asset(courseId, slide.video)}
+                  src={videoSrc}
                   muted
                   autoPlay
                   playsInline
@@ -192,7 +192,7 @@ export function ModuleStage({
               <div className="px-5 pb-2 sm:px-6">
                 <NarrationBar
                   key={tracks.join("|") || slide.html.slice(0, 48)}
-                  sources={tracks.map((path) => asset(courseId, path))}
+                  sources={trackSrcs}
                   spoken={spokenWords(slide.html)}
                   onComplete={() => setMediaDone(true)}
                 />

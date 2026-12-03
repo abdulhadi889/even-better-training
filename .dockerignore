@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.cursor
+.vercel
+*.zip
+logo.zip
+All Courses*.zip
+.env*
+README.md
+Dockerfile
+fly.toml
+.dockerignore

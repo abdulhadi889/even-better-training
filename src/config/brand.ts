@@ -102,7 +102,7 @@ export const learnerNav = [
 export const trainerNav = [
   { href: "/instructor/dashboard", label: "Dashboard" },
   { href: "/instructor/courses", label: "My courses" },
-  { href: "/instructor/scorm", label: "Upload SCORM" },
+  { href: "/instructor/scorm", label: "Upload bundles" },
   { href: "/instructor/students", label: "Manage students" },
   { href: "/instructor/lectures", label: "Lectures" },
 ] as const;
@@ -112,7 +112,7 @@ export const adminNav = [
   { href: "/admin/students", label: "Students" },
   { href: "/admin/trainers", label: "Trainers" },
   { href: "/admin/courses", label: "Courses" },
-  { href: "/admin/scorm", label: "SCORM library" },
+  { href: "/admin/scorm", label: "Course bundles" },
   { href: "/admin/enquiries", label: "Enquiries" },
   { href: "/admin/payments", label: "Payments" },
   { href: "/admin/organisations", label: "Organisations" },

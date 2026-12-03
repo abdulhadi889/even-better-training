@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-
-export const instant = false;
-import { Suspense } from "react";
 import { AuthForm } from "@/components/auth/auth-form";
 
 export const metadata: Metadata = {
@@ -9,21 +6,17 @@ export const metadata: Metadata = {
   description: "Log in to Learner Portal.",
 };
 
-type SearchParams = Promise<{ next?: string }>;
+type SearchParams = Promise<{ next?: string } | URLSearchParams>;
 
-export default function LoginPage({
+export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: SearchParams;
+  searchParams?: SearchParams;
 }) {
-  return (
-    <Suspense fallback={<div className="text-sm text-slate-500">Loading…</div>}>
-      <LoginForm searchParams={searchParams} />
-    </Suspense>
-  );
-}
-
-async function LoginForm({ searchParams }: { searchParams: SearchParams }) {
-  const params = await searchParams;
-  return <AuthForm mode="login" nextPath={params.next} />;
+  const raw = searchParams ? await searchParams : {};
+  const next =
+    raw instanceof URLSearchParams
+      ? raw.get("next") || undefined
+      : (raw as { next?: string }).next;
+  return <AuthForm mode="login" nextPath={next} />;
 }

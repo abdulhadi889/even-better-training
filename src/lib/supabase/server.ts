@@ -1,59 +1,23 @@
-import { createServerClient } from "@supabase/ssr";
-import { createClient as createSupabaseClient } from "@supabase/supabase-js";
-import { cookies } from "next/headers";
-import { getServiceRoleKey, getSupabaseEnv } from "@/lib/supabase/env";
+import { createBrowserClient } from "@supabase/ssr";
+import { getSupabaseEnv } from "@/lib/supabase/env";
 
+/**
+ * Supabase client for data/auth.
+ * On FastHosts / Vite SPA there is no Node server — always use the browser client.
+ * (Next.js SSR cookie client is unused after the static hosting migration.)
+ */
 export async function createClient() {
   const env = getSupabaseEnv();
   if (!env) {
     throw new Error(
-      "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+      "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
     );
   }
 
-  const cookieStore = await cookies();
-
-  return createServerClient(env.url, env.anonKey, {
-    cookies: {
-      getAll() {
-        return cookieStore.getAll();
-      },
-      setAll(cookiesToSet) {
-        try {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options);
-          });
-        } catch {
-          // Called from a Server Component — middleware will refresh sessions.
-        }
-      },
-    },
-  });
+  return createBrowserClient(env.url, env.anonKey);
 }
 
-export function createServiceClient() {
-  const env = getSupabaseEnv();
-  const serviceKey = getServiceRoleKey();
-
-  if (!env || !serviceKey) {
-    return null;
-  }
-
-  return createSupabaseClient(env.url, serviceKey, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
-}
-
-/** @deprecated Prefer createClient() */
-export async function getSupabaseServerClient() {
-  if (!getSupabaseEnv()) return null;
+export async function createServiceClient() {
+  // Service role must not ship to the browser. Org install stays admin-only via RLS or Edge later.
   return createClient();
-}
-
-/** @deprecated Prefer createServiceClient() */
-export function getSupabaseServiceClient() {
-  return createServiceClient();
 }

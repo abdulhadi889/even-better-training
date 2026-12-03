@@ -3,9 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "vite",
+    "dev:next": "next dev",
+    "build": "vite build && node scripts/prepare-static-routes.mjs",
+    "deploy:fasthosts": "npm run build",
+    "build:next": "next build",
+    "preview": "vite preview",
+    "start": "vite preview",
     "lint": "eslint",
     "seed:accounts": "node --env-file=.env.local scripts/seed-accounts.mjs"
   },
@@ -25,6 +29,7 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-hook-form": "^7.91.0",
+    "react-router-dom": "^7.18.7",
     "shadcn": "^4.23.0",
     "tailwind-merge": "^3.7.0",
     "three": "^0.187.0",
@@ -33,12 +38,15 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4.7.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.4",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^6.4.6"
   }
 }
