@@ -50,12 +50,6 @@ export default function CookiesPage() {
               <td className="px-3 py-2">Essential</td>
             </tr>
             <tr>
-              <td className="px-3 py-2">pft_demo_portal</td>
-              <td className="px-3 py-2">Demo portal role during development</td>
-              <td className="px-3 py-2">Session</td>
-              <td className="px-3 py-2">Essential (demo)</td>
-            </tr>
-            <tr>
               <td className="px-3 py-2">pft_cookie_prefs_v1</td>
               <td className="px-3 py-2">Stores your cookie choice</td>
               <td className="px-3 py-2">Local storage</td>

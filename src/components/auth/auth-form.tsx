@@ -9,7 +9,6 @@ import {
   type AuthActionState,
 } from "@/features/authentication/actions";
 import { createClient } from "@/lib/supabase/client";
-import { enterDemoAction } from "@/features/authentication/demo-actions";
 import { PORTAL_CONFIG, type Portal } from "@/lib/permissions/roles";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -146,32 +145,6 @@ export function AuthForm({
           {pending ? "Please wait…" : submit}
         </button>
       </form>
-
-      {mode === "login" && portal !== "business" ? (
-        <form
-          className="mt-3"
-          onSubmit={async (event) => {
-            event.preventDefault();
-            const form = new FormData(event.currentTarget);
-            try {
-              await enterDemoAction(form);
-            } catch {
-              // redirect() assigns window.location; ignore thrown RedirectError
-            }
-          }}
-        >
-          <input type="hidden" name="portal" value={portal} />
-          <button
-            type="submit"
-            className={cn(
-              buttonVariants({ size: "lg", variant: "outline" }),
-              "w-full justify-center border-white/25 bg-white/5 text-base font-bold text-white",
-            )}
-          >
-            Explore demo {config.label.toLowerCase()} portal
-          </button>
-        </form>
-      ) : null}
 
       <div className="mt-6 space-y-2 text-center text-sm text-slate-400">
         {mode === "login" ? (
