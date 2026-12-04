@@ -54,11 +54,9 @@ export const studyPackages = [
 
 export type StudyPackageId = (typeof studyPackages)[number]["id"];
 
-export const exampleBank = {
-  accountName: "Even Better Services LTD",
-  sortCode: "04-00-04",
-  accountNumber: "12345678",
-  bank: "Example UK account",
+export const bankTransfer = {
+  method: "Bank Transfer",
+  paypalEmail: "hello@evenbettertraining.co.uk",
 } as const;
 
 export function packageById(id: string) {

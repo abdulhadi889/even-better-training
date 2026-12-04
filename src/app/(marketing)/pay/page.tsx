@@ -31,7 +31,7 @@ export default async function PayPage({
         scene="section"
         eyebrow="Start courses"
         title="Pay by bank transfer"
-        description={`${pack.name} · ${pack.priceLabel}. Send that amount to the same UK account used for every package, then upload a screenshot. An admin accepts or declines it before access opens.`}
+        description={`${pack.name} · ${pack.priceLabel}. Pay by bank transfer to hello@evenbettertraining.co.uk, then upload the receipt or screenshot. An admin approves or rejects it before access opens.`}
       />
       <Section>
         <PaymentForm packageId={pack.id} />

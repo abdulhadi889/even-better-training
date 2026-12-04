@@ -23,7 +23,7 @@ export function PaymentNotice() {
   return (
     <div className="mb-5 rounded-2xl border border-[#d4a574] bg-[#d4a574]/15 px-4 py-3 text-sm text-[#f4efe6]">
       <p className="font-semibold">
-        {pending} new payment {pending === 1 ? "screenshot needs" : "screenshots need"} a decision.
+        {pending} bank transfer {pending === 1 ? "proof needs" : "proofs need"} a decision.
       </p>
       <Link href="/admin/payments" className="mt-1 inline-block font-bold text-[#e4c39a] underline">
         Open payments

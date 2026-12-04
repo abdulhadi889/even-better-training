@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { bankTransfer } from "@/config/packages";
 import { listPaymentProofs, type PaymentProof } from "@/lib/payments";
 import { reviewPaymentAction } from "@/features/payments/review-actions";
 
@@ -22,9 +23,14 @@ export function PaymentDesk() {
   }, []);
 
   async function decide(id: string, status: "approved" | "rejected") {
-    await reviewPaymentAction(id, status);
-    load();
-    window.dispatchEvent(new Event("ebt-payments-changed"));
+    setError("");
+    try {
+      await reviewPaymentAction(id, status);
+      load();
+      window.dispatchEvent(new Event("ebt-payments-changed"));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "The payment status could not be updated.");
+    }
   }
 
   const pending = rows?.filter((row) => row.status === "pending").length ?? 0;
@@ -33,8 +39,8 @@ export function PaymentDesk() {
     <div>
       <h1 className="font-heading text-3xl text-[#f4efe6]">Payments</h1>
       <p className="mt-2 max-w-2xl text-[#cbbfae]">
-        Screenshots sent from the website. Accept a payment to open learner course access.
-        Organisation Portal workspaces are free and do not need payment approval.
+        Bank transfer proofs sent to {bankTransfer.paypalEmail}. Approve a payment to open learner
+        access, or reject it. The payer&apos;s status stays pending until you decide.
       </p>
       {pending > 0 ? (
         <p className="mt-4 rounded-2xl border border-[#d4a574] bg-[#d4a574]/15 px-4 py-3 text-sm font-semibold text-[#f4efe6]">
@@ -56,22 +62,35 @@ export function PaymentDesk() {
             <p className="mt-1 text-sm text-[#cbbfae]">
               {row.payerName} · {row.email}
             </p>
+            <p className="mt-1 text-sm text-[#f4efe6]">
+              {bankTransfer.method} · {row.reference || bankTransfer.paypalEmail}
+            </p>
             {row.note ? <p className="mt-2 text-sm text-[#f4efe6]">{row.note}</p> : null}
-            {row.screenshot ? (
-              // The proof is a screenshot the payer uploaded.
+            {row.screenshot?.startsWith("data:application/pdf") ? (
+              <a href={row.screenshot} target="_blank" rel="noreferrer" className="mt-4 inline-block font-bold text-[#e4c39a] underline">
+                Open payment receipt
+              </a>
+            ) : row.screenshot ? (
+              // The proof is a receipt or screenshot the payer uploaded.
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={row.screenshot} alt="Payment screenshot" className="mt-4 max-h-80 rounded-xl border border-white/10" />
-            ) : null}
+              <img src={row.screenshot} alt="Payment proof" className="mt-4 max-h-80 rounded-xl border border-white/10" />
+            ) : (
+              <p className="mt-4 text-sm font-semibold text-[#fb7185]">No payment proof was attached.</p>
+            )}
             {row.status === "pending" ? (
               <div className="mt-4 flex gap-2">
                 <button type="button" onClick={() => void decide(row.id, "approved")} className="btn-gold rounded-full px-4 py-2 text-sm font-bold">
-                  Accept and give access
+                  Approve payment
                 </button>
                 <button type="button" onClick={() => void decide(row.id, "rejected")} className="rounded-full border border-white/20 px-4 py-2 text-sm font-bold text-[#f4efe6]">
-                  Decline
+                  Reject payment
                 </button>
               </div>
-            ) : null}
+            ) : (
+              <p className="mt-4 text-sm font-semibold text-[#e4c39a]">
+                Payment {row.status}.
+              </p>
+            )}
           </article>
         ))}
       </div>

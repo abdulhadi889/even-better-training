@@ -18,7 +18,7 @@ export default function PricingPage() {
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#4b5a70]">
           Start with one course for £1, save with the £59 bundle, or use the free organisation plan for teams. Paid plans
-          use the same bank transfer.
+          use bank transfer to hello@evenbettertraining.co.uk.
         </p>
         <div className="mt-10">
           <PricingTrust />
@@ -28,7 +28,7 @@ export default function PricingPage() {
       <section className="mx-auto w-full max-w-6xl px-4 pb-8 sm:px-6">
         <CoursePackages />
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-[#4b5a70]">
-          After you pay for a learner plan, upload the screenshot. When an admin confirms it, your courses open.
+          After you pay for a learner plan, upload the receipt or screenshot. When an admin approves it, your courses open.
           Organisations can allocate seats and training for free in the{" "}
           <Link href="/business/login" className="font-bold text-[#5b4fc7] underline">
             Organisation Portal
