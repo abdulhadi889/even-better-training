@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { AuthScreen } from "@/components/auth/auth-screen";
 import { CookieNotice } from "@/components/marketing/cookie-notice";
 import { SaleBanner } from "@/components/marketing/offer-banner";
 import { SiteFooter } from "@/components/marketing/site-footer";
@@ -24,10 +25,24 @@ export function MarketingLayout() {
 }
 
 export function AuthLayout() {
+  const { pathname } = useLocation();
+  const ownFrame =
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/instructor") ||
+    pathname.startsWith("/business");
+
+  if (ownFrame) {
+    return (
+      <main className="flex flex-1 flex-col">
+        <Outlet />
+      </main>
+    );
+  }
+
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-16">
+    <AuthScreen>
       <Outlet />
-    </main>
+    </AuthScreen>
   );
 }
 

@@ -25,6 +25,10 @@ export const metadata: Metadata = {
   },
   description: brand.description,
   applicationName: brand.name,
+  icons: {
+    icon: "/logos/even-better-mark.svg",
+    apple: "/logos/even-better-mark.svg",
+  },
 };
 
 export default function RootLayout({

@@ -19,6 +19,9 @@ type AuthMode = "login" | "register" | "forgot-password";
 
 const initialState: AuthActionState = {};
 
+const fieldClass =
+  "h-12 rounded-xl border-[#d4a574]/30 bg-[#0b1011] px-4 text-base text-white placeholder:text-slate-500 focus-visible:border-[#e4c39a] focus-visible:ring-[#e4c39a]/30";
+
 export function AuthForm({
   mode,
   nextPath,
@@ -32,6 +35,7 @@ export function AuthForm({
   const [state, formAction, actionPending] = useActionState(action, initialState);
   const [loginError, setLoginError] = useState<string | null>(null);
   const [loginPending, setLoginPending] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
   const pending = mode === "login" ? loginPending : actionPending;
   const config = PORTAL_CONFIG[portal];
@@ -59,13 +63,13 @@ export function AuthForm({
 
   return (
     <div>
-      <p className="text-xs font-bold tracking-wide text-teal-300 uppercase">
+      <p className="text-[11px] font-bold tracking-[0.18em] text-teal-300 uppercase">
         {config.product}
       </p>
-      <h1 className="mt-2 font-heading text-2xl font-semibold text-white">
+      <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
         {title}
       </h1>
-      <p className="mt-2 text-sm text-slate-400">{description}</p>
+      <p className="mt-2 text-sm leading-relaxed text-slate-400 sm:text-base">{description}</p>
 
       {loginError || state.error ? (
         <div className="mt-4 rounded-xl border border-rose-400/40 bg-rose-500/10 p-3 text-sm text-rose-200">
@@ -119,24 +123,50 @@ export function AuthForm({
         {mode === "register" ? (
           <div className="space-y-2">
             <Label htmlFor="name">Full name</Label>
-            <Input id="name" name="name" required autoComplete="name" />
+            <Input id="name" name="name" required autoComplete="name" placeholder="Your name" className={fieldClass} />
           </div>
         ) : null}
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" required autoComplete="email" />
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="you@email.com"
+            className={fieldClass}
+          />
         </div>
         {mode !== "forgot-password" ? (
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              name="password"
-              type="password"
-              required
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
-              minLength={8}
-            />
+            <div className="flex items-center justify-between gap-3">
+              <Label htmlFor="password">Password</Label>
+              {mode === "login" && portal === "student" ? (
+                <Link href="/forgot-password" className="text-xs font-semibold text-[#e4c39a] hover:underline">
+                  Forgot password?
+                </Link>
+              ) : null}
+            </div>
+            <div className="relative">
+              <Input
+                id="password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                required
+                autoComplete={mode === "login" ? "current-password" : "new-password"}
+                minLength={8}
+                placeholder={mode === "register" ? "At least 8 characters" : "Your password"}
+                className={cn(fieldClass, "pr-16")}
+              />
+              <button
+                type="button"
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-xs font-bold text-[#e4c39a] hover:text-white"
+                onClick={() => setShowPassword((open) => !open)}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
           </div>
         ) : null}
         <button
@@ -144,7 +174,7 @@ export function AuthForm({
           disabled={pending}
           className={cn(
             buttonVariants({ size: "lg" }),
-            "w-full justify-center border-0 bg-[var(--eb-amber)] text-lg font-bold text-slate-950 hover:bg-amber-400 disabled:opacity-60",
+            "mt-2 h-12 w-full justify-center rounded-full border-0 bg-[var(--eb-amber)] text-base font-bold text-slate-950 hover:bg-amber-400 disabled:opacity-60",
           )}
         >
           {pending ? "Please wait…" : submit}
@@ -155,19 +185,12 @@ export function AuthForm({
         {mode === "login" ? (
           <>
             {portal === "student" ? (
-              <>
-                <p>
-                  <Link href="/forgot-password" className="text-amber-200 hover:underline">
-                    Forgot password?
-                  </Link>
-                </p>
-                <p>
-                  New learner?{" "}
-                  <Link href="/register" className="font-medium text-amber-200 hover:underline">
-                    Create an account
-                  </Link>
-                </p>
-              </>
+              <p>
+                New learner?{" "}
+                <Link href="/register" className="font-semibold text-amber-200 hover:underline">
+                  Create an account
+                </Link>
+              </p>
             ) : (
               <p className="text-xs text-slate-500">
                 {portal === "business"
