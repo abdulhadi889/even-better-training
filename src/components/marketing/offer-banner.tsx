@@ -111,7 +111,7 @@ export function OfferCopy({ offer, large = false }: { offer: SeasonalOffer; larg
         {christmas ? (
           <>
             <span className="mr-2 font-semibold text-slate-500 line-through">£10</span>
-            <span className="font-bold text-[#f4efe6]">£5 per course.</span> CPD Accredited. {offer.endsLabel}.
+            <span className="font-bold text-[#f4efe6]">£5 per course.</span> {offer.endsLabel}.
           </>
         ) : (
           <>
@@ -141,7 +141,7 @@ export function OfferNote() {
     <p className="mt-5 text-sm text-[#d7cfc3]">
       {offer
         ? offer.id.startsWith("christmas")
-          ? "Christmas Special Offer: £10, now £5 per CPD Accredited course, until Christmas Day. "
+          ? "Christmas Special Offer: £10, now £5 per course, until Christmas Day. "
           : `${offer.discount} off until ${offer.endsLabel.replace("Offer ends ", "")}. `
         : "Training courses and bespoke packages. "}
       <Link href="/pricing" className="text-[#e4c39a] underline">

@@ -64,7 +64,7 @@ export default function HomePage() {
               Start courses
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
-              CPD Accredited courses. Christmas Special Offer: £10, now £5 (50% off). Safeguarding,
+              Christmas Special Offer: £10, now £5 (50% off). Safeguarding,
               compliance, care induction, EDI, and job-readiness.
             </p>
           </div>

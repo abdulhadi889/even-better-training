@@ -6,7 +6,7 @@ export const studyPackages = [
     compareAtLabel: "£10",
     saveLabel: "50% off",
     amount: "5.00",
-    description: "Christmas Special Offer. One CPD Accredited course, half price.",
+    description: "Christmas Special Offer. One course, half price.",
     features: [
       "One course from the library",
       "Study online, in your own time",

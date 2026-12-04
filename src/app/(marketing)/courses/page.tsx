@@ -19,7 +19,7 @@ export default function CoursesPage() {
         title="Courses uploaded as SCORM bundles"
         description={
           <>
-            CPD Accredited courses. Christmas Special Offer: £10, now £5 (50% off). See{" "}
+            Christmas Special Offer: £10, now £5 (50% off). See{" "}
             <Link href="/certificate-guidance" className="font-bold text-orange-300 underline">
               Certificates
             </Link>

@@ -114,7 +114,7 @@ export function PricingTrust() {
   const points = [
     { icon: ShieldCheck, label: "UK bank transfer" },
     { icon: Clock3, label: "Learn in your own time" },
-    { icon: Award, label: "CPD Accredited" },
+    { icon: Award, label: "Certificate on completion" },
     { icon: Check, label: "Access after confirmation" },
   ];
   return (

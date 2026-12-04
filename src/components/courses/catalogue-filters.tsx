@@ -95,10 +95,7 @@ export function CatalogueFilters() {
             key={course.id}
             className="group glass-panel rounded-[1.5rem] p-6 transition-colors"
           >
-            <p className="text-[11px] font-bold tracking-[0.16em] text-[#e4c39a] uppercase">
-              CPD Accredited
-            </p>
-            <h2 className="mt-2 font-heading text-xl font-bold text-white transition group-hover:text-amber-200">
+            <h2 className="font-heading text-xl font-bold text-white transition group-hover:text-amber-200">
               {course.title}
             </h2>
             <p className="mt-2 text-base leading-relaxed text-slate-400">
