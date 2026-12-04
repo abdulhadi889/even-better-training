@@ -8,8 +8,9 @@ import {
   signUp,
   type AuthActionState,
 } from "@/features/authentication/actions";
+import { rolesForUser } from "@/lib/auth/signed-in-roles";
 import { createClient } from "@/lib/supabase/client";
-import { PORTAL_CONFIG, type Portal } from "@/lib/permissions/roles";
+import { destinationForRoles, PORTAL_CONFIG, type Portal } from "@/lib/permissions/roles";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -40,26 +41,27 @@ export function AuthForm({
   const pending = mode === "login" ? loginPending : actionPending;
   const config = PORTAL_CONFIG[portal];
 
+  const sharedLogin = mode === "login" && portal === "student";
   const title =
     mode === "login"
-      ? `${config.label} login`
+      ? sharedLogin
+        ? "Sign in"
+        : `${config.label} login`
       : mode === "register"
         ? "Create student account"
         : "Reset your password";
 
   const description =
     mode === "login"
-      ? `Sign in to ${config.product}.`
+      ? sharedLogin
+        ? "Admin, trainer, and student accounts each open their own dashboard."
+        : `Sign in to ${config.product}. You will open the dashboard for your account.`
       : mode === "register"
         ? "Join Even Better Training as a learner."
         : "Enter your email and we will send reset instructions.";
 
   const submit =
-    mode === "login"
-      ? `Sign in as ${config.label.toLowerCase()}`
-      : mode === "register"
-        ? "Create account"
-        : "Send reset link";
+    mode === "login" ? (sharedLogin ? "Sign in" : `Sign in as ${config.label.toLowerCase()}`) : mode === "register" ? "Create account" : "Send reset link";
 
   return (
     <div>
@@ -94,21 +96,22 @@ export function AuthForm({
                 setLoginError(null);
                 try {
                   const supabase = createClient();
-                  const { error } = await supabase.auth.signInWithPassword({
+                  const { data, error } = await supabase.auth.signInWithPassword({
                     email: String(form.get("email") || ""),
                     password: String(form.get("password") || ""),
                   });
-                  if (error) {
-                    const message = error.message.toLowerCase();
+                  if (error || !data.user) {
+                    const message = (error?.message || "Unable to sign in").toLowerCase();
                     setLoginError(
                       message.includes("email not confirmed")
                         ? "Confirm your email first. Open the message from Even Better Training, then come back here and sign in."
-                        : error.message,
+                        : error?.message || "Unable to sign in",
                     );
                     setLoginPending(false);
                     return;
                   }
-                  router.push(nextPath || config.dashboardPath);
+                  const roles = await rolesForUser(supabase, data.user);
+                  router.push(destinationForRoles(roles, nextPath));
                   router.refresh();
                 } catch (cause) {
                   setLoginError(cause instanceof Error ? cause.message : "Unable to sign in");

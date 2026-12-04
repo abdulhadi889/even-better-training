@@ -15,7 +15,7 @@ export default async function CataloguePage() {
       <p className="mt-3 max-w-2xl text-base text-[#cbbfae]">
         Choose a course and start. Each module loads when you reach it.
       </p>
-      <CourseLibrary courses={courses} error={error} />
+      <CourseLibrary courses={courses} error={error} catalogue />
     </>
   );
 }

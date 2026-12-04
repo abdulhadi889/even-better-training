@@ -1,43 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CourseAccessGate } from "@/components/learning/course-access-gate";
-import { listMyProgress } from "@/lib/learning-records";
+import { useLearnerCourseAccess } from "@/lib/learner-access";
 import type { ScormRecord } from "@/lib/scorm-library";
 
 export function CourseLibrary({
   courses,
   error,
+  catalogue = false,
 }: {
   courses: ScormRecord[];
   error: string | null;
+  catalogue?: boolean;
 }) {
-  const [progress, setProgress] = useState<Record<string, number>>({});
-
-  useEffect(() => {
-    listMyProgress()
-      .then((rows) => {
-        setProgress(Object.fromEntries(rows.map((row) => [row.courseKey, row.progress])));
-      })
-      .catch(() => setProgress({}));
-  }, []);
+  const access = useLearnerCourseAccess(courses);
+  const progress = access.progress;
+  const visible = access.staff ? courses : catalogue ? access.extra : access.assigned;
 
   if (error) return <p className="mt-6 text-sm font-semibold text-rose-300">{error}</p>;
+  if (!access.ready) return <p className="mt-6 text-sm text-[#cbbfae]">Loading your courses…</p>;
 
   return (
     <CourseAccessGate>
-      {courses.length === 0 ? (
+      {!access.staff && !catalogue && access.assigned.length === 0 ? (
         <div className="portal-panel mt-6 px-6 py-14 text-center">
-          <p className="font-heading text-2xl text-[#f4efe6]">No courses yet</p>
+          <p className="font-heading text-2xl text-[#f4efe6]">No courses allocated yet</p>
           <p className="mx-auto mt-3 max-w-md text-sm text-[#cbbfae]">
-            Courses appear here after an admin or trainer uploads a SCORM zip bundle.
+            You will see a course here when an admin or your organisation allocates it to you.
           </p>
         </div>
-      ) : (
+      ) : null}
+      {!access.staff && catalogue && access.extra.length === 0 ? (
+        <div className="portal-panel mt-6 px-6 py-14 text-center">
+          <p className="font-heading text-2xl text-[#f4efe6]">
+            {access.assigned.length === 0 ? "No courses allocated yet" : "Finish your allocated courses first"}
+          </p>
+          <p className="mx-auto mt-3 max-w-md text-sm text-[#cbbfae]">
+            {access.assigned.length === 0
+              ? "Other courses open here after your allocated courses are complete."
+              : "Complete every course allocated to you, then you can enrol in the rest of the catalogue."}
+          </p>
+        </div>
+      ) : null}
+      {visible.length === 0 ? null : (
         <div className="mt-6 grid gap-4">
-          {courses.map((course) => {
-            const value = progress[`scorm:${course.id}`] ?? 0;
+          {visible.map((course) => {
+            const value = progress[`scorm:${course.id}`] ?? progress[course.id] ?? 0;
             return (
               <article key={course.id} className="portal-panel overflow-hidden">
                 <div className="h-1 bg-gradient-to-r from-[#0f766e] via-[#d4a574] to-[#e4c39a]" />
@@ -68,7 +77,7 @@ export function CourseLibrary({
                     prefetch
                     className="btn-gold mt-5 inline-flex rounded-full px-5 py-2.5 text-sm font-bold"
                   >
-                    {value >= 100 ? "Review course" : "Start course"}
+                    {catalogue && !access.staff ? "Enrol" : value >= 100 ? "Review course" : "Start course"}
                   </Link>
                 </div>
               </article>

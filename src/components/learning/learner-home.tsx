@@ -3,30 +3,22 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CourseAccessGate } from "@/components/learning/course-access-gate";
-import { listMyCertificates, listMyProgress } from "@/lib/learning-records";
-import { currentLearnerCanStudy } from "@/lib/payments";
+import { useLearnerCourseAccess } from "@/lib/learner-access";
+import { listMyCertificates } from "@/lib/learning-records";
 import type { ScormRecord } from "@/lib/scorm-library";
 
 export function LearnerHome({ name, courses }: { name: string; courses: ScormRecord[] }) {
-  const [progress, setProgress] = useState<Record<string, number>>({});
+  const access = useLearnerCourseAccess(courses);
+  const progress = access.progress;
   const [certificates, setCertificates] = useState(0);
-  const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
-    Promise.all([listMyProgress(), listMyCertificates(), currentLearnerCanStudy()])
-      .then(([rows, certs, canStudy]) => {
-        setProgress(Object.fromEntries(rows.map((row) => [row.courseKey, row.progress])));
-        setCertificates(certs.length);
-        setAllowed(canStudy);
-      })
-      .catch(() => {
-        setProgress({});
-        setCertificates(0);
-        setAllowed(false);
-      });
+    listMyCertificates()
+      .then((certs) => setCertificates(certs.length))
+      .catch(() => setCertificates(0));
   }, []);
 
-  const visibleCourses = allowed ? courses : [];
+  const visibleCourses = access.staff ? courses : access.assigned;
   const values = visibleCourses.map((course) => progress[`scorm:${course.id}`] ?? 0);
   const inProgress = values.filter((value) => value > 0 && value < 100).length;
   const resume =
@@ -43,9 +35,11 @@ export function LearnerHome({ name, courses }: { name: string; courses: ScormRec
         <div className="p-6 sm:p-8">
           <h1 className="font-heading text-3xl text-[#f4efe6] sm:text-4xl">Welcome, {name}</h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#cbbfae]">
-            {allowed
-              ? "Your courses open after payment is accepted. Work through the lessons and collect a certificate when you finish."
-              : "Courses stay hidden until your bank transfer is accepted. Choose a plan, send payment, and upload the screenshot."}
+            {access.staff
+              ? "You can open every course. Learners only see the courses allocated to them."
+              : visibleCourses.length
+                ? "These are the courses allocated to you. Finish them to enrol in other courses from the catalogue."
+                : "No courses are allocated to you yet. They will appear here when an admin or your organisation assigns them."}
           </p>
           {resume ? (
             <Link
@@ -54,11 +48,7 @@ export function LearnerHome({ name, courses }: { name: string; courses: ScormRec
             >
               {(progress[`scorm:${resume.id}`] ?? 0) > 0 ? "Continue course" : "Start course"}
             </Link>
-          ) : (
-            <Link href="/pricing" className="btn-gold mt-6 inline-flex rounded-full px-5 py-2.5 text-sm font-bold">
-              View pricing
-            </Link>
-          )}
+          ) : null}
         </div>
       </section>
 

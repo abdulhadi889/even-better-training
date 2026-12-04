@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUserRoles } from "@/features/authentication/roles";
 import { demoIdentity, getDemoPortal } from "@/lib/demo-auth";
 import {
+  defaultPortalForRoles,
   hasAnyRole,
   PORTAL_CONFIG,
   type Portal,
@@ -46,14 +47,9 @@ export async function requirePortalAccess(portal: Portal) {
   }
 
   const roles = await getCurrentUserRoles();
-  // Business portal: any signed-in account may enter; org linkage is checked on the page.
-  // Student portal stays open to authenticated learners.
-  if (
-    !hasAnyRole(roles, config.allowedRoles) &&
-    portal !== "student" &&
-    portal !== "business"
-  ) {
-    redirect("/student/dashboard");
+  const effective: Role[] = roles.length ? roles : ["student"];
+  if (!hasAnyRole(effective, config.allowedRoles)) {
+    redirect(PORTAL_CONFIG[defaultPortalForRoles(effective)].dashboardPath);
   }
 
   return {

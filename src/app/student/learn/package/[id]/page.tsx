@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CoursePlayer } from "@/components/learning/course-player";
+import { AllocatedCourse } from "@/components/learning/allocated-course";
 import { publishedCourses } from "@/data/published-courses";
 import { listCatalogueCourses } from "@/lib/scorm-catalogue";
 import { requirePortalAccess } from "@/lib/portal-access";
@@ -21,6 +21,6 @@ export default async function PackageLearnPage({
     null;
 
   return (
-    <CoursePlayer record={record} learnerName={access.name} />
+    <AllocatedCourse record={record} learnerName={access.name} />
   );
 }

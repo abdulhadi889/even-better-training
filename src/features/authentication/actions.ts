@@ -1,12 +1,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { rolesFromMetadata } from "@/lib/auth/roles-from-user";
-import {
-  hasAnyRole,
-  PORTAL_CONFIG,
-  type Portal,
-  type Role,
-} from "@/lib/permissions/roles";
+import { destinationForRoles, type Portal, type Role } from "@/lib/permissions/roles";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -100,25 +95,13 @@ export async function signIn(
       };
     }
     if (message.toLowerCase().includes("invalid login credentials")) {
-      return {
-        error:
-          "Invalid login credentials. Use student@evenbetters.com / Student123!, trainer@evenbetters.com / Trainer123!, or admin@evenbetters.com / Admin123!. Also ensure Email login is enabled in Supabase Auth providers.",
-      };
+      return { error: "Those sign-in details were not recognised." };
     }
     return { error: message };
   }
 
   const roles = await fetchRoles(data.user.id, data.user.user_metadata);
-  const config = PORTAL_CONFIG[portal];
-
-  if (!hasAnyRole(roles, config.allowedRoles)) {
-    await supabase.auth.signOut();
-    return {
-      error: `This account does not have ${config.label.toLowerCase()} access. Use the correct portal for your role.`,
-    };
-  }
-
-  redirect(parsed.data.next || config.dashboardPath);
+  redirect(destinationForRoles(roles, parsed.data.next));
 }
 
 export async function signUp(

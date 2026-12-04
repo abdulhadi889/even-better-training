@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AllocationDesk } from "@/components/dashboard/allocation-desk";
 import { PortalShell } from "@/components/dashboard/portal-shell";
 import { listCatalogueCourses } from "@/lib/scorm-catalogue";
 import { requirePortalAccess } from "@/lib/portal-access";
@@ -37,11 +38,10 @@ export default async function AdminDashboardPage() {
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card label="Students" value="0" />
-        <Card label="Trainers" value="0" />
         <Card label="Courses" value={String(courses.length)} />
-        <Card label="MRR" value="£0" />
       </div>
+
+      <AllocationDesk mode="admin" />
 
       <section className="portal-panel mt-6 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">

@@ -62,3 +62,26 @@ export function defaultPortalForRoles(roles: Role[]): Portal {
   if (hasAnyRole(roles, ["corporate_admin"])) return "business";
   return "student";
 }
+
+export function portalFromPath(path: string): Portal | null {
+  const pathname = path.split("?")[0].replace(/\/$/, "") || "/";
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return "admin";
+  if (pathname === "/instructor" || pathname.startsWith("/instructor/")) return "instructor";
+  if (pathname === "/business" || pathname.startsWith("/business/")) return "business";
+  if (pathname === "/student" || pathname.startsWith("/student/")) return "student";
+  return null;
+}
+
+/** Send each account to its own dashboard. A deep link is kept only when that role may open it. */
+export function destinationForRoles(roles: Role[], nextPath?: string | null) {
+  const effective = roles.length ? roles : (["student"] as Role[]);
+  const homePortal = defaultPortalForRoles(effective);
+  const home = PORTAL_CONFIG[homePortal].dashboardPath;
+  if (!nextPath || !nextPath.startsWith("/")) return home;
+  const portal = portalFromPath(nextPath);
+  if (!portal) return nextPath;
+  if (!hasAnyRole(effective, PORTAL_CONFIG[portal].allowedRoles)) return home;
+  const pathname = nextPath.split("?")[0].replace(/\/$/, "") || "/";
+  if (pathname === PORTAL_CONFIG[portal].dashboardPath && portal !== homePortal) return home;
+  return nextPath;
+}

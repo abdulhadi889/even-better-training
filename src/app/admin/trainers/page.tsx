@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AllocationDesk } from "@/components/dashboard/allocation-desk";
 import { PortalShell } from "@/components/dashboard/portal-shell";
 import { requirePortalAccess } from "@/lib/portal-access";
 
@@ -20,10 +21,7 @@ export default async function AdminTrainersPage() {
       <p className="mt-2 text-base text-[#cbbfae]">
         Approve trainers, assign courses, and monitor learner volumes.
       </p>
-      <div className="portal-panel mt-6 px-6 py-12 text-center">
-        <p className="font-semibold text-[#f4efe6]">No trainers yet</p>
-        <p className="mt-2 text-sm text-[#cbbfae]">Trainer accounts will appear here when they are added.</p>
-      </div>
+      <AllocationDesk mode="admin" />
     </PortalShell>
   );
 }
