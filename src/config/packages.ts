@@ -2,11 +2,11 @@ export const studyPackages = [
   {
     id: "single",
     name: "Single course",
-    priceLabel: "£3.75",
-    compareAtLabel: "£5",
-    saveLabel: "25% off",
-    amount: "3.75",
-    description: "One course for one learner. Ideal if you only need a single module.",
+    priceLabel: "£5",
+    compareAtLabel: "£10",
+    saveLabel: "50% off",
+    amount: "5.00",
+    description: "Christmas Special Offer. One CPD Accredited course, half price.",
     features: [
       "One course from the library",
       "Study online, in your own time",
@@ -26,7 +26,7 @@ export const studyPackages = [
     description: "Ten courses in one payment — the best value for a wider learning plan.",
     features: [
       "Up to 10 courses",
-      "About £5.90 a course",
+      "Ten courses, one payment",
       "A certificate for each finish",
       "Study online, in your own time",
       "UK bank transfer",

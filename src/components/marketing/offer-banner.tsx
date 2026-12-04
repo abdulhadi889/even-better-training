@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { pickOffer, seasonalOffers, type SeasonalOffer } from "@/config/offers";
 
 function useCurrentOffer() {
@@ -93,10 +92,11 @@ export function OfferClock({ endsAt, size = "lg" }: { endsAt: string; size?: "lg
 }
 
 export function OfferCopy({ offer, large = false }: { offer: SeasonalOffer; large?: boolean }) {
+  const christmas = offer.id.startsWith("christmas");
   return (
     <div>
       <p className="text-[11px] font-semibold tracking-[0.22em] text-[#e4c39a] uppercase">
-        {offer.occasion} present
+        {christmas ? "Christmas Special Offer" : `${offer.occasion} present`}
       </p>
       <p
         className={`font-heading leading-[0.9] font-bold tracking-tight text-[#f4efe6] ${
@@ -107,7 +107,16 @@ export function OfferCopy({ offer, large = false }: { offer: SeasonalOffer; larg
         <span className="text-[#e4c39a]">off</span>
       </p>
       <p className={`max-w-md text-[#d7cfc3] ${large ? "mt-3 text-base" : "mt-2 text-sm"}`}>
-        {offer.discount} discount offer as {offer.message.replace(/^A /, "a ")}. {offer.endsLabel}.
+        {christmas ? (
+          <>
+            <span className="mr-2 font-semibold text-slate-500 line-through">£10</span>
+            <span className="font-bold text-[#f4efe6]">£5 per course.</span> CPD Accredited. {offer.endsLabel}.
+          </>
+        ) : (
+          <>
+            {offer.discount} discount offer as {offer.message.replace(/^A /, "a ")}. {offer.endsLabel}.
+          </>
+        )}
       </p>
     </div>
   );
@@ -130,7 +139,9 @@ export function OfferNote() {
   return (
     <p className="mt-5 text-sm text-[#d7cfc3]">
       {offer
-        ? `${offer.discount} off until ${offer.endsLabel.replace("Offer ends ", "")}. `
+        ? offer.id.startsWith("christmas")
+          ? "Christmas Special Offer: £10, now £5 per CPD Accredited course, until Christmas Day. "
+          : `${offer.discount} off until ${offer.endsLabel.replace("Offer ends ", "")}. `
         : "Training courses and bespoke packages. "}
       <Link href="/pricing" className="text-[#e4c39a] underline">
         T&Cs apply
@@ -146,13 +157,16 @@ export function OfferStripes() {
 }
 
 export function SaleBanner() {
-  const pathname = usePathname();
   const offer = useCurrentOffer();
-  if (!offer || pathname === "/") return null;
+  if (!offer) return null;
+  const christmas = offer.id.startsWith("christmas");
 
   return (
-    <section aria-label={`${offer.occasion} offer`} className="bg-[#12181a] text-[#f4efe6]">
-      <div className="sale-stripe" />
+    <section
+      aria-label={christmas ? "Christmas Special Offer" : `${offer.occasion} offer`}
+      className={christmas ? "bg-[#10241c] text-[#f4efe6]" : "bg-[#12181a] text-[#f4efe6]"}
+    >
+      <div className={christmas ? "sale-stripe sale-stripe-christmas" : "sale-stripe"} />
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <OfferCopy offer={offer} />
         <OfferClock endsAt={offer.endsAt} size="sm" />
@@ -166,7 +180,7 @@ export function SaleBanner() {
           </span>
         </Link>
       </div>
-      <div className="sale-stripe" />
+      <div className={christmas ? "sale-stripe sale-stripe-christmas" : "sale-stripe"} />
     </section>
   );
 }

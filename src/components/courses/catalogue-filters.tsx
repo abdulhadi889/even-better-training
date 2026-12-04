@@ -95,7 +95,10 @@ export function CatalogueFilters() {
             key={course.id}
             className="group glass-panel rounded-[1.5rem] p-6 transition-colors"
           >
-            <h2 className="font-heading text-xl font-bold text-white transition group-hover:text-amber-200">
+            <p className="text-[11px] font-bold tracking-[0.16em] text-[#e4c39a] uppercase">
+              CPD Accredited
+            </p>
+            <h2 className="mt-2 font-heading text-xl font-bold text-white transition group-hover:text-amber-200">
               {course.title}
             </h2>
             <p className="mt-2 text-base leading-relaxed text-slate-400">
@@ -105,11 +108,11 @@ export function CatalogueFilters() {
               {course.lessons?.length ?? 0} modules · Bundle package
             </p>
             <p className="mt-4 flex flex-wrap items-end gap-3">
-              <span className="rounded-full bg-rose-500/15 px-2.5 py-1 text-xs font-bold text-rose-200">
-                25% off
+              <span className="rounded-full bg-[#9f1239] px-2.5 py-1 text-xs font-bold text-white">
+                Christmas · 50% off
               </span>
-              <span className="text-sm font-semibold text-slate-500 line-through">£5</span>
-              <span className="font-heading text-2xl font-bold text-[#e4c39a]">£3.75</span>
+              <span className="text-sm font-semibold text-slate-500 line-through">£10</span>
+              <span className="font-heading text-2xl font-bold text-[#e4c39a]">£5</span>
             </p>
             <Link
               href={`/student/learn/package/${course.id}`}

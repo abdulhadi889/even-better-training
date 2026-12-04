@@ -19,8 +19,7 @@ export default function CoursesPage() {
         title="Courses uploaded as SCORM bundles"
         description={
           <>
-            The previous built-in catalogue has been cleared. New courses are added as SCORM zip
-            bundles and then appear here for learners. See{" "}
+            CPD Accredited courses. Christmas Special Offer: £10, now £5 (50% off). See{" "}
             <Link href="/certificate-guidance" className="font-bold text-orange-300 underline">
               Certificates
             </Link>

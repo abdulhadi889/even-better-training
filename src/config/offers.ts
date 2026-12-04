@@ -18,8 +18,8 @@ export const seasonalOffers: SeasonalOffer[] = [
   {
     id: "christmas-2026",
     occasion: "Christmas",
-    discount: "25%",
-    message: "A Christmas present from us",
+    discount: "50%",
+    message: "Christmas Special Offer",
     endsLabel: "Offer ends Christmas Day",
     endsAt: "2026-12-25T23:59:59.000Z",
     href: "/courses",

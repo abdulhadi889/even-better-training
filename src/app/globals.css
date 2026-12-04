@@ -425,6 +425,10 @@
   );
 }
 
+.sale-stripe-christmas {
+  background: linear-gradient(90deg, #14532d, #d4a574 28%, #f4efe6 50%, #9f1239 72%, #14532d);
+}
+
 .sale-marquee {
   animation: none;
 }
