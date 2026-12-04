@@ -101,10 +101,6 @@ export function PaymentForm({ packageId }: { packageId: StudyPackageId }) {
             <dt className="text-[#cbbfae]">PayPal email</dt>
             <dd className="font-semibold">{bankTransfer.paypalEmail}</dd>
           </div>
-          <div>
-            <dt className="text-[#cbbfae]">Payment reference</dt>
-            <dd className="font-semibold">Your email address</dd>
-          </div>
         </dl>
       </section>
       <section className="space-y-4">
@@ -120,16 +116,24 @@ export function PaymentForm({ packageId }: { packageId: StudyPackageId }) {
           Note
           <textarea value={note} onChange={(event) => setNote(event.target.value)} className="mt-1 w-full rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-white" rows={3} />
         </label>
-        <label className="block text-sm font-semibold text-white">
+        <div className="block text-sm font-semibold text-white">
           Payment proof
-          <input
-            required
-            type="file"
-            accept="image/*,.pdf,application/pdf"
-            onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-            className="mt-1 block w-full text-sm text-slate-300"
-          />
-        </label>
+          <label className="mt-2 flex cursor-pointer items-center gap-3">
+            <span className="btn-gold inline-flex rounded-full px-5 py-2.5 text-sm font-bold">
+              Choose file
+            </span>
+            <span className="text-sm font-medium text-slate-300">
+              {file ? file.name : "No file chosen"}
+            </span>
+            <input
+              required
+              type="file"
+              accept="image/*,.pdf,application/pdf"
+              onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+              className="sr-only"
+            />
+          </label>
+        </div>
         {message ? <p className="text-sm font-semibold text-[#fb7185]">{message}</p> : null}
         <button type="submit" disabled={status === "saving"} className="btn-gold rounded-full px-5 py-2.5 text-sm font-bold disabled:opacity-60">
           {status === "saving" ? "Sending…" : "Send payment for review"}
