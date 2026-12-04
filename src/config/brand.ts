@@ -103,7 +103,7 @@ export const trainerNav = [
   { href: "/instructor/dashboard", label: "Dashboard" },
   { href: "/instructor/courses", label: "My courses" },
   { href: "/instructor/scorm", label: "Upload bundles" },
-  { href: "/instructor/students", label: "Manage students" },
+  { href: "/instructor/students", label: "Allocate courses" },
   { href: "/instructor/lectures", label: "Lectures" },
 ] as const;
 

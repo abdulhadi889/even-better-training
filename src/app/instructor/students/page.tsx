@@ -17,9 +17,10 @@ export default async function InstructorStudentsPage() {
       roles={access.roles}
       portal="instructor"
     >
-      <h1 className="font-heading text-2xl text-[#f4efe6]">Manage students</h1>
+      <h1 className="font-heading text-2xl text-[#f4efe6]">Allocate courses</h1>
       <p className="mt-2 text-base text-[#cbbfae]">
-        Allocate your organisation’s courses and track each learner’s progress.
+        Assign courses to workers or students in your organisation. They can open only allocated
+        courses until those are finished, then enrol in further catalogue courses.
       </p>
       <AllocationDesk mode="trainer" />
     </PortalShell>

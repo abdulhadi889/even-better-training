@@ -11,9 +11,10 @@ export default async function CataloguePage() {
   return (
     <>
       <p className="text-[11px] font-semibold tracking-[0.2em] text-[#d4a574] uppercase">Learning</p>
-      <h1 className="mt-2 font-heading text-3xl text-[#f4efe6]">Start courses</h1>
+      <h1 className="mt-2 font-heading text-3xl text-[#f4efe6]">Enrol in more courses</h1>
       <p className="mt-3 max-w-2xl text-base text-[#cbbfae]">
-        Choose a course and start. Each module loads when you reach it.
+        After you finish every allocated course, you can enrol in other courses from the catalogue
+        here.
       </p>
       <CourseLibrary courses={courses} error={error} catalogue />
     </>

@@ -40,6 +40,31 @@ function progressValue(progress: Record<string, number>, courseId: string) {
   return progress[`scorm:${courseId}`] ?? progress[courseId] ?? 0;
 }
 
+async function assignmentsForLearner(userId: string, email: string) {
+  const supabase = createClient();
+  const normalised = email.trim().toLowerCase();
+  let membersQuery = supabase.from("organisation_members").select("id").eq("user_id", userId);
+  const byUser = await membersQuery;
+  const memberIds = new Set((byUser.data ?? []).map((row) => row.id as string));
+
+  if (normalised) {
+    const byEmail = await supabase
+      .from("organisation_members")
+      .select("id")
+      .ilike("email", normalised);
+    for (const row of byEmail.data ?? []) memberIds.add(row.id as string);
+  }
+
+  if (!memberIds.size) return [];
+
+  const { data, error } = await supabase
+    .from("organisation_assignments")
+    .select("course_key, course_title")
+    .in("member_id", [...memberIds]);
+  if (error) throw new Error(error.message);
+  return data ?? [];
+}
+
 export function useLearnerCourseAccess(catalogue: ScormRecord[]): LearnerCourseAccess {
   const [access, setAccess] = useState<LearnerCourseAccess>(empty);
   const catalogueRef = useRef(catalogue);
@@ -71,18 +96,17 @@ export function useLearnerCourseAccess(catalogue: ScormRecord[]): LearnerCourseA
           return;
         }
 
-        const { data: assignments } = await supabase
-          .from("organisation_assignments")
-          .select("course_key, course_title");
+        const assignmentRows = await assignmentsForLearner(user.id, user.email ?? "");
         const seen = new Set<string>();
         const assigned: ScormRecord[] = [];
-        for (const row of assignments ?? []) {
+        for (const row of assignmentRows) {
           const key = String(row.course_key || "");
           if (!key || seen.has(key)) continue;
           seen.add(key);
           assigned.push(courseForKey(key, String(row.course_title || ""), catalogue));
         }
-        const finished = assigned.length > 0 && assigned.every((course) => progressValue(progress, course.id) >= 100);
+        const finished =
+          assigned.length > 0 && assigned.every((course) => progressValue(progress, course.id) >= 100);
         const pool = catalogue.length ? catalogue : publishedCourses;
         const extra = finished ? pool.filter((course) => !seen.has(course.id)) : [];
         if (active) setAccess({ ready: true, staff: false, assigned, extra, progress });
@@ -99,11 +123,10 @@ export function useLearnerCourseAccess(catalogue: ScormRecord[]): LearnerCourseA
   return access;
 }
 
+/** Students may open allocated courses only; other catalogue courses unlock after those are complete. */
 export function studentMayOpen(access: LearnerCourseAccess, courseId: string) {
   if (!access.ready) return false;
   if (access.staff) return true;
   if (access.assigned.some((course) => course.id === courseId)) return true;
-  if (access.extra.some((course) => course.id === courseId)) return true;
-  // Public catalogue courses stay open for learners who already passed the payment/study gate.
-  return publishedCourses.some((course) => course.id === courseId);
+  return access.extra.some((course) => course.id === courseId);
 }

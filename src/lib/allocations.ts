@@ -136,6 +136,7 @@ export async function loadAllocationWorkspace(): Promise<AllocationWorkspace> {
     };
   });
 
+  // Trainers may allocate courses that were given to their organisation (any assignment in the org).
   const allowedCourseIds = staff
     ? courses.map((course) => course.id)
     : [...new Set(assignmentRows.map((row) => row.course_key))];

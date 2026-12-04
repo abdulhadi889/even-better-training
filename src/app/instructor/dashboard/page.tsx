@@ -22,9 +22,10 @@ export default async function InstructorDashboardPage() {
       <p className="text-[11px] font-semibold tracking-[0.2em] text-[#d4a574] uppercase">
         Trainer studio
       </p>
-      <h1 className="mt-2 font-heading text-3xl text-[#f4efe6]">Your learners</h1>
+      <h1 className="mt-2 font-heading text-3xl text-[#f4efe6]">Allocate training</h1>
       <p className="mt-2 max-w-2xl text-[#cbbfae]">
-        Progress, grading, and course material for the people assigned to you.
+        For organisations: assign courses to your workers or students. Learners only see what you
+        allocate; when those are complete they can enrol in other catalogue courses.
       </p>
 
       <AllocationDesk mode="trainer" compact />

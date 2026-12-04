@@ -73,13 +73,13 @@ export function CatalogueFilters() {
               <span className="font-heading text-2xl font-bold text-[#e4c39a]">£5</span>
             </p>
             <Link
-              href={`/student/learn/package/${course.id}`}
+              href={`/login?next=${encodeURIComponent("/student/courses")}`}
               className={cn(
                 buttonVariants(),
                 "mt-5 border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-amber-400",
               )}
             >
-              Start course
+              Sign in to start
             </Link>
           </article>
         ))}

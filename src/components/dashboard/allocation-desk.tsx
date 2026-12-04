@@ -98,8 +98,8 @@ export function AllocationDesk({
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#cbbfae]">
             {mode === "admin"
-              ? "Give a course to a student, a trainer, or an organisation. Trainers can then assign those courses to their own people."
-              : "Assign the courses your organisation has been given, and follow each learner’s progress."}
+              ? "Give a course to a student, a trainer, or an organisation. Trainers can then allocate those courses to their workers or students."
+              : "Allocate your organisation’s courses to workers or students, then track each person’s progress."}
           </p>
         </div>
         <div className="flex gap-6 text-sm text-[#cbbfae]">
