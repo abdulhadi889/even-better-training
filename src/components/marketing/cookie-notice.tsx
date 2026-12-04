@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "pft_cookie_prefs_v1";
 
@@ -66,10 +64,7 @@ export function CookieNotice() {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "border-white/25 bg-white/5 font-bold text-white",
-            )}
+            className="inline-flex h-9 items-center rounded-lg border border-white/25 bg-white/5 px-3 text-sm font-bold text-white"
             onClick={() => {
               writePrefs(false);
               setOpen(false);
@@ -79,10 +74,7 @@ export function CookieNotice() {
           </button>
           <button
             type="button"
-            className={cn(
-              buttonVariants(),
-              "hover-lift border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-amber-400",
-            )}
+            className="inline-flex h-9 items-center rounded-lg border-0 bg-[var(--eb-amber)] px-3 text-sm font-bold text-slate-950 hover:bg-amber-400"
             onClick={() => {
               writePrefs(true);
               setOpen(false);

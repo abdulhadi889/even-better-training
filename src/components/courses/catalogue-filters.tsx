@@ -1,10 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { publishedCourses } from "@/data/published-courses";
-import { listCloudScormPackages } from "@/lib/scorm-cloud";
-import type { ScormRecord } from "@/lib/scorm-library";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -27,45 +24,9 @@ const frontCourseTitles = new Set([
   "PBS Module 6 - Responding in the Moment: Low-Arousal De-Escalation",
 ]);
 
-function coursesForFront(courses: ScormRecord[]) {
-  return courses.filter((course) => frontCourseTitles.has(course.title));
-}
+const courses = publishedCourses.filter((course) => frontCourseTitles.has(course.title));
 
 export function CatalogueFilters() {
-  const [courses, setCourses] = useState<ScormRecord[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let live = true;
-    listCloudScormPackages()
-      .then((rows) => {
-        if (!live) return;
-        const source = rows.length > 0 ? rows : publishedCourses;
-        setCourses(coursesForFront(source));
-        setError(null);
-      })
-      .catch(() => {
-        if (!live) return;
-        setCourses(coursesForFront(publishedCourses));
-        setError(null);
-      })
-      .finally(() => {
-        if (live) setLoading(false);
-      });
-    return () => {
-      live = false;
-    };
-  }, []);
-
-  if (loading) {
-    return <p className="text-center text-sm text-slate-400">Loading course library…</p>;
-  }
-
-  if (error) {
-    return <p className="text-center text-sm font-semibold text-rose-300">{error}</p>;
-  }
-
   if (courses.length === 0) {
     return (
       <div className="glass-panel rounded-[1.75rem] border-dashed px-6 py-14 text-center">

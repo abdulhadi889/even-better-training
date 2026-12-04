@@ -3,22 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
-import { brand, navLinks } from "@/config/brand";
+import { Menu, X } from "lucide-react";
+import { navLinks } from "@/config/brand";
 import { Logo } from "@/components/marketing/logo";
-import { buttonVariants } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [progress, setProgress] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -47,12 +39,11 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={cn(
-                  "rounded-full px-3.5 py-2 text-sm font-semibold transition",
+                className={`rounded-full px-3.5 py-2 text-sm font-semibold transition ${
                   active
                     ? "bg-[#d4a574]/15 text-[#f3e2c8]"
-                    : "text-[#e7e1d6] hover:text-[#f3e2c8]",
-                )}
+                    : "text-[#e7e1d6] hover:text-[#f3e2c8]"
+                }`}
               >
                 {link.label}
               </Link>
@@ -64,56 +55,45 @@ export function SiteHeader() {
           <Link
             href="/login"
             prefetch
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "btn-gold hover-lift h-10 rounded-full px-4 font-bold",
-            )}
+            className="btn-gold hover-lift inline-flex h-10 items-center rounded-full px-4 text-sm font-bold"
           >
             Learner login
           </Link>
         </div>
 
-        <Sheet>
-          <SheetTrigger
-            className={cn(
-              buttonVariants({ variant: "outline", size: "icon" }),
-              "border-[#d4a574]/40 bg-transparent text-[#f4efe6] hover:bg-white/5 xl:hidden",
-            )}
-            aria-label="Open menu"
-          >
-            <Menu className="size-5" />
-          </SheetTrigger>
-          <SheetContent
-            side="right"
-            className="w-[min(100%,22rem)] overflow-y-auto border-[#d4a574]/25 bg-[#0b1011] text-[#f4efe6]"
-          >
-            <SheetHeader>
-              <SheetTitle className="text-left font-heading text-base leading-snug text-[#f4efe6]">
-                {brand.tradingAs}
-              </SheetTitle>
-            </SheetHeader>
-
-            <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-xl px-3 py-2.5 text-sm font-bold text-[#e7e1d6] hover:bg-white/5"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link
-                href="/login"
-                prefetch
-                className="rounded-xl px-3 py-2.5 text-sm font-bold text-[#d4a574] hover:bg-white/5"
-              >
-                Learner login
-              </Link>
-            </nav>
-          </SheetContent>
-        </Sheet>
+        <button
+          type="button"
+          className="inline-flex size-10 items-center justify-center rounded-lg border border-[#d4a574]/40 text-[#f4efe6] hover:bg-white/5 xl:hidden"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+        </button>
       </div>
+
+      {menuOpen ? (
+        <nav className="border-t border-[#d4a574]/20 px-4 py-3 xl:hidden" aria-label="Mobile">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className="block rounded-xl px-3 py-2.5 text-sm font-bold text-[#e7e1d6] hover:bg-white/5"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            href="/login"
+            prefetch
+            onClick={() => setMenuOpen(false)}
+            className="block rounded-xl px-3 py-2.5 text-sm font-bold text-[#d4a574] hover:bg-white/5"
+          >
+            Learner login
+          </Link>
+        </nav>
+      ) : null}
     </header>
   );
 }

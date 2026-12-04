@@ -5,7 +5,6 @@ import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { saveEnquiry } from "@/lib/enquiries";
 import { cn } from "@/lib/utils";
 
 export function ContactForm() {
@@ -29,13 +28,16 @@ export function ContactForm() {
         const form = new FormData(event.currentTarget);
         setBusy(true);
         setError(null);
-        saveEnquiry({
-          kind: "contact",
-          name: String(form.get("name") ?? ""),
-          email: String(form.get("email") ?? ""),
-          subject: String(form.get("subject") ?? ""),
-          message: String(form.get("message") ?? ""),
-        })
+        import("@/lib/enquiries")
+          .then(({ saveEnquiry }) =>
+            saveEnquiry({
+              kind: "contact",
+              name: String(form.get("name") ?? ""),
+              email: String(form.get("email") ?? ""),
+              subject: String(form.get("subject") ?? ""),
+              message: String(form.get("message") ?? ""),
+            }),
+          )
           .then(() => setSubmitted(true))
           .catch((cause: unknown) => {
             setError(cause instanceof Error ? cause.message : "The enquiry could not be sent.");

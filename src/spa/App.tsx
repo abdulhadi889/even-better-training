@@ -1,10 +1,16 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { GsapProvider } from "@/components/motion/gsap-provider";
-import { AuthCallbackPage } from "@/spa/auth-callback";
-import { AuthLayout, MarketingLayout, StudentLayout } from "@/spa/layouts";
+import { AuthLayout, MarketingLayout } from "@/spa/layouts";
 import { Page } from "@/spa/page";
 import { ParamPage } from "@/spa/param-page";
+
+const AuthCallbackPage = lazy(() =>
+  import("@/spa/auth-callback").then((m) => ({ default: m.AuthCallbackPage })),
+);
+const StudentLayout = lazy(() =>
+  import("@/spa/portal-layouts").then((m) => ({ default: m.StudentLayout })),
+);
 
 function AuthCodeBridge() {
   const location = useLocation();
@@ -35,6 +41,7 @@ export function App() {
     <BrowserRouter>
       <AuthCodeBridge />
       <GsapProvider>
+        <Suspense fallback={null}>
         <div
           className="flex min-h-full flex-1 flex-col antialiased"
           style={
@@ -121,6 +128,7 @@ export function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </div>
+        </Suspense>
       </GsapProvider>
     </BrowserRouter>
   );
