@@ -9,7 +9,8 @@ import { saveCourseProgress } from "@/lib/learning-records";
 import { currentLearnerCanStudy } from "@/lib/payments";
 import { parseCourseOutline, parseExePackage, type CourseOutline } from "@/lib/course-outline";
 import type { ScormRecord } from "@/lib/scorm-library";
-import { cachedScormAssetUrl } from "@/lib/scorm-assets";
+import { cachedScormAssetUrl, courseAssetRoot } from "@/lib/scorm-assets";
+import { useScormSrc } from "@/spa/hooks/use-scorm-src";
 
 async function launchUrl(id: string, href: string) {
   return cachedScormAssetUrl(id, href.replace(/^\/+/, ""));
@@ -29,7 +30,11 @@ export function CoursePlayer({
   const [courseDone, setCourseDone] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [fallback, setFallback] = useState(false);
+  const [missing, setMissing] = useState(false);
+  const [root, setRoot] = useState("");
   const [allowed, setAllowed] = useState<boolean | null>(null);
+  const launchPath = fallback && record?.launchHref ? `${root}${record.launchHref.replace(/^\/+/, "")}` : null;
+  const launchSrc = useScormSrc(record?.id ?? "", launchPath);
 
   useEffect(() => {
     void currentLearnerCanStudy().then(setAllowed);
@@ -62,27 +67,48 @@ export function CoursePlayer({
       }
     }
     setFallback(false);
+    setMissing(false);
+    setRoot("");
     setOutline(null);
     let cancelled = false;
-    void launchUrl(record.id, "xml/information.xml")
-      .then((url) => fetch(url))
-      .then(async (response) => {
-        if (response.ok) {
-          const parsed = parseCourseOutline(await response.text());
-          if (parsed.slides.length) return parsed;
+    void (async () => {
+      const base = await courseAssetRoot(record.id);
+      if (cancelled) return;
+      setRoot(base);
+      const info = await fetch(await launchUrl(record.id, `${base}xml/information.xml`));
+      if (cancelled) return;
+      if (info.ok) {
+        const parsed = parseCourseOutline(await info.text());
+        if (cancelled) return;
+        if (parsed.slides.length) {
+          setOutline(parsed);
+          return;
         }
-        const exe = await fetch(await launchUrl(record.id, "content.xml"));
-        if (!exe.ok) throw new Error("no outline");
+      }
+      const exe = await fetch(await launchUrl(record.id, `${base}content.xml`));
+      if (cancelled) return;
+      if (exe.ok) {
         const parsed = parseExePackage(await exe.text());
-        if (!parsed?.slides.length) throw new Error("no outline");
-        return parsed;
-      })
-      .then((parsed) => {
-        if (!cancelled) setOutline(parsed);
-      })
-      .catch(() => {
-        if (!cancelled) setFallback(true);
-      });
+        if (cancelled) return;
+        if (parsed?.slides.length) {
+          setOutline(parsed);
+          return;
+        }
+      }
+      if (!record.launchHref) {
+        setMissing(true);
+        return;
+      }
+      const launch = await fetch(await launchUrl(record.id, `${base}${record.launchHref.replace(/^\/+/, "")}`));
+      if (cancelled) return;
+      if (!launch.ok) {
+        setMissing(true);
+        return;
+      }
+      setFallback(true);
+    })().catch(() => {
+      if (!cancelled) setMissing(true);
+    });
     return () => {
       cancelled = true;
     };
@@ -243,7 +269,7 @@ export function CoursePlayer({
       <section className="relative h-full min-h-0 bg-[#f7f4ee]">
         {slide ? (
           <div className="flex h-full min-h-0 flex-col">
-            <ModuleStage key={`${record.id}-${index}`} courseId={record.id} slide={slide} onReady={markReady} />
+            <ModuleStage key={`${record.id}-${index}`} courseId={record.id} root={root} slide={slide} onReady={markReady} />
             <div className="flex items-center justify-between gap-3 border-t border-[#e4d7c4] bg-[#fffdf8] px-4 py-3">
               <button
                 type="button"
@@ -273,8 +299,17 @@ export function CoursePlayer({
               </button>
             </div>
           </div>
-        ) : fallback && record.launchHref ? (
-          <iframe title={record.title} src={launchUrl(record.id, record.launchHref)} allow="autoplay; fullscreen" className="h-full w-full border-0 bg-white" />
+        ) : missing ? (
+          <div className="grid h-full place-items-center px-6 text-center">
+            <div>
+              <p className="font-heading text-2xl text-[#1c1915]">This course could not be opened</p>
+              <p className="mx-auto mt-3 max-w-md text-sm text-[#5c5346]">
+                The lesson file is not available. Please ask an admin to upload this course bundle again.
+              </p>
+            </div>
+          </div>
+        ) : fallback && launchSrc ? (
+          <iframe title={record.title} src={launchSrc} allow="autoplay; fullscreen" className="h-full w-full border-0 bg-white" />
         ) : (
           <div className="grid h-full place-items-center">
             <p className="text-sm font-semibold text-[#5c5346]">Opening the first module…</p>

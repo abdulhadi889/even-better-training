@@ -134,12 +134,20 @@ function Quiz({
   );
 }
 
+function withRoot(root: string, path?: string | null) {
+  if (!path) return null;
+  if (/^https?:/i.test(path)) return path;
+  return `${root}${path.replace(/^\/+/, "")}`;
+}
+
 export function ModuleStage({
   courseId,
+  root = "",
   slide,
   onReady,
 }: {
   courseId: string;
+  root?: string;
   slide: CourseSlide;
   onReady: () => void;
 }) {
@@ -148,9 +156,9 @@ export function ModuleStage({
   const waitsForMedia = Boolean(slide.video || tracks.length || slide.html);
   const [mediaDone, setMediaDone] = useState(!waitsForMedia);
   const [quizDone, setQuizDone] = useState(slide.questions.length === 0);
-  const imageSrc = useScormSrc(courseId, slide.image);
-  const videoSrc = useScormSrc(courseId, slide.video);
-  const trackSrcs = useScormSrcList(courseId, tracks);
+  const imageSrc = useScormSrc(courseId, withRoot(root, slide.image));
+  const videoSrc = useScormSrc(courseId, withRoot(root, slide.video));
+  const trackSrcs = useScormSrcList(courseId, tracks.map((path) => withRoot(root, path) || path));
 
   useEffect(() => {
     if (mediaDone && quizDone) onReady();
