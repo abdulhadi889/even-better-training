@@ -2,10 +2,10 @@ export const studyPackages = [
   {
     id: "single",
     name: "Single course",
-    priceLabel: "£1",
+    priceLabel: "£3.75",
     compareAtLabel: "£5",
-    saveLabel: "80% off",
-    amount: "1.00",
+    saveLabel: "25% off",
+    amount: "3.75",
     description: "One course for one learner. Ideal if you only need a single module.",
     features: [
       "One course from the library",

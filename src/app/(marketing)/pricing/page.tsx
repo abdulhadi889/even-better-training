@@ -17,7 +17,7 @@ export default function PricingPage() {
           Simple plans. Clear offers.
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#4b5a70]">
-          Start with one course for £1, save with the £59 bundle, or use the free organisation plan for teams. Paid plans
+          Start with one course for £3.75 (25% off £5), save with the £59 bundle, or use the free organisation plan for teams. Paid plans
           use bank transfer to hello@evenbettertraining.co.uk.
         </p>
         <div className="mt-10">
@@ -47,7 +47,7 @@ export default function PricingPage() {
             <p className="text-xs font-bold tracking-[0.18em] text-[#5b4fc7] uppercase">Courses</p>
             <h2 className="mt-2 font-heading text-3xl font-bold text-[#1a2744]">Browse the catalogue</h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#4b5a70]">
-              Each course is £1 on its own, or take ten for £59.
+              Each course is £5, with 25% off, so you pay £3.75. Or take ten for £59.
             </p>
           </div>
           <Link href="/courses" className="text-sm font-bold text-[#5b4fc7] underline">

@@ -104,6 +104,13 @@ export function CatalogueFilters() {
             <p className="mt-4 text-xs font-bold tracking-[0.14em] text-slate-500 uppercase">
               {course.lessons?.length ?? 0} modules · Bundle package
             </p>
+            <p className="mt-4 flex flex-wrap items-end gap-3">
+              <span className="rounded-full bg-rose-500/15 px-2.5 py-1 text-xs font-bold text-rose-200">
+                25% off
+              </span>
+              <span className="text-sm font-semibold text-slate-500 line-through">£5</span>
+              <span className="font-heading text-2xl font-bold text-[#e4c39a]">£3.75</span>
+            </p>
             <Link
               href={`/student/learn/package/${course.id}`}
               className={cn(
