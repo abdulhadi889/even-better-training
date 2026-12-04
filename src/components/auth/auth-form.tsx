@@ -95,7 +95,12 @@ export function AuthForm({
                     password: String(form.get("password") || ""),
                   });
                   if (error) {
-                    setLoginError(error.message);
+                    const message = error.message.toLowerCase();
+                    setLoginError(
+                      message.includes("email not confirmed")
+                        ? "Confirm your email first. Open the message from Even Better Training, then come back here and sign in."
+                        : error.message,
+                    );
                     setLoginPending(false);
                     return;
                   }

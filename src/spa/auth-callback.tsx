@@ -18,8 +18,19 @@ export function AuthCallbackPage() {
       }
       const supabase = createClient();
       const code = search.get("code");
+      const tokenHash = search.get("token_hash");
+      const type = search.get("type");
       if (code) {
         const { error } = await supabase.auth.exchangeCodeForSession(code);
+        if (error) {
+          if (active) setMessage(error.message);
+          return;
+        }
+      } else if (tokenHash && type) {
+        const { error } = await supabase.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: type as "signup" | "recovery" | "email",
+        });
         if (error) {
           if (active) setMessage(error.message);
           return;

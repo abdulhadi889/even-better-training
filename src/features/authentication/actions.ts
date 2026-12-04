@@ -10,6 +10,15 @@ import {
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
+function authOrigin() {
+  if (typeof window !== "undefined" && window.location?.origin) {
+    return window.location.origin;
+  }
+  const configured = process.env.NEXT_PUBLIC_APP_URL;
+  if (configured && !/localhost|127\.0\.0\.1/i.test(configured)) return configured;
+  return "https://evenbettertraining.co.uk";
+}
+
 const credentialsSchema = z.object({
   email: z.email(),
   password: z.string().min(8, "Password must be at least 8 characters"),
@@ -129,7 +138,7 @@ export async function signUp(
   }
 
   const supabase = await createClient();
-  const origin = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const origin = authOrigin();
 
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
@@ -152,7 +161,7 @@ export async function signUp(
 
   return {
     success:
-      "Student account created. Check your email to verify your address before signing in.",
+      "Account created. Open the confirmation email, then return to this website and sign in.",
   };
 }
 
@@ -170,7 +179,7 @@ export async function resetPassword(
   }
 
   const supabase = await createClient();
-  const origin = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const origin = authOrigin();
 
   const { error } = await supabase.auth.resetPasswordForEmail(parsed.data, {
     redirectTo: `${origin}/auth/callback?next=/student/settings`,

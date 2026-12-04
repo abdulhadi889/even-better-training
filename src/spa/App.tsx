@@ -1,13 +1,39 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { GsapProvider } from "@/components/motion/gsap-provider";
 import { AuthCallbackPage } from "@/spa/auth-callback";
 import { AuthLayout, MarketingLayout, StudentLayout } from "@/spa/layouts";
 import { Page } from "@/spa/page";
 import { ParamPage } from "@/spa/param-page";
 
+function AuthCodeBridge() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (location.pathname.startsWith("/auth/callback")) return;
+    const params = new URLSearchParams(location.search);
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+    const code = params.get("code");
+    const tokenHash = params.get("token_hash") || hash.get("token_hash");
+    const accessToken = hash.get("access_token");
+    if (!code && !tokenHash && !accessToken) return;
+    const next = new URLSearchParams();
+    if (code) next.set("code", code);
+    if (tokenHash) next.set("token_hash", tokenHash);
+    const type = params.get("type") || hash.get("type");
+    if (type) next.set("type", type);
+    next.set("next", params.get("next") || (type === "recovery" ? "/student/settings" : "/student/dashboard"));
+    navigate(`/auth/callback?${next.toString()}${location.hash}`, { replace: true });
+  }, [location, navigate]);
+
+  return null;
+}
+
 export function App() {
   return (
     <BrowserRouter>
+      <AuthCodeBridge />
       <GsapProvider>
         <div
           className="flex min-h-full flex-1 flex-col antialiased"

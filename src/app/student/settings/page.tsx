@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const instant = false;
 import { redirect } from "next/navigation";
+import { SetPasswordForm } from "@/components/auth/set-password-form";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -26,9 +27,8 @@ export default async function StudentSettingsPage() {
       <h1 className="font-heading text-3xl font-semibold text-[var(--eb-navy)]">
         Account settings
       </h1>
-      <p className="mt-3 text-sm text-slate-600">
-        Signed in as {user.email}. Full profile editing arrives in a later Phase 2 pass.
-      </p>
+      <p className="mt-3 text-sm text-slate-600">Signed in as {user.email}.</p>
+      <SetPasswordForm />
     </div>
   );
 }
