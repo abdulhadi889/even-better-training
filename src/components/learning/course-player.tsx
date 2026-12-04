@@ -10,6 +10,7 @@ import { currentLearnerCanStudy } from "@/lib/payments";
 import { parseCourseOutline, parseExePackage, type CourseOutline } from "@/lib/course-outline";
 import type { ScormRecord } from "@/lib/scorm-library";
 import { cachedScormAssetUrl, courseAssetRoot } from "@/lib/scorm-assets";
+import { outlineFromStoredZip, storagePathForCourse } from "@/lib/course-zip";
 import { useScormSrc } from "@/spa/hooks/use-scorm-src";
 
 async function launchUrl(id: string, href: string) {
@@ -71,6 +72,7 @@ export function CoursePlayer({
     setRoot("");
     setOutline(null);
     let cancelled = false;
+    const created: string[] = [];
     void (async () => {
       const base = await courseAssetRoot(record.id);
       if (cancelled) return;
@@ -95,17 +97,25 @@ export function CoursePlayer({
           return;
         }
       }
-      if (!record.launchHref) {
-        setMissing(true);
-        return;
-      }
-      const launch = await fetch(await launchUrl(record.id, `${base}${record.launchHref.replace(/^\/+/, "")}`));
+      const storagePath = record.storagePath || (await storagePathForCourse(record.id));
       if (cancelled) return;
-      if (!launch.ok) {
-        setMissing(true);
-        return;
+      if (storagePath) {
+        const packed = await outlineFromStoredZip(storagePath, created);
+        if (cancelled) return;
+        if (packed) {
+          setOutline(packed);
+          return;
+        }
       }
-      setFallback(true);
+      if (record.launchHref) {
+        const launch = await fetch(await launchUrl(record.id, `${base}${record.launchHref.replace(/^\/+/, "")}`));
+        if (cancelled) return;
+        if (launch.ok) {
+          setFallback(true);
+          return;
+        }
+      }
+      setMissing(true);
     })().catch(() => {
       if (!cancelled) setMissing(true);
     });
