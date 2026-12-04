@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { pickOffer, seasonalOffers, type SeasonalOffer } from "@/config/offers";
 
 function useCurrentOffer() {
@@ -157,8 +158,9 @@ export function OfferStripes() {
 }
 
 export function SaleBanner() {
+  const pathname = usePathname();
   const offer = useCurrentOffer();
-  if (!offer) return null;
+  if (!offer || pathname === "/" || pathname === "") return null;
   const christmas = offer.id.startsWith("christmas");
 
   return (
