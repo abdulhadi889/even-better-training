@@ -38,7 +38,11 @@ export async function requirePortalAccess(portal: Portal) {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    redirect(`${config.loginPath}?next=${config.dashboardPath}`);
+    const here =
+      typeof window !== "undefined"
+        ? `${window.location.pathname}${window.location.search}`
+        : config.dashboardPath;
+    redirect(`${config.loginPath}?next=${encodeURIComponent(here)}`);
   }
 
   const roles = await getCurrentUserRoles();

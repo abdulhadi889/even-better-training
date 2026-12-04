@@ -16,10 +16,10 @@ export default function CoursesPage() {
       <PageHero
         scene="section"
         eyebrow="Course catalogue"
-        title="Courses uploaded as SCORM bundles"
+        title="Choose a course and start learning"
         description={
           <>
-            Christmas Special Offer: £10, now £5 (50% off). See{" "}
+            Christmas Special Offer: £10, now £5 (50% off). Sign in to open a course. See{" "}
             <Link href="/certificate-guidance" className="font-bold text-orange-300 underline">
               Certificates
             </Link>
@@ -27,11 +27,11 @@ export default function CoursesPage() {
           </>
         }
         ctas={[
-          { href: "/admin/scorm", label: "Upload course bundle", variant: "secondary" },
-          { href: "/contact", label: "Ask about bespoke", variant: "ghost" },
+          { href: "#course-list", label: "View courses", variant: "secondary" },
+          { href: "/login", label: "Learner login", variant: "ghost" },
         ]}
       />
-      <Section tone="mist" className="pt-10 sm:pt-12">
+      <Section id="course-list" tone="mist" className="pt-10 sm:pt-12">
         <CatalogueFilters />
         <p data-animate="fade-up" className="mt-10 text-center text-sm text-slate-500">
           Need a custom programme for your organisation?{" "}

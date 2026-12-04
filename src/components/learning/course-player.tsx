@@ -29,7 +29,7 @@ export function CoursePlayer({
   const [courseDone, setCourseDone] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [fallback, setFallback] = useState(false);
-  const [allowed, setAllowed] = useState(false);
+  const [allowed, setAllowed] = useState<boolean | null>(null);
 
   useEffect(() => {
     void currentLearnerCanStudy().then(setAllowed);
@@ -93,6 +93,14 @@ export function CoursePlayer({
   useEffect(() => {
     setReady(index < unlocked);
   }, [index, unlocked]);
+
+  if (allowed == null) {
+    return (
+      <main className="course-player grid place-items-center bg-[#f7f4ee] px-6 text-center text-[#1c1915]">
+        <p className="font-heading text-2xl">Opening course…</p>
+      </main>
+    );
+  }
 
   if (!allowed) {
     return (

@@ -12,7 +12,11 @@ const NextLink = forwardRef<HTMLAnchorElement, Props>(function NextLink(
   { href, replace, prefetch: _prefetch, scroll: _scroll, onClick, children, ...rest },
   ref,
 ) {
-  const external = /^https?:\/\//i.test(href) || href.startsWith("mailto:") || href.startsWith("tel:");
+  const external =
+    /^https?:\/\//i.test(href) ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:") ||
+    href.startsWith("#");
 
   if (external) {
     return (

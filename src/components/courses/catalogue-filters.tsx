@@ -118,7 +118,7 @@ export function CatalogueFilters() {
                 "mt-5 border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-amber-400",
               )}
             >
-              Open course
+              Start course
             </Link>
           </article>
         ))}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CoursePlayer } from "@/components/learning/course-player";
+import { publishedCourses } from "@/data/published-courses";
 import { listCatalogueCourses } from "@/lib/scorm-catalogue";
 import { requirePortalAccess } from "@/lib/portal-access";
 
@@ -14,7 +15,10 @@ export default async function PackageLearnPage({
   const access = await requirePortalAccess("student");
   const { id } = await params;
   const { courses } = await listCatalogueCourses();
-  const record = courses.find((course) => course.id === id) ?? null;
+  const record =
+    courses.find((course) => course.id === id) ??
+    publishedCourses.find((course) => course.id === id) ??
+    null;
 
   return (
     <CoursePlayer record={record} learnerName={access.name} />
