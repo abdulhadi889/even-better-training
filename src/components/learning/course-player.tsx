@@ -10,7 +10,7 @@ import { currentLearnerCanStudy } from "@/lib/payments";
 import { parseCourseOutline, parseExePackage, type CourseOutline } from "@/lib/course-outline";
 import type { ScormRecord } from "@/lib/scorm-library";
 import { cachedScormAssetUrl, courseAssetRoot } from "@/lib/scorm-assets";
-import { outlineFromStoredZip, storagePathForCourse } from "@/lib/course-zip";
+import { launchHtmlFromStoredZip, outlineFromStoredZip, storagePathForCourse } from "@/lib/course-zip";
 import { useScormSrc } from "@/spa/hooks/use-scorm-src";
 
 async function launchUrl(id: string, href: string) {
@@ -33,8 +33,12 @@ export function CoursePlayer({
   const [fallback, setFallback] = useState(false);
   const [missing, setMissing] = useState(false);
   const [root, setRoot] = useState("");
+  const [zipLaunchSrc, setZipLaunchSrc] = useState("");
   const [allowed, setAllowed] = useState<boolean | null>(null);
-  const launchPath = fallback && record?.launchHref ? `${root}${record.launchHref.replace(/^\/+/, "")}` : null;
+  const launchPath =
+    !zipLaunchSrc && fallback && record?.launchHref
+      ? `${root}${record.launchHref.replace(/^\/+/, "")}`
+      : null;
   const launchSrc = useScormSrc(record?.id ?? "", launchPath);
 
   useEffect(() => {
@@ -70,6 +74,7 @@ export function CoursePlayer({
     setFallback(false);
     setMissing(false);
     setRoot("");
+    setZipLaunchSrc("");
     setOutline(null);
     let cancelled = false;
     const created: string[] = [];
@@ -106,6 +111,17 @@ export function CoursePlayer({
           setOutline(packed);
           return;
         }
+        const launchBlob = await launchHtmlFromStoredZip(
+          storagePath,
+          record.launchHref || "training.htm",
+          created,
+        );
+        if (cancelled) return;
+        if (launchBlob) {
+          setZipLaunchSrc(launchBlob);
+          setFallback(true);
+          return;
+        }
       }
       if (record.launchHref) {
         const launch = await fetch(await launchUrl(record.id, `${base}${record.launchHref.replace(/^\/+/, "")}`));
@@ -121,6 +137,7 @@ export function CoursePlayer({
     });
     return () => {
       cancelled = true;
+      for (const url of created) URL.revokeObjectURL(url);
     };
   }, [record]);
 
@@ -156,7 +173,7 @@ export function CoursePlayer({
 
   if (!record) {
     return (
-      <main className="course-player grid place-items-center">
+      <main className="course-player grid place-items-center" style={{ gridTemplateColumns: "1fr" }}>
         <div className="text-center">
           <p className="font-heading text-2xl text-[#1c1915]">Course not found</p>
           <Link href="/student/courses" className="mt-4 inline-block font-bold text-[#8a5a12] underline">
@@ -312,14 +329,22 @@ export function CoursePlayer({
         ) : missing ? (
           <div className="grid h-full place-items-center px-6 text-center">
             <div>
-              <p className="font-heading text-2xl text-[#1c1915]">This course could not be opened</p>
+              <p className="font-heading text-2xl text-[#1c1915]">Course not found</p>
               <p className="mx-auto mt-3 max-w-md text-sm text-[#5c5346]">
-                The lesson file is not available. Please ask an admin to upload this course bundle again.
+                The lesson files for this course are missing. Ask an admin to upload the SCORM bundle again.
               </p>
+              <Link href="/student/courses" className="mt-4 inline-block font-bold text-[#8a5a12] underline">
+                Back to my courses
+              </Link>
             </div>
           </div>
-        ) : fallback && launchSrc ? (
-          <iframe title={record.title} src={launchSrc} allow="autoplay; fullscreen" className="h-full w-full border-0 bg-white" />
+        ) : fallback && (zipLaunchSrc || launchSrc) ? (
+          <iframe
+            title={record.title}
+            src={zipLaunchSrc || launchSrc}
+            allow="autoplay; fullscreen"
+            className="h-full w-full border-0 bg-white"
+          />
         ) : (
           <div className="grid h-full place-items-center">
             <p className="text-sm font-semibold text-[#5c5346]">Opening the first module…</p>

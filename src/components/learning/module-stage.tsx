@@ -136,7 +136,7 @@ function Quiz({
 
 function withRoot(root: string, path?: string | null) {
   if (!path) return null;
-  if (/^https?:/i.test(path)) return path;
+  if (/^(blob:|https?:|data:)/i.test(path)) return path;
   return `${root}${path.replace(/^\/+/, "")}`;
 }
 

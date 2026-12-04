@@ -24,8 +24,9 @@ function blobUrl(file: PackedFile, created: string[]) {
 
 function rewriteHtml(html: string, files: PackedFile[], created: string[]) {
   return html.replace(/\b(src|href)=(["'])([^"']+)\2/gi, (full, attr, quote, value) => {
-    if (/^(https?:|blob:|data:|#|mailto:)/i.test(value)) return full;
-    const file = findPacked(files, value);
+    if (/^(https?:|blob:|data:|#|mailto:|javascript:)/i.test(value)) return full;
+    const clean = value.split(/[?#]/)[0] || "";
+    const file = findPacked(files, clean);
     if (!file) return full;
     return `${attr}=${quote}${blobUrl(file, created)}${quote}`;
   });
@@ -48,6 +49,13 @@ function withPackedMedia(outline: CourseOutline, files: PackedFile[], created: s
   };
 }
 
+async function downloadZipFiles(storagePath: string) {
+  const supabase = createClient();
+  const { data, error } = await supabase.storage.from("scorm").download(storagePath);
+  if (error || !data) return null;
+  return extractZip(new Uint8Array(await data.arrayBuffer()));
+}
+
 export async function storagePathForCourse(courseId: string) {
   const supabase = createClient();
   const { data, error } = await supabase
@@ -55,16 +63,22 @@ export async function storagePathForCourse(courseId: string) {
     .select("storage_path")
     .eq("id", courseId)
     .maybeSingle();
-  if (error || !data?.storage_path) return "";
-  return String(data.storage_path);
+  if (!error && data?.storage_path) return String(data.storage_path);
+
+  // Fallback: find "{courseId}.zip" anywhere under the scorm bucket via package rows.
+  const { data: rows } = await supabase
+    .from("scorm_packages")
+    .select("storage_path")
+    .ilike("storage_path", `%/${courseId}.zip`)
+    .limit(1);
+  if (rows?.[0]?.storage_path) return String(rows[0].storage_path);
+  return "";
 }
 
 /** Play a course from the original zip when the unpacked copies are missing. */
 export async function outlineFromStoredZip(storagePath: string, created: string[]) {
-  const supabase = createClient();
-  const { data, error } = await supabase.storage.from("scorm").download(storagePath);
-  if (error || !data) return null;
-  const files = await extractZip(new Uint8Array(await data.arrayBuffer()));
+  const files = await downloadZipFiles(storagePath);
+  if (!files) return null;
   const information = findPacked(files, "xml/information.xml");
   if (information) {
     const parsed = parseCourseOutline(new TextDecoder("utf-8").decode(information.data));
@@ -76,4 +90,24 @@ export async function outlineFromStoredZip(storagePath: string, created: string[
     if (parsed?.slides.length) return withPackedMedia(parsed, files, created);
   }
   return null;
+}
+
+/** Build a playable HTML blob URL from the zip launch file (training.htm / index.html). */
+export async function launchHtmlFromStoredZip(
+  storagePath: string,
+  launchHref: string,
+  created: string[],
+) {
+  const files = await downloadZipFiles(storagePath);
+  if (!files) return null;
+  const launch =
+    findPacked(files, launchHref) ||
+    findPacked(files, "training.htm") ||
+    findPacked(files, "index.html") ||
+    findPacked(files, "index.htm");
+  if (!launch) return null;
+  const html = rewriteHtml(new TextDecoder("utf-8").decode(launch.data), files, created);
+  const url = URL.createObjectURL(new Blob([html], { type: "text/html; charset=utf-8" }));
+  created.push(url);
+  return url;
 }

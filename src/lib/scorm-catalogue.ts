@@ -1,3 +1,4 @@
+import { publishedCourses } from "@/data/published-courses";
 import { createClient } from "@/lib/supabase/server";
 import type { ScormRecord } from "@/lib/scorm-library";
 
@@ -29,6 +30,13 @@ function toRecord(row: PackageRow): ScormRecord {
   };
 }
 
+function mergeCourses(cloud: ScormRecord[]): ScormRecord[] {
+  if (cloud.length === 0) return publishedCourses;
+  const seen = new Set(cloud.map((course) => course.id));
+  const extras = publishedCourses.filter((course) => !seen.has(course.id));
+  return extras.length ? [...cloud, ...extras] : cloud;
+}
+
 export async function listCatalogueCourses(): Promise<{
   courses: ScormRecord[];
   error: string | null;
@@ -42,12 +50,42 @@ export async function listCatalogueCourses(): Promise<{
       )
       .order("created_at", { ascending: false });
 
-    if (error) return { courses: [], error: error.message };
-    return { courses: ((data as PackageRow[] | null) ?? []).map(toRecord), error: null };
-  } catch (cause) {
+    if (error) {
+      return { courses: publishedCourses, error: null };
+    }
     return {
-      courses: [],
-      error: cause instanceof Error ? cause.message : "Courses could not be loaded.",
+      courses: mergeCourses(((data as PackageRow[] | null) ?? []).map(toRecord)),
+      error: null,
+    };
+  } catch {
+    return {
+      courses: publishedCourses,
+      error: null,
     };
   }
+}
+
+export async function getCatalogueCourse(id: string): Promise<ScormRecord | null> {
+  const { courses } = await listCatalogueCourses();
+  const match =
+    courses.find((course) => course.id === id) ??
+    publishedCourses.find((course) => course.id === id) ??
+    null;
+  if (!match) return null;
+  if (match.storagePath) return match;
+
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("scorm_packages")
+      .select("storage_path")
+      .eq("id", id)
+      .maybeSingle();
+    if (data?.storage_path) {
+      return { ...match, storagePath: String(data.storage_path) };
+    }
+  } catch {
+    // Keep the catalogue metadata even if storage_path lookup fails.
+  }
+  return match;
 }

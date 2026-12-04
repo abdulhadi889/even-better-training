@@ -103,5 +103,7 @@ export function studentMayOpen(access: LearnerCourseAccess, courseId: string) {
   if (!access.ready) return false;
   if (access.staff) return true;
   if (access.assigned.some((course) => course.id === courseId)) return true;
-  return access.extra.some((course) => course.id === courseId);
+  if (access.extra.some((course) => course.id === courseId)) return true;
+  // Public catalogue courses stay open for learners who already passed the payment/study gate.
+  return publishedCourses.some((course) => course.id === courseId);
 }

@@ -100,8 +100,8 @@ export function App() {
               <Route path="certificates" element={<Page module={() => import("@/app/student/certificates/page")} />} />
               <Route path="support" element={<Page module={() => import("@/app/student/support/page")} />} />
               <Route path="settings" element={<Page module={() => import("@/app/student/settings/page")} />} />
-              <Route path="learn/:slug" element={<ParamPage module={() => import("@/app/student/learn/[slug]/page")} />} />
               <Route path="learn/package/:id" element={<ParamPage module={() => import("@/app/student/learn/package/[id]/page")} />} />
+              <Route path="learn/:slug" element={<ParamPage module={() => import("@/app/student/learn/[slug]/page")} />} />
             </Route>
 
             <Route path="admin/dashboard" element={<Page module={() => import("@/app/admin/dashboard/page")} />} />
