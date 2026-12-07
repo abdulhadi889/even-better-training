@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MediaBar, NarrationBar } from "@/components/learning/media-bar";
 import { isGenericNarrator, spokenWords, type CourseSlide, type QuizQuestion } from "@/lib/course-outline";
 import { useScormSrc, useScormSrcList } from "@/spa/hooks/use-scorm-src";
@@ -153,6 +153,9 @@ export function ModuleStage({
 }) {
   const tracks = [slide.audio, ...slide.narration].filter(Boolean) as string[];
   const portrait = Boolean(slide.video && isGenericNarrator(slide.video));
+  // A presenter clip on a screen without narration is that screen's voice, as in the original course.
+  const presenterSpeaks = portrait && tracks.length === 0;
+  const presenterRef = useRef<HTMLVideoElement>(null);
   const waitsForMedia = Boolean(slide.video || tracks.length || slide.html);
   const [mediaDone, setMediaDone] = useState(!waitsForMedia);
   const [quizDone, setQuizDone] = useState(slide.questions.length === 0);
@@ -163,6 +166,16 @@ export function ModuleStage({
   useEffect(() => {
     if (mediaDone && quizDone) onReady();
   }, [mediaDone, onReady, quizDone]);
+
+  useEffect(() => {
+    const video = presenterRef.current;
+    if (!video || !presenterSpeaks) return;
+    // If the browser blocks sound before the learner has clicked, play muted so the screen still finishes.
+    void video.play().catch(() => {
+      video.muted = true;
+      void video.play().catch(() => setMediaDone(true));
+    });
+  }, [presenterSpeaks, videoSrc]);
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-[#efe8dc]">
@@ -181,10 +194,13 @@ export function ModuleStage({
               {portrait && videoSrc ? (
                 <video
                   key={slide.video}
+                  ref={presenterRef}
                   src={videoSrc}
-                  muted
-                  autoPlay
+                  muted={!presenterSpeaks}
+                  autoPlay={!presenterSpeaks}
                   playsInline
+                  onEnded={presenterSpeaks ? () => setMediaDone(true) : undefined}
+                  onError={presenterSpeaks ? () => setMediaDone(true) : undefined}
                   className="mb-4 aspect-[3/4] w-36 rounded-2xl object-cover sm:float-right sm:mb-2 sm:ml-5 sm:w-48"
                 />
               ) : null}
@@ -196,7 +212,7 @@ export function ModuleStage({
               ) : null}
               <div className="clear-both" />
             </div>
-            {slide.video && !portrait ? null : (
+            {(slide.video && !portrait) || presenterSpeaks ? null : (
               <div className="px-5 pb-2 sm:px-6">
                 <NarrationBar
                   key={tracks.join("|") || slide.html.slice(0, 48)}

@@ -183,8 +183,9 @@ export function parseCourseOutline(xml: string): CourseOutline {
     const video = lessonVideo || narratorFile;
     const audio = mediaPath(audioNode);
     const narration = blocks
-      .filter((node) => /^(preface|content)(_\d+)?$/.test(node.tagName.toLowerCase()))
-      .map((node) => narrationFile(node.textContent || "", voice))
+      // Only blocks the author marked auto_narrator have a narration file in the package.
+      .filter((node) => /^(preface|content)(_\d+)?$/.test(node.tagName.toLowerCase()) && node.getAttribute("auto_narrator") === "true")
+      .map((node) => narrationFile(node.textContent || "", node.getAttribute("voice") || voice))
       .filter((path, index, all) => path && all.indexOf(path) === index);
     const image = imagePath(background);
     if (!html && !video && !audio && narration.length === 0 && !image && questions.length === 0) continue;

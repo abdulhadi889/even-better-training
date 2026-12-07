@@ -39,10 +39,14 @@ export async function requirePortalAccess(portal: Portal) {
   } = await supabase.auth.getUser();
 
   if (!user) {
+    // A second check can run after the URL already moved to the login page; keep its next instead of nesting it.
+    const onLogin = typeof window !== "undefined" && window.location.pathname === config.loginPath;
     const here =
-      typeof window !== "undefined"
-        ? `${window.location.pathname}${window.location.search}`
-        : config.dashboardPath;
+      typeof window === "undefined"
+        ? config.dashboardPath
+        : onLogin
+          ? new URLSearchParams(window.location.search).get("next") || config.dashboardPath
+          : `${window.location.pathname}${window.location.search}`;
     redirect(`${config.loginPath}?next=${encodeURIComponent(here)}`);
   }
 
