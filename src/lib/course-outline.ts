@@ -177,7 +177,15 @@ export function parseCourseOutline(xml: string): CourseOutline {
     const questions = [...screen.getElementsByTagName("Question")]
       .map(questionFrom)
       .filter((question): question is QuizQuestion => Boolean(question));
-    const html = content.replace(/<script[\s\S]*?<\/script>/gi, "");
+    // Course text is shown on the site itself, so drop anything in an uploaded package that could run code.
+    const html = content
+      .replace(/<script[\s\S]*?<\/script>/gi, "")
+      .replace(/<\/?(script|iframe|object|embed|form|base|meta|link)\b[^>]*>/gi, "")
+      .replace(/<[^>]+>/g, (tag) =>
+        tag
+          .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+          .replace(/\b(href|src)\s*=\s*(["'])\s*(javascript|vbscript|data:text\/html)[^"']*\2/gi, "$1=$2#$2"),
+      );
     const narratorFile = mediaPath(narrator);
     const lessonVideo = mediaPath(videoNode);
     const video = lessonVideo || narratorFile;

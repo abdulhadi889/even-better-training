@@ -16,7 +16,7 @@ import {
   saveScormPackage,
   type ScormRecord,
 } from "@/lib/scorm-library";
-import { extractZip, readScormPackage, type ScormPackageInfo } from "@/lib/scorm-package";
+import { readScormPackage, type ScormPackageInfo } from "@/lib/scorm-package";
 
 function formatSize(bytes: number) {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -104,11 +104,11 @@ export function ScormUploader({ title }: { title: string }) {
     setBusy(true);
     let local: ScormRecord | null = null;
     try {
-      const info = await readScormPackage(file);
+      // The whole zip is checked and unpacked first, so a bad file never leaves a half-saved course.
+      const { info, files } = await readScormPackage(file);
       const id = crypto.randomUUID();
       local = await saveScormPackage(packageInput(id, info, file, file.name));
       const cloud = await saveScormToCloud(packageInput(id, info, file, file.name));
-      const files = await extractZip(new Uint8Array(await file.arrayBuffer()));
       await uploadUnpackedCourse(id, files);
       setPackages((current) => [cloud, ...current.filter((row) => row.id !== id)]);
       setSaved(cloud);
@@ -169,7 +169,7 @@ export function ScormUploader({ title }: { title: string }) {
             {busy ? "Saving course bundle…" : "Upload course bundle (.zip)"}
           </span>
           <span className="mt-1 text-sm text-[#cbbfae]">
-            SCORM 1.2 / 2004 zip only. Up to 80 MB. Details are filled in automatically.
+            SCORM 1.2 / 2004 zip only. Up to 150 MB. Details are filled in automatically.
           </span>
           <input
             type="file"
@@ -193,7 +193,7 @@ export function ScormUploader({ title }: { title: string }) {
             </p>
             <p className="mt-2 font-heading text-lg text-[#f4efe6]">{saved.title}</p>
             <p className="mt-1 text-sm text-[#cbbfae]">
-              SCORM {saved.scormVersion} · {saved.lessons?.length ?? 0} lessons · opens{" "}
+              SCORM {saved.scormVersion} · {saved.lessons?.length ?? 0} {saved.lessons?.length === 1 ? "lesson" : "lessons"} · opens{" "}
               {saved.launchHref}
             </p>
             {saved.description ? (

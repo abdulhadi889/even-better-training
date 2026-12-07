@@ -4,25 +4,55 @@ import { useState } from "react";
 import { bankTransfer, packageById, type StudyPackageId } from "@/config/packages";
 import { submitPaymentProof } from "@/lib/payments";
 
+/** Stays under the payment_proofs insert policy limit of 1,800,000 characters. */
+const MAX_STORED = 1_750_000;
+const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+
+/** What the file really is, from its first bytes; the name and the browser's type can lie. */
+function sniff(head: Uint8Array) {
+  const text = String.fromCharCode(...head.subarray(0, 12));
+  if (text.startsWith("%PDF-")) return "pdf";
+  if (head[0] === 0x89 && text.slice(1, 4) === "PNG") return "image";
+  if (head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff) return "image";
+  if (text.startsWith("GIF8")) return "image";
+  if (text.startsWith("RIFF") && text.slice(8, 12) === "WEBP") return "image";
+  if (text.startsWith("BM")) return "image";
+  return null;
+}
+
 async function proofData(file: File) {
-  const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-  if (isPdf) {
+  if (file.size === 0) throw new Error("That file is empty. Choose the receipt again.");
+  const kind = sniff(new Uint8Array(await file.slice(0, 12).arrayBuffer()));
+  const namedPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+  if (kind === "pdf") {
     if (file.size > 900_000) {
       throw new Error("That receipt is too large. Upload a screenshot, or a PDF under 900 KB.");
     }
     const bytes = new Uint8Array(await file.arrayBuffer());
     let binary = "";
-    for (const byte of bytes) binary += String.fromCharCode(byte);
+    for (let index = 0; index < bytes.length; index += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
+    }
     return `data:application/pdf;base64,${btoa(binary)}`;
   }
-  if (!file.type.startsWith("image/")) {
-    throw new Error("Upload a transaction receipt or screenshot (image or PDF).");
+  if (namedPdf) throw new Error("That file is not a real PDF. Upload the original receipt PDF or a screenshot.");
+  if (/heic|heif/i.test(file.type) || /\.(heic|heif)$/i.test(file.name)) {
+    throw new Error("iPhone HEIC photos cannot be read here. Take a screenshot of the receipt (PNG or JPG) and upload that.");
   }
+  if (kind !== "image") {
+    throw new Error("Upload the receipt as a PNG, JPG, GIF, WebP or PDF. This file is not one of those, whatever its name says.");
+  }
+  if (file.size > MAX_IMAGE_BYTES) throw new Error("That image is larger than 15 MB. Upload a smaller screenshot.");
   return shrinkScreenshot(file);
 }
 
 async function shrinkScreenshot(file: File) {
-  const bitmap = await createImageBitmap(file);
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    throw new Error("This image is damaged and could not be opened. Take a new screenshot and upload that.");
+  }
   const scale = Math.min(1, 1100 / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
@@ -30,7 +60,11 @@ async function shrinkScreenshot(file: File) {
   const context = canvas.getContext("2d");
   if (!context) throw new Error("The screenshot could not be prepared.");
   context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/jpeg", 0.72);
+  bitmap.close();
+  // Re-drawing keeps only the pixels, so nothing hidden in the original file is stored.
+  const data = canvas.toDataURL("image/jpeg", 0.72);
+  if (!data.startsWith("data:image/jpeg")) throw new Error("The screenshot could not be prepared.");
+  return data;
 }
 
 export function PaymentForm({ packageId }: { packageId: StudyPackageId }) {
@@ -53,6 +87,9 @@ export function PaymentForm({ packageId }: { packageId: StudyPackageId }) {
     setMessage("");
     try {
       const screenshot = await proofData(file);
+      if (screenshot.length > MAX_STORED) {
+        throw new Error("That receipt is too large to send. Upload a smaller screenshot.");
+      }
       await submitPaymentProof({
         payerName: name,
         email,
@@ -128,8 +165,11 @@ export function PaymentForm({ packageId }: { packageId: StudyPackageId }) {
             <input
               required
               type="file"
-              accept="image/*,.pdf,application/pdf"
-              onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+              accept="image/png,image/jpeg,image/gif,image/webp,image/bmp,.pdf,application/pdf"
+              onChange={(event) => {
+                setFile(event.target.files?.[0] ?? null);
+                setMessage("");
+              }}
               className="sr-only"
             />
           </label>

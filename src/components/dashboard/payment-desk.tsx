@@ -5,6 +5,19 @@ import { bankTransfer } from "@/config/packages";
 import { listPaymentProofs, type PaymentProof } from "@/lib/payments";
 import { reviewPaymentAction } from "@/features/payments/review-actions";
 
+/** Browsers block opening data: links in a new tab, so open the receipt from a blob instead. */
+function openPdf(dataUrl: string) {
+  try {
+    const binary = atob(dataUrl.slice(dataUrl.indexOf(",") + 1));
+    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+    window.open(url, "_blank", "noopener");
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } catch {
+    window.alert("This receipt file is damaged and could not be opened.");
+  }
+}
+
 export function PaymentDesk() {
   const [rows, setRows] = useState<PaymentProof[] | null>(null);
   const [error, setError] = useState("");
@@ -66,14 +79,18 @@ export function PaymentDesk() {
               {bankTransfer.method} · {row.reference || bankTransfer.paypalEmail}
             </p>
             {row.note ? <p className="mt-2 text-sm text-[#f4efe6]">{row.note}</p> : null}
-            {row.screenshot?.startsWith("data:application/pdf") ? (
-              <a href={row.screenshot} target="_blank" rel="noreferrer" className="mt-4 inline-block font-bold text-[#e4c39a] underline">
+            {row.screenshot.startsWith("data:application/pdf;base64,") ? (
+              <button type="button" onClick={() => openPdf(row.screenshot)} className="mt-4 inline-block font-bold text-[#e4c39a] underline">
                 Open payment receipt
-              </a>
-            ) : row.screenshot ? (
+              </button>
+            ) : /^data:image\/(jpeg|png|gif|webp|bmp);base64,/.test(row.screenshot) ? (
               // The proof is a receipt or screenshot the payer uploaded.
               // eslint-disable-next-line @next/next/no-img-element
               <img src={row.screenshot} alt="Payment proof" className="mt-4 max-h-80 rounded-xl border border-white/10" />
+            ) : row.screenshot ? (
+              <p className="mt-4 text-sm font-semibold text-[#fb7185]">
+                This proof is not an image or PDF, so it is not shown. Do not approve from it; ask the payer for a new receipt.
+              </p>
             ) : (
               <p className="mt-4 text-sm font-semibold text-[#fb7185]">No payment proof was attached.</p>
             )}
