@@ -63,7 +63,7 @@ export function CatalogueFilters() {
               {course.description || "SCORM course bundle ready to start after enrolment."}
             </p>
             <p className="mt-4 text-xs font-bold tracking-[0.14em] text-slate-500 uppercase">
-              {course.lessons?.length ?? 0} modules · Bundle package
+              {course.lessons?.length ?? 0} {course.lessons?.length === 1 ? "module" : "modules"} · Bundle package
             </p>
             <p className="mt-4 flex flex-wrap items-end gap-3">
               <span className="rounded-full bg-[#9f1239] px-2.5 py-1 text-xs font-bold text-white">

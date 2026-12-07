@@ -34,6 +34,8 @@ export function CoursePlayer({
   const [missing, setMissing] = useState(false);
   const [root, setRoot] = useState("");
   const [zipLaunchSrc, setZipLaunchSrc] = useState("");
+  // On phones the module list is folded away so the lesson gets the screen.
+  const [modulesOpen, setModulesOpen] = useState(false);
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const launchPath =
     !zipLaunchSrc && fallback && record?.launchHref
@@ -231,7 +233,7 @@ export function CoursePlayer({
   }
 
   return (
-    <main className="course-player">
+    <main className="course-player" data-modules={modulesOpen ? "open" : "closed"}>
       <aside className="flex min-h-0 flex-col border-r border-[#e4d7c4] bg-[#fffdf8]">
         <div className="border-b border-[#e4d7c4] px-4 py-4">
           <div className="flex items-center justify-between gap-3">
@@ -247,13 +249,22 @@ export function CoursePlayer({
               {fullscreen ? "Exit" : "Full screen"}
             </button>
           </div>
-          <p className="mt-3 text-[11px] font-bold tracking-[0.16em] text-[#8a5a12] uppercase">Start courses</p>
-          <h1 className="mt-1 font-heading text-xl leading-tight text-[#1c1915]">{record.title}</h1>
-          <p className="mt-2 text-xs text-[#5c5346]">
+          <p className="mt-3 text-[11px] font-bold tracking-[0.16em] text-[#8a5a12] uppercase max-[800px]:hidden">Start courses</p>
+          <h1 className="mt-1 font-heading text-xl leading-tight text-[#1c1915] max-[800px]:mt-2 max-[800px]:text-base">{record.title}</h1>
+          <p className="mt-2 text-xs text-[#5c5346] max-[800px]:hidden">
             {modules.length ? `${modules.length} modules. Only the current one is loaded.` : "Opening the course"}
           </p>
+          <button
+            type="button"
+            className="course-modules-toggle mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[#e4d7c4] px-3 text-xs font-bold text-[#14332f]"
+            aria-expanded={modulesOpen}
+            onClick={() => setModulesOpen((open) => !open)}
+          >
+            {modulesOpen ? "Hide modules" : `Module ${moduleIndex + 1} of ${modules.length || "…"}`}
+            <ChevronRight className={`size-3.5 transition ${modulesOpen ? "-rotate-90" : "rotate-90"}`} />
+          </button>
         </div>
-        <ol className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-3">
+        <ol className="course-modules min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-3">
           {modules.map((title, item) => {
             const current = outline ? item === moduleIndex : item === 0;
             const finished = outline
@@ -267,7 +278,10 @@ export function CoursePlayer({
                 <button
                   type="button"
                   disabled={!openable}
-                  onClick={() => openModule(item)}
+                  onClick={() => {
+                    openModule(item);
+                    setModulesOpen(false);
+                  }}
                   className={`flex w-full items-start gap-3 rounded-2xl px-3 py-3 text-left ${current ? "bg-[#f3ecdf]" : ""} disabled:cursor-default`}
                 >
                   <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-[#14332f] text-xs font-bold text-[#fffdf8]">
@@ -283,7 +297,7 @@ export function CoursePlayer({
             );
           })}
         </ol>
-        <div className="border-t border-[#e4d7c4] px-4 py-4">
+        <div className="course-modules border-t border-[#e4d7c4] px-4 py-4">
           <CompleteCourse
             courseKey={`scorm:${record.id}`}
             courseTitle={record.title}

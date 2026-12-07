@@ -39,7 +39,7 @@ export function CourseCatalogue({
           <div className="p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <p className="text-[11px] font-bold tracking-[0.18em] text-[#e4c39a] uppercase">
-                SCORM {course.scormVersion || "1.2"} · {course.lessons?.length ?? 0} lessons
+                SCORM {course.scormVersion || "1.2"} · {course.lessons?.length ?? 0} {course.lessons?.length === 1 ? "lesson" : "lessons"}
               </p>
               <span className="rounded-full border border-[#d4a574]/30 px-3 py-1 text-xs font-semibold text-[#f3e2c8]">
                 {formatCourseSize(course.size)}

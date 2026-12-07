@@ -53,7 +53,7 @@ export function CourseLibrary({
                 <div className="p-5 sm:p-6">
                   <p className="text-[11px] font-bold tracking-[0.18em] text-[#e4c39a] uppercase">
                     {value >= 100 ? "Completed" : value > 0 ? "In progress" : "Ready to start"} ·{" "}
-                    {course.lessons?.length ?? 0} modules
+                    {course.lessons?.length ?? 0} {course.lessons?.length === 1 ? "module" : "modules"}
                   </p>
                   <h2 className="mt-3 font-heading text-2xl text-[#f4efe6]">{course.title}</h2>
                   {course.description ? (

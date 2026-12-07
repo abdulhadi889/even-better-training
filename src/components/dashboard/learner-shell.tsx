@@ -27,6 +27,7 @@ export function LearnerShell({
   children: React.ReactNode;
 }) {
   const [textScale, setTextScale] = useState(100);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <div className="portal-app min-h-svh lg:grid lg:grid-cols-[272px_minmax(0,1fr)]" style={{ fontSize: `${textScale}%` }}>
@@ -45,8 +46,8 @@ export function LearnerShell({
 
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-[#d4a574]/25 bg-[#0b1011]/92 px-4 py-3 backdrop-blur-md lg:px-8">
-          <div className="flex items-center gap-3 lg:hidden">
-            <Sheet>
+          <div className="flex min-w-0 items-center gap-3 lg:hidden">
+            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger
                 className={cn(
                   buttonVariants({ variant: "outline", size: "icon" }),
@@ -63,21 +64,26 @@ export function LearnerShell({
                   </SheetTitle>
                 </SheetHeader>
                 <div className="mt-6">
-                  <PortalNav items={learnerNav} label="Learner" />
+                  <PortalNav items={learnerNav} label="Learner" onNavigate={() => setMenuOpen(false)} />
+                </div>
+                <div className="mt-6 border-t border-[#d4a574]/20 px-3 pt-4">
+                  <p className="text-sm font-semibold text-[#f4efe6]">{name}</p>
+                  <p className="mt-1 text-xs break-all text-[#cbbfae]">{email}</p>
+                  <SignOutButton className="mt-3 min-h-10 text-sm font-semibold text-[#e4c39a] disabled:opacity-60" />
                 </div>
               </SheetContent>
             </Sheet>
             <BrandLockup href="/student/dashboard" compact />
           </div>
           <p className="hidden text-sm text-[#cbbfae] lg:block">{name}</p>
-          <div className="ml-auto flex items-center gap-1" aria-label="Accessibility tools">
-            <button type="button" className="rounded-full px-2 py-1.5 text-[#f4efe6] hover:bg-white/5" aria-label="Increase text size" onClick={() => setTextScale((value) => Math.min(130, value + 10))}>
+          <div className="ml-auto flex shrink-0 items-center" aria-label="Accessibility tools">
+            <button type="button" className="grid size-10 place-items-center rounded-full text-[#f4efe6] hover:bg-white/5" aria-label="Increase text size" onClick={() => setTextScale((value) => Math.min(130, value + 10))}>
               <Plus className="size-4" />
             </button>
-            <button type="button" className="rounded-full px-2 py-1.5 text-[#f4efe6] hover:bg-white/5" aria-label="Decrease text size" onClick={() => setTextScale((value) => Math.max(90, value - 10))}>
+            <button type="button" className="grid size-10 place-items-center rounded-full text-[#f4efe6] hover:bg-white/5" aria-label="Decrease text size" onClick={() => setTextScale((value) => Math.max(90, value - 10))}>
               <Minus className="size-4" />
             </button>
-            <Link href="/student/support" prefetch className="rounded-full px-2 py-1.5 text-[#f4efe6] hover:bg-white/5" aria-label="Help">
+            <Link href="/student/support" prefetch className="grid size-10 place-items-center rounded-full text-[#f4efe6] hover:bg-white/5" aria-label="Help">
               <HelpCircle className="size-4" />
             </Link>
           </div>
@@ -99,8 +105,8 @@ export function LearnerShell({
 function BrandLockup({ href, compact = false }: { href: string; compact?: boolean }) {
   return (
     <Link href={href} className="inline-flex min-w-0 items-center gap-2.5">
-      <LogoMark className={cn(compact ? "size-12" : "size-16")} />
-      <span className="min-w-0 text-left">
+      <LogoMark className={cn(compact ? "size-10 shrink-0" : "size-16")} />
+      <span className={cn("min-w-0 text-left", compact && "max-[419px]:hidden")}>
         <span className={cn("block font-heading leading-none font-semibold tracking-tight whitespace-nowrap text-[#f7f3ea]", compact ? "text-sm" : "text-base")}>
           {brand.logoName}
         </span>

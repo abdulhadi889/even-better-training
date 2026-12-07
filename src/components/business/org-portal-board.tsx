@@ -278,7 +278,7 @@ function OverviewPanels({
               <p className="text-[10px] tracking-wide text-teal-300/80 uppercase">Seats</p>
             </div>
           </div>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 basis-56">
             <p className="font-heading text-2xl text-[#f4efe6]">
               {insights.activeSeats} of {workspace.seatLimit} seats allocated
             </p>
@@ -481,7 +481,7 @@ function PeopleAllocator({
             {!list.length ? (
               <tr>
                 <td colSpan={6} className="py-6 text-sm text-[#9fc9c2]">
-                  No staff invited yet. Add the first person above.
+                  <span className="sticky left-0 block max-w-[17rem] sm:max-w-none">No staff invited yet. Add the first person above.</span>
                 </td>
               </tr>
             ) : null}

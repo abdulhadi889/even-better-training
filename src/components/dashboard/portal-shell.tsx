@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { Menu } from "lucide-react";
 import { brand, adminNav, trainerNav } from "@/config/brand";
 import { LogoMark } from "@/components/marketing/logo";
@@ -32,6 +33,7 @@ export function PortalShell({
   portal?: "admin" | "instructor";
   children: React.ReactNode;
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const nav = portal === "instructor" ? trainerNav : adminNav;
   const home = portal === "instructor" ? "/instructor/dashboard" : "/admin/dashboard";
 
@@ -59,7 +61,7 @@ export function PortalShell({
 
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-[#d4a574]/25 bg-[#0b1011]/92 px-4 py-3 backdrop-blur-md lg:hidden">
-          <Sheet>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
               className={cn(buttonVariants({ variant: "outline", size: "icon" }), "border-[#d4a574]/40 bg-transparent text-[#f4efe6]")}
               aria-label="Open menu"
@@ -71,7 +73,12 @@ export function PortalShell({
                 <SheetTitle className="text-left text-base text-[#f4efe6]">{brand.logoName}</SheetTitle>
               </SheetHeader>
               <div className="mt-6">
-                <PortalNav items={nav} label={product} />
+                <PortalNav items={nav} label={product} onNavigate={() => setMenuOpen(false)} />
+              </div>
+              <div className="mt-6 border-t border-[#d4a574]/20 px-3 pt-4">
+                <p className="text-sm font-semibold text-[#f4efe6]">{title}</p>
+                <p className="mt-1 text-xs break-all text-[#cbbfae]">{email}</p>
+                <SignOutButton className="mt-3 min-h-10 text-sm font-semibold text-[#e4c39a] disabled:opacity-60" />
               </div>
             </SheetContent>
           </Sheet>

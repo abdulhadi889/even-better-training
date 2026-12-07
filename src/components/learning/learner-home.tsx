@@ -72,7 +72,7 @@ export function LearnerHome({ name, courses }: { name: string; courses: ScormRec
               return (
                 <article key={course.id} className="portal-panel p-5">
                   <p className="text-[11px] font-bold tracking-[0.16em] text-[#e4c39a] uppercase">
-                    {course.lessons?.length ?? 0} lessons
+                    {course.lessons?.length ?? 0} {course.lessons?.length === 1 ? "lesson" : "lessons"}
                   </p>
                   <h3 className="mt-2 font-heading text-lg text-[#f4efe6]">{course.title}</h3>
                   <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">

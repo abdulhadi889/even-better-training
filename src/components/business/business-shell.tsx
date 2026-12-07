@@ -133,6 +133,11 @@ export function BusinessShell({
                   onNavigate={() => setMenuOpen(false)}
                 />
               </div>
+              <div className="mt-6 border-t border-teal-400/20 px-3 pt-4">
+                <p className="text-sm font-semibold text-[#f4efe6]">{name}</p>
+                <p className="mt-1 text-xs break-all text-[#9fc9c2]">{email}</p>
+                <SignOutButton className="mt-3 min-h-10 text-sm font-semibold text-teal-200 disabled:opacity-60" />
+              </div>
             </SheetContent>
           </Sheet>
           <p className="truncate text-sm font-semibold text-[#f4efe6]">{orgName}</p>

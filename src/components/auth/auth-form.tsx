@@ -164,7 +164,8 @@ export function AuthForm({
               />
               <button
                 type="button"
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-xs font-bold text-[#e4c39a] hover:text-white"
+                className="absolute top-1/2 right-1 inline-flex h-10 min-w-12 -translate-y-1/2 items-center justify-center rounded-lg px-2 text-xs font-bold text-[#e4c39a] hover:text-white"
+                aria-label={showPassword ? "Hide password" : "Show password"}
                 onClick={() => setShowPassword((open) => !open)}
               >
                 {showPassword ? "Hide" : "Show"}

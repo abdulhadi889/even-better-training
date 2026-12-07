@@ -201,12 +201,12 @@ export function ModuleStage({
                   playsInline
                   onEnded={presenterSpeaks ? () => setMediaDone(true) : undefined}
                   onError={presenterSpeaks ? () => setMediaDone(true) : undefined}
-                  className="mb-4 aspect-[3/4] w-36 rounded-2xl object-cover sm:float-right sm:mb-2 sm:ml-5 sm:w-48"
+                  className="float-right mb-2 ml-3 aspect-[3/4] w-24 rounded-2xl object-cover sm:ml-5 sm:w-48"
                 />
               ) : null}
               {slide.html ? (
                 <div
-                  className="[&_li]:my-1 [&_p]:my-3 [&_ul]:list-disc [&_ul]:pl-5"
+                  className="slide-html break-words [&_img]:h-auto [&_img]:max-w-full [&_li]:my-1 [&_p]:my-3 [&_ul]:list-disc [&_ul]:pl-5"
                   dangerouslySetInnerHTML={{ __html: slide.html }}
                 />
               ) : null}

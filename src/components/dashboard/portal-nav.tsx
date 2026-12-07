@@ -7,9 +7,12 @@ import { cn } from "@/lib/utils";
 export function PortalNav({
   items,
   label = "Portal",
+  onNavigate,
 }: {
   items: readonly { href: string; label: string }[];
   label?: string;
+  /** Called when a link is tapped, so a phone menu can close itself. */
+  onNavigate?: () => void;
 }) {
   const pathname = usePathname();
 
@@ -23,6 +26,7 @@ export function PortalNav({
             key={item.href}
             href={item.href}
             prefetch
+            onClick={onNavigate}
             className={cn(
               "rounded-xl px-3 py-2.5 text-sm font-semibold transition",
               active

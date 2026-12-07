@@ -503,7 +503,38 @@ html.course-open body {
 @media (max-width: 800px) {
   .course-player {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(180px, 34svh) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .course-player > aside {
+    max-height: 70svh;
+    border-right: 0;
+    border-bottom: 1px solid #e4d7c4;
+  }
+
+  /* The module list opens from its button so the lesson keeps the screen. */
+  .course-player:not([data-modules="open"]) .course-modules {
+    display: none;
+  }
+
+  /* Course text is authored with fixed desktop sizes; scale it for a phone. */
+  .slide-html [style*="font-size"] {
+    font-size: 1.0625rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .slide-html [style*="font-size: 3"],
+  .slide-html [style*="font-size:3"],
+  .slide-html [style*="font-size: 4"],
+  .slide-html [style*="font-size:4"] {
+    font-size: 1.5rem !important;
+    line-height: 1.2 !important;
+  }
+}
+
+@media (min-width: 801px) {
+  .course-modules-toggle {
+    display: none;
   }
 }
 
