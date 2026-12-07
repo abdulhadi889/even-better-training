@@ -212,7 +212,7 @@ export function ModuleStage({
               ) : null}
               <div className="clear-both" />
             </div>
-            {(slide.video && !portrait) || presenterSpeaks ? null : (
+            {(slide.video && !portrait) || presenterSpeaks || !trackSrcs ? null : (
               <div className="px-5 pb-2 sm:px-6">
                 <NarrationBar
                   key={tracks.join("|") || slide.html.slice(0, 48)}

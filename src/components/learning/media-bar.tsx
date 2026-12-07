@@ -206,6 +206,7 @@ export function NarrationBar({
   const modeRef = useRef<"audio" | "speech">("audio");
   const speechOffset = useRef(0);
   const speechStamp = useRef(0);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const mutedRef = useRef(false);
   const completeRef = useRef(onComplete);
   completeRef.current = onComplete;
@@ -273,8 +274,10 @@ export function NarrationBar({
     utterance.lang = "en-GB";
     utterance.rate = 1;
     utterance.volume = mutedRef.current ? 0 : 1;
+    utteranceRef.current = utterance;
     utterance.onend = () => {
-      if (finished.current) return;
+      // Cancelling a replaced utterance also fires end; only the current one finishes the screen.
+      if (finished.current || utteranceRef.current !== utterance) return;
       remember(estimate);
       finish();
     };
@@ -372,6 +375,7 @@ export function NarrationBar({
         audio.src = "";
       });
       clipsRef.current = [];
+      utteranceRef.current = null;
       window.speechSynthesis?.cancel();
     };
     // The narration files identify the screen. Spoken text is the fallback for that same screen.
