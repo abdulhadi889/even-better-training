@@ -151,7 +151,7 @@ export const faqs = [
   {
     question: "How do I get an accessible copy of a course?",
     answer:
-      "Email support@evenbettertraining.co.uk with “Accessibility” in the subject line. See /accessibility for our Equality Act / WCAG intent statement.",
+      "Email hello@evenbettertraining.co.uk with “Accessibility” in the subject line. See /accessibility for our Equality Act / WCAG intent statement.",
   },
 ];
 

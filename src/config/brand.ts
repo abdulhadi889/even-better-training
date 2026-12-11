@@ -15,7 +15,7 @@ export const brand = {
   poweredBy: "Even Better Services Ltd — online training.",
   description:
     "A modern LMS for Even Better Services Ltd delivering online e-learning, bulk licences, progress tracking, and completion certificates for learners, care providers, and employers.",
-  supportEmail: "support@evenbettertraining.co.uk",
+  supportEmail: "hello@evenbettertraining.co.uk",
   contactEmail: "hello@evenbettertraining.co.uk",
   phone: "+44 (0)161 000 0000",
   address: "United Kingdom",
