@@ -408,18 +408,15 @@ export function NarrationBar({
   function toggle() {
     if (modeRef.current === "speech") {
       if (playing) {
-        speechOffset.current += (performance.now() - speechStamp.current) / 1000;
-        window.speechSynthesis?.pause();
+        // speechSynthesis.pause() is ignored on Android, so stop the voice and resume from this point later.
+        const at = speechOffset.current + (performance.now() - speechStamp.current) / 1000;
+        utteranceRef.current = null;
+        window.speechSynthesis?.cancel();
+        remember(Math.min(durationRef.current, at));
         setPlaying(false);
         return;
       }
-      if (window.speechSynthesis?.paused) {
-        window.speechSynthesis.resume();
-        speechStamp.current = performance.now();
-        setPlaying(true);
-        return;
-      }
-      speakFrom(durationRef.current ? time / durationRef.current : 0);
+      speakFrom(durationRef.current ? Math.min(1, time / durationRef.current) : 0);
       return;
     }
     const clip = clipsRef.current[indexRef.current];
@@ -452,7 +449,8 @@ export function NarrationBar({
         setMuted(mutedRef.current);
         const clip = clipsRef.current[indexRef.current];
         if (clip) clip.muted = mutedRef.current;
-        if (modeRef.current === "speech") speakFrom(durationRef.current ? Math.min(1, time / durationRef.current) : 0);
+        // Restart speech at the new volume only while it is playing, so muting never starts a paused voice.
+        if (modeRef.current === "speech" && playing) speakFrom(durationRef.current ? Math.min(1, time / durationRef.current) : 0);
       }}
     />
   );
