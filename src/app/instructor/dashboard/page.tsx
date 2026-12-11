@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AllocationDesk } from "@/components/dashboard/allocation-desk";
 import { PortalShell } from "@/components/dashboard/portal-shell";
-import { demoLectures } from "@/data/lms-demo";
 import { requirePortalAccess } from "@/lib/portal-access";
+import { listCatalogueCourses } from "@/lib/scorm-catalogue";
+import { formatCourseSize } from "@/lib/scorm-library";
 
 export const instant = false;
 export const metadata: Metadata = { title: "Trainer dashboard" };
 
 export default async function InstructorDashboardPage() {
-  const access = await requirePortalAccess("instructor");
+  const [access, { courses }] = await Promise.all([requirePortalAccess("instructor"), listCatalogueCourses()]);
 
   return (
     <PortalShell
@@ -43,18 +44,19 @@ export default async function InstructorDashboardPage() {
           </Link>
         </div>
         <div className="mt-4 space-y-3">
-          {demoLectures.slice(0, 4).map((lecture) => (
+          {courses.slice(0, 4).map((course) => (
             <div
-              key={lecture.id}
+              key={course.id}
               className="flex items-center justify-between gap-3 border-b border-[#d4a574]/15 pb-3 text-sm last:border-0 last:pb-0"
             >
-              <div>
-                <p className="font-semibold text-[#f4efe6]">{lecture.title}</p>
-                <p className="text-[#cbbfae]">{lecture.courseTitle}</p>
+              <div className="min-w-0">
+                <p className="font-semibold text-[#f4efe6]">{course.title}</p>
+                <p className="text-[#cbbfae]">SCORM {course.scormVersion || "1.2"} · {formatCourseSize(course.size)}</p>
               </div>
-              <span className="capitalize text-[#d4a574]">{lecture.status}</span>
+              <span className="shrink-0 text-[#d4a574]">Published</span>
             </div>
           ))}
+          {!courses.length && <p className="text-sm text-[#cbbfae]">No courses uploaded yet.</p>}
         </div>
       </section>
     </PortalShell>

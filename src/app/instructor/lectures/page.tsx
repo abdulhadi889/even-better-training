@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PortalShell } from "@/components/dashboard/portal-shell";
-import { demoLectures } from "@/data/lms-demo";
 import { requirePortalAccess } from "@/lib/portal-access";
+import { listCatalogueCourses } from "@/lib/scorm-catalogue";
+import { formatCourseSize } from "@/lib/scorm-library";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +11,7 @@ export const instant = false;
 export const metadata: Metadata = { title: "Lectures" };
 
 export default async function InstructorLecturesPage() {
-  const access = await requirePortalAccess("instructor");
+  const [access, { courses }] = await Promise.all([requirePortalAccess("instructor"), listCatalogueCourses()]);
 
   return (
     <PortalShell
@@ -33,20 +34,23 @@ export default async function InstructorLecturesPage() {
         </Link>
       </div>
       <div className="mt-6 space-y-3">
-        {demoLectures.map((lecture) => (
+        {courses.map((course) => (
           <article
-            key={lecture.id}
+            key={course.id}
             className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
           >
-            <h2 className="font-heading text-lg text-[var(--eb-navy)]">{lecture.title}</h2>
+            <h2 className="font-heading text-lg text-[var(--eb-navy)]">{course.title}</h2>
             <p className="mt-1 text-sm text-slate-600">
-              {lecture.courseTitle} · {lecture.durationMin} min · {lecture.views} views
+              SCORM {course.scormVersion || "1.2"} · {course.lessons?.length ?? 0} lessons · {formatCourseSize(course.size)}
             </p>
-            <p className="mt-2 text-xs font-bold tracking-wide text-slate-500 uppercase">
-              {lecture.status} · uploaded {lecture.uploadedAt}
-            </p>
+            {course.uploadedAt && (
+              <p className="mt-2 text-xs font-bold tracking-wide text-slate-500 uppercase">
+                Published · uploaded {new Date(course.uploadedAt).toLocaleDateString("en-GB")}
+              </p>
+            )}
           </article>
         ))}
+        {!courses.length && <p className="text-sm text-slate-600">No courses uploaded yet.</p>}
       </div>
     </PortalShell>
   );
