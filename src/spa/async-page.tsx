@@ -2,9 +2,19 @@ import { type ReactNode, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { RedirectError } from "@/spa/shims/next-navigation";
 
+/** Visible loading state, so slow pages and code downloads never look like a blank screen. */
+export function PageLoader({ label = "Loading…" }: { label?: string }) {
+  return (
+    <div role="status" className="flex min-h-[50vh] flex-1 flex-col items-center justify-center gap-3 p-8 text-slate-300">
+      <span className="h-8 w-8 animate-spin rounded-full border-2 border-slate-500 border-t-emerald-400" />
+      <span className="text-sm">{label}</span>
+    </div>
+  );
+}
+
 export function AsyncPage({
   load,
-  fallback = <div className="p-8 text-slate-400">Loading…</div>,
+  fallback = <PageLoader />,
 }: {
   load: () => Promise<ReactNode>;
   fallback?: ReactNode;

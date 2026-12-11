@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { GsapProvider } from "@/components/motion/gsap-provider";
+import { PageLoader } from "@/spa/async-page";
 import { AuthLayout, MarketingLayout } from "@/spa/layouts";
 import { Page } from "@/spa/page";
 import { ParamPage } from "@/spa/param-page";
@@ -41,7 +42,7 @@ export function App() {
     <BrowserRouter>
       <AuthCodeBridge />
       <GsapProvider>
-        <Suspense fallback={null}>
+        <Suspense fallback={<PageLoader />}>
         <div
           className="flex min-h-full flex-1 flex-col antialiased"
           style={

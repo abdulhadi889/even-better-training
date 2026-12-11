@@ -105,14 +105,16 @@ export function AuthForm({
                     setLoginError(
                       message.includes("email not confirmed")
                         ? "Confirm your email first. Open the message from Even Better Training, then come back here and sign in."
-                        : error?.message || "Unable to sign in",
+                        : message.includes("invalid login credentials")
+                          ? "Email or password is incorrect. Passwords are case-sensitive, so check capital letters and Caps Lock."
+                          : error?.message || "Unable to sign in",
                     );
                     setLoginPending(false);
                     return;
                   }
                   const roles = await rolesForUser(supabase, data.user);
+                  // No router.refresh(): in this SPA it reloads the whole site and shows a blank screen.
                   router.push(destinationForRoles(roles, nextPath));
-                  router.refresh();
                 } catch (cause) {
                   setLoginError(cause instanceof Error ? cause.message : "Unable to sign in");
                   setLoginPending(false);
