@@ -15,7 +15,7 @@ import { entitlementForPackage, formatCourseSlots } from "@/config/org-packages"
 import type { OrganisationWorkspace, OrgMemberRecord, OrgMemberStatus } from "@/lib/organisations";
 import {
   assignCourseToAllActive,
-  assignCoursesToMember,
+  assignCoursesToEmail,
   inviteOrganisationMember,
   removeOrganisationMember,
   setOrganisationMemberStatus,
@@ -133,22 +133,9 @@ export function OrgPortalBoard({
         <OverviewPanels workspace={workspace} onPackageChange={changePackage} />
       )}
 
-      {(view === "people" || view === "overview") && (
-        <PeopleAllocator
-          compact={view === "overview"}
-          workspace={workspace}
-          onShowAll={() => onViewChange?.("people")}
-          onInvite={(input) => run(() => inviteOrganisationMember(input))}
-          onStatus={(id, status) => run(() => setOrganisationMemberStatus(id, status))}
-          onRemove={(id) => run(() => removeOrganisationMember(id))}
-        />
-      )}
-
       {(view === "training" || view === "overview") && (
         <TrainingAllocator
-          compact={view === "overview"}
           workspace={workspace}
-          onShowAll={() => onViewChange?.("training")}
           onToggle={(memberId, courseId, title) => {
             const members = workspace.members.map((member) => {
               if (member.id !== memberId) return member;
@@ -174,18 +161,35 @@ export function OrgPortalBoard({
               },
             });
           }}
-          onAssignMany={(memberId, courses) => {
-            const member = workspace.members.find((item) => item.id === memberId);
-            const adding = courses.filter((course) => course.id && !member?.assignedCourseIds.includes(course.id));
-            const members = workspace.members.map((item) => {
-              if (item.id !== memberId) return item;
-              return {
-                ...item,
-                assignedCourseIds: [...item.assignedCourseIds, ...adding.map((course) => course.id)],
-              };
-            });
-            const assignments = members.reduce((sum, item) => sum + item.assignedCourseIds.length, 0);
-            run(() => assignCoursesToMember(memberId, courses), {
+          onAssignToPerson={(name, email, courses) => {
+            const key = email.trim().toLowerCase();
+            const existing = workspace.members.find((member) => member.email.toLowerCase() === key);
+            const adding = courses.filter((course) => !existing?.assignedCourseIds.includes(course.id));
+            const members = existing
+              ? workspace.members.map((member) =>
+                  member.id === existing.id
+                    ? {
+                        ...member,
+                        assignedCourseIds: [...member.assignedCourseIds, ...adding.map((course) => course.id)],
+                      }
+                    : member,
+                )
+              : [
+                  {
+                    id: `pending-${key}`,
+                    fullName: name.trim(),
+                    email: key,
+                    jobRole: "Learner",
+                    status: "invited" as const,
+                    userId: null,
+                    assignedCourseIds: adding.map((course) => course.id),
+                    progressAvg: 0,
+                    lastActive: "—",
+                  },
+                  ...workspace.members,
+                ];
+            const assignments = members.reduce((sum, member) => sum + member.assignedCourseIds.length, 0);
+            run(() => assignCoursesToEmail({ name, email: key, courses }), {
               ...workspace,
               members,
               insights: {
@@ -199,6 +203,17 @@ export function OrgPortalBoard({
             });
           }}
           onAssignAll={(courseId, title) => run(() => assignCourseToAllActive(courseId, title))}
+        />
+      )}
+
+      {(view === "people" || view === "overview") && (
+        <PeopleAllocator
+          compact={view === "overview"}
+          workspace={workspace}
+          onShowAll={() => onViewChange?.("people")}
+          onInvite={(input) => run(() => inviteOrganisationMember(input))}
+          onStatus={(id, status) => run(() => setOrganisationMemberStatus(id, status))}
+          onRemove={(id) => run(() => removeOrganisationMember(id))}
         />
       )}
 
@@ -540,32 +555,27 @@ function PeopleAllocator({
 }
 
 function TrainingAllocator({
-  compact,
   workspace,
   onToggle,
-  onAssignMany,
+  onAssignToPerson,
   onAssignAll,
-  onShowAll,
 }: {
-  compact?: boolean;
   workspace: OrganisationWorkspace;
   onToggle: (memberId: string, courseId: string, title: string) => void;
-  onAssignMany: (memberId: string, courses: { id: string; title: string }[]) => void;
+  onAssignToPerson: (name: string, email: string, courses: { id: string; title: string }[]) => void;
   onAssignAll: (courseId: string, title: string) => void;
-  onShowAll?: () => void;
 }) {
   const [memberId, setMemberId] = useState(workspace.members[0]?.id ?? "");
+  const [personName, setPersonName] = useState(workspace.members[0]?.fullName ?? "");
+  const [personEmail, setPersonEmail] = useState(workspace.members[0]?.email ?? "");
   const [picked, setPicked] = useState<string[]>([]);
   useEffect(() => {
-    if (!workspace.members.some((m) => m.id === memberId)) {
+    if (memberId && !workspace.members.some((m) => m.id === memberId)) {
       setMemberId(workspace.members[0]?.id ?? "");
     }
   }, [workspace.members, memberId]);
-  useEffect(() => {
-    setPicked([]);
-  }, [memberId]);
-  const selected = workspace.members.find((m) => m.id === memberId) ?? workspace.members[0];
-  const courses = compact ? workspace.catalogue.slice(0, 6) : workspace.catalogue;
+  const selected = workspace.members.find((m) => m.id === memberId);
+  const courses = workspace.catalogue;
   const atCap =
     workspace.courseSlotLimit != null &&
     workspace.insights.assignments >= workspace.courseSlotLimit;
@@ -588,72 +598,98 @@ function TrainingAllocator({
               : ` · ${workspace.courseSlotLimit} allowed`}
           </p>
         </div>
-        {compact ? (
-          <button type="button" onClick={onShowAll} className="text-sm font-semibold text-teal-200">
-            Full course library
-          </button>
-        ) : null}
       </div>
 
-      {!workspace.members.length ? (
-        <p className="mt-5 text-sm text-[#9fc9c2]">Invite staff before assigning courses.</p>
-      ) : (
-        <>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <label className="text-sm text-[#9fc9c2]">
-              Learner
-              <select
-                className="ml-2 rounded-xl border border-teal-400/25 bg-[#0b1415] px-3 py-2 text-[#f4efe6]"
-                value={selected?.id ?? ""}
-                onChange={(e) => setMemberId(e.target.value)}
-              >
-                {workspace.members.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.fullName}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {atCap ? (
-              <p className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs text-amber-100">
-                <CircleDashed className="size-3.5" />
-                Course slot limit reached for this package
-              </p>
-            ) : null}
-          </div>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <label className="text-sm text-[#9fc9c2]">
+          Name
+          <input
+            value={personName}
+            onChange={(event) => {
+              setPersonName(event.target.value);
+              setMemberId("");
+            }}
+            className="mt-1 w-full rounded-xl border border-teal-400/25 bg-[#0b1415] px-3 py-2 text-[#f4efe6]"
+            placeholder="Learner name"
+          />
+        </label>
+        <label className="text-sm text-[#9fc9c2]">
+          Email
+          <input
+            value={personEmail}
+            onChange={(event) => {
+              setPersonEmail(event.target.value);
+              setMemberId("");
+            }}
+            className="mt-1 w-full rounded-xl border border-teal-400/25 bg-[#0b1415] px-3 py-2 text-[#f4efe6]"
+            placeholder="name@company.co.uk"
+          />
+        </label>
+      </div>
 
-          {openCourses.length > 0 ? (
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                className="text-xs font-semibold text-teal-200"
-                onClick={() =>
-                  setPicked((current) =>
-                    current.length === openCourses.length ? [] : openCourses.map((course) => course.id),
-                  )
-                }
-              >
-                {pickedCourses.length === openCourses.length ? "Clear selection" : "Select all not yet assigned"}
-              </button>
-              <button
-                type="button"
-                disabled={!pickedCourses.length || atCap || !selected}
-                onClick={() => {
-                  if (!selected || !pickedCourses.length) return;
-                  onAssignMany(
-                    selected.id,
-                    pickedCourses.map((course) => ({ id: course.id, title: course.title })),
-                  );
-                  setPicked([]);
-                }}
-                className="rounded-full bg-teal-400 px-4 py-2 text-sm font-bold text-[#042f2e] disabled:opacity-40"
-              >
-                {pickedCourses.length
-                  ? `Assign ${pickedCourses.length} course${pickedCourses.length === 1 ? "" : "s"}`
-                  : "Assign selected courses"}
-              </button>
-            </div>
-          ) : null}
+      {workspace.members.length ? (
+        <label className="mt-4 block text-sm text-[#9fc9c2]">
+          Or choose someone already on a seat
+          <select
+            className="mt-1 w-full rounded-xl border border-teal-400/25 bg-[#0b1415] px-3 py-2 text-[#f4efe6] sm:max-w-md"
+            value={selected?.id ?? ""}
+            onChange={(event) => {
+              const next = workspace.members.find((member) => member.id === event.target.value);
+              setMemberId(event.target.value);
+              setPersonName(next?.fullName ?? "");
+              setPersonEmail(next?.email ?? "");
+              setPicked([]);
+            }}
+          >
+            <option value="">New person</option>
+            {workspace.members.map((member) => (
+              <option key={member.id} value={member.id}>
+                {member.fullName}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        {atCap ? (
+          <p className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs text-amber-100">
+            <CircleDashed className="size-3.5" />
+            Course slot limit reached for this package
+          </p>
+        ) : null}
+        {openCourses.length > 0 ? (
+          <button
+            type="button"
+            className="text-xs font-semibold text-teal-200"
+            onClick={() =>
+              setPicked((current) =>
+                current.length === openCourses.length ? [] : openCourses.map((course) => course.id),
+              )
+            }
+          >
+            {pickedCourses.length === openCourses.length ? "Clear selection" : "Select all not yet assigned"}
+          </button>
+        ) : null}
+        <button
+          type="button"
+          disabled={!pickedCourses.length || atCap || !personName.trim() || !personEmail.trim()}
+          onClick={() => {
+            if (!pickedCourses.length || !personName.trim() || !personEmail.trim()) return;
+            onAssignToPerson(
+              personName.trim(),
+              personEmail.trim(),
+              pickedCourses.map((course) => ({ id: course.id, title: course.title })),
+            );
+            setPicked([]);
+          }}
+          className="rounded-full bg-teal-400 px-4 py-2 text-sm font-bold text-[#042f2e] disabled:opacity-40"
+        >
+          {pickedCourses.length
+            ? `Assign ${pickedCourses.length} course${pickedCourses.length === 1 ? "" : "s"}`
+            : "Select courses to assign"}
+        </button>
+      </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {courses.map((course) => {
@@ -701,7 +737,7 @@ function TrainingAllocator({
                       </button>
                     ) : null}
                   </div>
-                  {!compact && !assigned ? (
+                  {!assigned && workspace.members.some((member) => member.status !== "paused") ? (
                     <button
                       type="button"
                       className="mt-3 text-xs font-semibold text-teal-200/90 disabled:opacity-40"
@@ -718,8 +754,6 @@ function TrainingAllocator({
               <p className="text-sm text-[#9fc9c2]">No courses in the library yet.</p>
             ) : null}
           </div>
-        </>
-      )}
     </section>
   );
 }

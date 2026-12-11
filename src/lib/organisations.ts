@@ -1,4 +1,5 @@
 import { entitlementForPackage } from "@/config/org-packages";
+import { publishedCourses } from "@/data/published-courses";
 import type { StudyPackageId } from "@/config/packages";
 import { packageById } from "@/config/packages";
 import { plainTitle } from "@/lib/scorm-files";
@@ -369,7 +370,7 @@ async function buildWorkspace(org: OrgRow): Promise<OrganisationWorkspace> {
     };
   });
 
-  const catalogue: OrgCourseOption[] = ((courses ?? []) as { id: string; title: string; lessons: string[] | null }[]).map(
+  const fromLibrary = ((courses ?? []) as { id: string; title: string; lessons: string[] | null }[]).map(
     (course) => ({
       id: course.id,
       title: plainTitle(course.title),
@@ -377,6 +378,14 @@ async function buildWorkspace(org: OrgRow): Promise<OrganisationWorkspace> {
       minutes: Math.max(20, Math.round((course.lessons?.length || 4) * 12)),
     }),
   );
+  const catalogue: OrgCourseOption[] = fromLibrary.length
+    ? fromLibrary
+    : publishedCourses.map((course) => ({
+        id: course.id,
+        title: plainTitle(course.title),
+        category: "Library",
+        minutes: Math.max(20, Math.round((course.lessons?.length || 4) * 12)),
+      }));
 
   const activeSeats = memberRecords.filter((m) => m.status !== "paused").length;
   const assignmentsCount = memberRecords.reduce((sum, m) => sum + m.assignedCourseIds.length, 0);

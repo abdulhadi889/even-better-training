@@ -48,7 +48,7 @@ export async function inviteOrganisationMember(input: {
     return { ok: false as const, error: "No seats left on this package. Pause someone or upgrade." };
   }
 
-  const service = createServiceClient() ?? ctx.supabase;
+  const service = (await createServiceClient()) ?? ctx.supabase;
   const { data: profile } = await service.from("profiles").select("id").eq("email", email).maybeSingle();
 
   const { error } = await service.from("organisation_members").insert({
@@ -63,8 +63,8 @@ export async function inviteOrganisationMember(input: {
   if (error) return { ok: false as const, error: error.message };
 
   // Prefer linking a student role so they can learn once invited.
-  if (profile?.id && createServiceClient()) {
-    const admin = createServiceClient()!;
+  if (profile?.id) {
+    const admin = await createServiceClient();
     const { data: studentRole } = await admin.from("roles").select("id").eq("name", "student").maybeSingle();
     if (studentRole?.id) {
       await admin.from("user_roles").upsert(
@@ -89,7 +89,7 @@ export async function setOrganisationMemberStatus(memberId: string, status: "act
     }
   }
 
-  const service = createServiceClient() ?? ctx.supabase;
+  const service = (await createServiceClient()) ?? ctx.supabase;
   const { error } = await service
     .from("organisation_members")
     .update({ status })
@@ -105,7 +105,7 @@ export async function removeOrganisationMember(memberId: string) {
   const ctx = await requireOrgContext();
   if ("error" in ctx) return { ok: false as const, error: ctx.error };
 
-  const service = createServiceClient() ?? ctx.supabase;
+  const service = (await createServiceClient()) ?? ctx.supabase;
   const { error } = await service
     .from("organisation_members")
     .delete()
@@ -124,7 +124,7 @@ export async function toggleOrganisationAssignment(memberId: string, courseId: s
   const member = ctx.workspace.members.find((m) => m.id === memberId);
   if (!member) return { ok: false as const, error: "Member not found." };
 
-  const service = createServiceClient() ?? ctx.supabase;
+  const service = (await createServiceClient()) ?? ctx.supabase;
   const has = member.assignedCourseIds.includes(courseId);
 
   if (has) {
@@ -179,7 +179,7 @@ export async function assignCoursesToMember(
     };
   }
 
-  const service = createServiceClient() ?? ctx.supabase;
+  const service = (await createServiceClient()) ?? ctx.supabase;
   const { error } = await service.from("organisation_assignments").insert(
     fresh.map((course) => ({
       organisation_id: ctx.workspace.id,
@@ -193,11 +193,91 @@ export async function assignCoursesToMember(
   return { ok: true as const, assigned: fresh.length };
 }
 
+export async function assignCoursesToEmail(input: {
+  name: string;
+  email: string;
+  courses: { id: string; title: string }[];
+}) {
+  const ctx = await requireOrgContext();
+  if ("error" in ctx) return { ok: false as const, error: ctx.error };
+
+  const name = input.name.trim();
+  const email = input.email.trim().toLowerCase();
+  const chosen = input.courses.filter((course) => course.id);
+  if (!name || !email) return { ok: false as const, error: "Name and email are required." };
+  if (!chosen.length) return { ok: false as const, error: "Tick at least one course." };
+
+  const service = (await createServiceClient()) ?? ctx.supabase;
+  let member = ctx.workspace.members.find((item) => item.email.toLowerCase() === email);
+
+  if (!member) {
+    const activeSeats = ctx.workspace.members.filter((item) => item.status !== "paused").length;
+    if (activeSeats >= ctx.workspace.seatLimit) {
+      return { ok: false as const, error: "No seats left on this package. Pause someone or upgrade." };
+    }
+    const { data: profile } = await service.from("profiles").select("id").eq("email", email).maybeSingle();
+    const inserted = await service
+      .from("organisation_members")
+      .insert({
+        organisation_id: ctx.workspace.id,
+        full_name: name,
+        email,
+        job_role: "Learner",
+        status: profile?.id ? "active" : "invited",
+        user_id: profile?.id ?? null,
+      })
+      .select("id")
+      .single();
+    if (inserted.error || !inserted.data) {
+      return { ok: false as const, error: inserted.error?.message || "Could not add that person." };
+    }
+    member = {
+      id: inserted.data.id as string,
+      fullName: name,
+      email,
+      jobRole: "Learner",
+      status: profile?.id ? "active" : "invited",
+      userId: profile?.id ?? null,
+      assignedCourseIds: [],
+      progressAvg: 0,
+      lastActive: "—",
+    };
+  }
+
+  const fresh = chosen.filter((course) => !member.assignedCourseIds.includes(course.id));
+  if (!fresh.length) {
+    return { ok: false as const, error: "Those courses are already assigned to this person." };
+  }
+
+  const cap = ctx.workspace.courseSlotLimit;
+  if (cap != null && ctx.workspace.insights.assignments + fresh.length > cap) {
+    const room = Math.max(0, cap - ctx.workspace.insights.assignments);
+    return {
+      ok: false as const,
+      error: room
+        ? `You can assign ${room} more course${room === 1 ? "" : "s"} on this plan.`
+        : "Course assignment limit reached for this package.",
+    };
+  }
+
+  const { error } = await service.from("organisation_assignments").insert(
+    fresh.map((course) => ({
+      organisation_id: ctx.workspace.id,
+      member_id: member.id,
+      course_key: course.id,
+      course_title: course.title,
+    })),
+  );
+  if (error) return { ok: false as const, error: error.message };
+  revalidateBusiness();
+  return { ok: true as const, assigned: fresh.length, memberId: member.id };
+}
+
 export async function assignCourseToAllActive(courseId: string, courseTitle: string) {
   const ctx = await requireOrgContext();
   if ("error" in ctx) return { ok: false as const, error: ctx.error };
 
-  const service = createServiceClient() ?? ctx.supabase;
+  const service = (await createServiceClient()) ?? ctx.supabase;
   const targets = ctx.workspace.members.filter(
     (m) => m.status !== "paused" && !m.assignedCourseIds.includes(courseId),
   );
@@ -226,7 +306,7 @@ export async function setOrganisationPackage(packageId: "single" | "bundle" | "c
   const ctx = await requireOrgContext();
   if ("error" in ctx) return { ok: false as const, error: ctx.error };
   const entitlement = entitlementForPackage(packageId);
-  const service = createServiceClient() ?? ctx.supabase;
+  const service = (await createServiceClient()) ?? ctx.supabase;
   const { error } = await service
     .from("organisations")
     .update({
@@ -272,7 +352,7 @@ export async function bootstrapOrganisationFromPayment() {
   });
   if (!result.ok) return { ok: false as const, error: result.error };
 
-  const service = createServiceClient();
+  const service = await createServiceClient();
   if (service && "organisationId" in result && result.organisationId) {
     await service.from("organisation_admins").upsert({
       organisation_id: result.organisationId,
