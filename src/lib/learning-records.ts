@@ -1,3 +1,4 @@
+import { plainTitle } from "@/lib/scorm-files";
 import { createClient } from "@/lib/supabase/client";
 import { brand } from "@/config/brand";
 
@@ -22,7 +23,7 @@ function toCertificate(row: CertificateRow): CertificateRecord {
     code: row.code,
     learnerName: row.learner_name,
     courseKey: row.course_key,
-    courseTitle: row.course_title,
+    courseTitle: plainTitle(row.course_title),
     issuedAt: row.issued_at,
   };
 }

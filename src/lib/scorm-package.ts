@@ -1,3 +1,5 @@
+import { plainTitle } from "@/lib/scorm-files";
+
 export type ScormPackageInfo = {
   title: string;
   description: string;
@@ -187,14 +189,7 @@ function tagValues(xml: string, tag: string) {
   const pattern = new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, "gi");
   return [...xml.matchAll(pattern)]
     .map((match) =>
-      match[1]
-        .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-        .replace(/<[^>]+>/g, " ")
-        .replace(/&amp;/g, "&")
-        .replace(/&lt;/g, "<")
-        .replace(/&gt;/g, ">")
-        .replace(/&quot;/g, '"')
-        .replace(/&#39;|&apos;/g, "'")
+      plainTitle(match[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]+>/g, " "))
         .replace(/\s+/g, " ")
         .trim(),
     )

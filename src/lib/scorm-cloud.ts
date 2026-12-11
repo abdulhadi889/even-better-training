@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
-import { contentType, unpackedStoragePath } from "@/lib/scorm-files";
+import { contentType, plainTitle, unpackedStoragePath } from "@/lib/scorm-files";
 import type { ScormPackageInfo } from "@/lib/scorm-package";
 import type { ScormRecord } from "@/lib/scorm-library";
 
@@ -21,7 +21,7 @@ type PackageRow = {
 function toRecord(row: PackageRow): ScormRecord {
   return {
     id: row.id,
-    title: row.title,
+    title: plainTitle(row.title),
     description: row.description ?? "",
     scormVersion: row.scorm_version ?? "1.2",
     launchHref: row.launch_href ?? "",

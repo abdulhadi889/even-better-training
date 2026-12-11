@@ -3,6 +3,7 @@ import { publishedCourses } from "@/data/published-courses";
 import { rolesFromMetadata } from "@/lib/auth/roles-from-user";
 import { listMyProgress } from "@/lib/learning-records";
 import { hasAnyRole } from "@/lib/permissions/roles";
+import { plainTitle } from "@/lib/scorm-files";
 import type { ScormRecord } from "@/lib/scorm-library";
 import { createClient } from "@/lib/supabase/client";
 
@@ -27,7 +28,7 @@ function courseForKey(key: string, title: string, catalogue: ScormRecord[]): Sco
     catalogue.find((course) => course.id === key) ??
     publishedCourses.find((course) => course.id === key) ?? {
       id: key,
-      title: title || "Allocated course",
+      title: plainTitle(title) || "Allocated course",
       description: "",
       fileName: "",
       size: 0,

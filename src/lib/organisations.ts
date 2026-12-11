@@ -1,6 +1,7 @@
 import { entitlementForPackage } from "@/config/org-packages";
 import type { StudyPackageId } from "@/config/packages";
 import { packageById } from "@/config/packages";
+import { plainTitle } from "@/lib/scorm-files";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -329,7 +330,7 @@ async function buildWorkspace(org: OrgRow): Promise<OrganisationWorkspace> {
   const catalogue: OrgCourseOption[] = ((courses ?? []) as { id: string; title: string; lessons: string[] | null }[]).map(
     (course) => ({
       id: course.id,
-      title: course.title,
+      title: plainTitle(course.title),
       category: "Library",
       minutes: Math.max(20, Math.round((course.lessons?.length || 4) * 12)),
     }),

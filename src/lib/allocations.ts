@@ -1,6 +1,7 @@
 import { publishedCourses } from "@/data/published-courses";
 import { rolesFromMetadata } from "@/lib/auth/roles-from-user";
 import { hasAnyRole } from "@/lib/permissions/roles";
+import { plainTitle } from "@/lib/scorm-files";
 import { createClient } from "@/lib/supabase/client";
 
 export type CourseOption = { id: string; title: string };
@@ -51,16 +52,16 @@ function duplicate(message: string) {
 
 export async function loadAllocationWorkspace(): Promise<AllocationWorkspace> {
   const supabase = createClient();
+  // The portal layout has already verified the user; the local session avoids another round trip.
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session?.user;
   if (!user) throw new Error("Sign in again.");
 
   const staff = hasAnyRole(rolesFromMetadata(user), ["admin", "super_admin", "support_agent"]);
-  const { data: courseRows } = await supabase.from("scorm_packages").select("id, title").order("title");
-  const courses: CourseOption[] = courseRows?.length
-    ? courseRows.map((row) => ({ id: row.id as string, title: row.title as string }))
-    : publishedCourses.map((course) => ({ id: course.id, title: course.title }));
+  // Promise.resolve starts the query now, so it runs while organisations load.
+  const coursesRequest = Promise.resolve(supabase.from("scorm_packages").select("id, title").order("title"));
 
   let organisations: OrganisationOption[] = [];
   if (staff) {
@@ -80,6 +81,11 @@ export async function loadAllocationWorkspace(): Promise<AllocationWorkspace> {
       organisations = (orgs ?? []).map((row) => ({ id: row.id as string, name: row.name as string }));
     }
   }
+
+  const { data: courseRows } = await coursesRequest;
+  const courses: CourseOption[] = courseRows?.length
+    ? courseRows.map((row) => ({ id: row.id as string, title: plainTitle(row.title as string) }))
+    : publishedCourses.map((course) => ({ id: course.id, title: course.title }));
 
   const orgIds = organisations.map((org) => org.id);
   if (!orgIds.length) {
@@ -131,7 +137,7 @@ export async function loadAllocationWorkspace(): Promise<AllocationWorkspace> {
       email: member?.email || "",
       kind: member?.job_role || "Learner",
       courseId: assignment.course_key,
-      courseTitle: assignment.course_title,
+      courseTitle: plainTitle(assignment.course_title),
       progress,
     };
   });

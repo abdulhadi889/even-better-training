@@ -1,6 +1,7 @@
 import { publishedCourses } from "@/data/published-courses";
-import { createClient } from "@/lib/supabase/server";
+import { plainTitle } from "@/lib/scorm-files";
 import type { ScormRecord } from "@/lib/scorm-library";
+import { createClient } from "@/lib/supabase/server";
 
 type PackageRow = {
   id: string;
@@ -18,7 +19,7 @@ type PackageRow = {
 function toRecord(row: PackageRow): ScormRecord {
   return {
     id: row.id,
-    title: row.title,
+    title: plainTitle(row.title),
     description: row.description ?? "",
     scormVersion: row.scorm_version ?? "1.2",
     launchHref: row.launch_href ?? "",
