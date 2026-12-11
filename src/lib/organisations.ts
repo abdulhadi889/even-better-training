@@ -91,6 +91,48 @@ export async function organisationsReady() {
   }
 }
 
+export type OrganisationSummary = {
+  id: string;
+  name: string;
+  packageId: string;
+  seatLimit: number;
+  people: number;
+  allocations: number;
+  createdAt: string;
+};
+
+/** Every organisation with its people and course allocation counts, for staff. */
+export async function listOrganisationSummaries(): Promise<{ organisations: OrganisationSummary[]; error: string | null }> {
+  const supabase = await createClient();
+  const [orgs, members, assignments] = await Promise.all([
+    supabase.from("organisations").select("id, name, package_id, seat_limit, created_at").order("created_at", { ascending: false }),
+    supabase.from("organisation_members").select("organisation_id"),
+    supabase.from("organisation_assignments").select("organisation_id"),
+  ]);
+  const error = orgs.error ?? members.error ?? assignments.error;
+  if (error) return { organisations: [], error: error.message };
+
+  const count = (rows: { organisation_id: string }[] | null) => {
+    const totals = new Map<string, number>();
+    for (const row of rows ?? []) totals.set(row.organisation_id, (totals.get(row.organisation_id) ?? 0) + 1);
+    return totals;
+  };
+  const people = count(members.data as { organisation_id: string }[] | null);
+  const allocations = count(assignments.data as { organisation_id: string }[] | null);
+  return {
+    organisations: ((orgs.data ?? []) as (OrgRow & { created_at: string })[]).map((org) => ({
+      id: org.id,
+      name: org.name,
+      packageId: org.package_id,
+      seatLimit: org.seat_limit,
+      people: people.get(org.id) ?? 0,
+      allocations: allocations.get(org.id) ?? 0,
+      createdAt: org.created_at,
+    })),
+    error: null,
+  };
+}
+
 async function ensureCorporateAdminRole(userId: string, client: SupabaseClient) {
   const { data: role } = await client.from("roles").select("id").eq("name", "corporate_admin").maybeSingle();
   if (!role?.id) return;
