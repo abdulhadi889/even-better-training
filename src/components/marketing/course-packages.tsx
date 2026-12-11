@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Award, Check, Clock3, ShieldCheck } from "lucide-react";
+import { CatalogueFilters } from "@/components/courses/catalogue-filters";
 import { studyPackages } from "@/config/packages";
 import { cn } from "@/lib/utils";
 
@@ -85,29 +86,7 @@ export function CoursePackages() {
 }
 
 export function CourseCatalogue() {
-  return (
-    <div className="min-h-[12rem] rounded-2xl border border-dashed border-[#d5deea] bg-white px-6 py-12 text-center shadow-[0_8px_24px_rgba(20,28,45,0.06)]">
-      <p className="font-heading text-2xl font-bold text-[#1a2744]">Course list cleared</p>
-      <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4b5a70]">
-        Previous courses were removed. Add new ones as SCORM zip bundles in the Admin or Trainer
-        SCORM library — they will then appear in the catalogue and learner portals.
-      </p>
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <Link
-          href="/admin/scorm"
-          className="inline-flex rounded-md bg-[#5b4fc7] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#4c41b3]"
-        >
-          Upload course bundle
-        </Link>
-        <Link
-          href="/courses"
-          className="inline-flex rounded-md bg-white px-4 py-2.5 text-sm font-bold text-[#1a2744] ring-1 ring-[#d5deea] hover:bg-[#f4f7fb]"
-        >
-          View catalogue
-        </Link>
-      </div>
-    </div>
-  );
+  return <CatalogueFilters variant="light" />;
 }
 
 export function PricingTrust() {

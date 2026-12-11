@@ -345,7 +345,7 @@ export function CoursePlayer({
             <div>
               <p className="font-heading text-2xl text-[#1c1915]">Course not found</p>
               <p className="mx-auto mt-3 max-w-md text-sm text-[#5c5346]">
-                The lesson files for this course are missing. Ask an admin to upload the SCORM bundle again.
+                The lesson files for this course are missing. Ask an admin to upload the course again.
               </p>
               <Link href="/student/courses" className="mt-4 inline-block font-bold text-[#8a5a12] underline">
                 Back to my courses

@@ -166,14 +166,13 @@ async function ensureOrganisation(name: string, userId: string) {
   return { id: created.id as string, name: created.name as string };
 }
 
-export async function allocateCourse(input: {
+export async function allocateCourses(input: {
   organisationId: string;
   organisationName: string;
   email: string;
   fullName: string;
   kind: "student" | "trainer" | "organisation";
-  courseId: string;
-  courseTitle: string;
+  courses: { id: string; title: string }[];
 }) {
   const supabase = createClient();
   const {
@@ -188,11 +187,13 @@ export async function allocateCourse(input: {
     organisationId = created.id;
   }
 
+  const chosen = input.courses.filter((course) => course.id);
+  if (!chosen.length) throw new Error("Choose at least one course.");
+
   if (!staff) {
     const workspace = await loadAllocationWorkspace();
-    if (!workspace.allowedCourseIds.includes(input.courseId)) {
-      throw new Error("That course is not allocated to your organisation yet.");
-    }
+    const blocked = chosen.find((course) => !workspace.allowedCourseIds.includes(course.id));
+    if (blocked) throw new Error("That course is not allocated to your organisation yet.");
   }
 
   const email = input.email.trim().toLowerCase();
@@ -239,15 +240,24 @@ export async function allocateCourse(input: {
       .eq("id", memberId);
   }
 
-  const assigned = await supabase.from("organisation_assignments").insert({
-    organisation_id: organisationId,
-    member_id: memberId,
-    course_key: input.courseId,
-    course_title: input.courseTitle,
-  });
-  if (assigned.error && !duplicate(assigned.error.message)) throw new Error(assigned.error.message);
-  if (assigned.error && duplicate(assigned.error.message)) {
-    throw new Error("That course is already allocated to this person.");
+  const assignedTitles: string[] = [];
+  const already: string[] = [];
+  for (const course of chosen) {
+    const assigned = await supabase.from("organisation_assignments").insert({
+      organisation_id: organisationId,
+      member_id: memberId,
+      course_key: course.id,
+      course_title: course.title,
+    });
+    if (assigned.error && duplicate(assigned.error.message)) {
+      already.push(course.title);
+      continue;
+    }
+    if (assigned.error) throw new Error(assigned.error.message);
+    assignedTitles.push(course.title);
   }
-  return organisationId;
+  if (!assignedTitles.length) {
+    throw new Error("Those courses are already allocated to this person.");
+  }
+  return { organisationId, assignedTitles, already };
 }

@@ -36,7 +36,7 @@ export function PackageCourse({
       <div className="mt-5 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div>
           <p className="text-[11px] font-bold tracking-[0.2em] text-[#e4c39a] uppercase">
-            Course · SCORM {record.scormVersion || "1.2"}
+            Online course
           </p>
           <h1 className="mt-2 font-heading text-4xl leading-tight text-[#f4efe6]">{record.title}</h1>
           {record.description ? (
@@ -73,7 +73,7 @@ export function PackageCourse({
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-[#a89886]">Format</dt>
-              <dd className="font-semibold text-[#f4efe6]">SCORM {record.scormVersion || "1.2"}</dd>
+              <dd className="font-semibold text-[#f4efe6]">Online course</dd>
             </div>
           </dl>
           {record.storagePath ? (

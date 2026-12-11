@@ -2,8 +2,24 @@
 
 import Link from "next/link";
 import { publishedCourses } from "@/data/published-courses";
+import { packageById } from "@/config/packages";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+
+const singleCourse = packageById("single");
+
+/** Learner-facing summary. Upload jargon such as "SCORM" stays off the public cards. */
+function publicBlurb(description: string) {
+  const cleaned = description
+    .replace(/\bscorm\b/gi, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*·\s*/g, " · ")
+    .trim();
+  if (!cleaned) {
+    return "Study online in your own time. A certificate is ready when you finish.";
+  }
+  return cleaned;
+}
 
 /** Courses moved from Bundles into EBT for testing. The public site lists only these. */
 const frontCourseTitles = new Set([
@@ -26,23 +42,35 @@ const frontCourseTitles = new Set([
 
 const courses = publishedCourses.filter((course) => frontCourseTitles.has(course.title));
 
-export function CatalogueFilters() {
+export function CatalogueFilters({ variant = "dark" }: { variant?: "dark" | "light" }) {
+  const light = variant === "light";
+  const moduleCount = (count: number) => `${count} ${count === 1 ? "module" : "modules"}`;
+
   if (courses.length === 0) {
     return (
-      <div className="glass-panel rounded-[1.75rem] border-dashed px-6 py-14 text-center">
-        <p className="font-heading text-xl font-bold text-white">No courses yet</p>
-        <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-400">
-          Previous catalogue courses have been removed. New courses must be uploaded as a SCORM
-          zip bundle from the Admin or Trainer SCORM library.
+      <div
+        className={cn(
+          "rounded-[1.75rem] border-dashed px-6 py-14 text-center",
+          light ? "border border-[#d5deea] bg-white" : "glass-panel",
+        )}
+      >
+        <p className={cn("font-heading text-xl font-bold", light ? "text-[#1a2744]" : "text-white")}>
+          No courses yet
+        </p>
+        <p className={cn("mx-auto mt-3 max-w-lg text-sm leading-relaxed", light ? "text-[#4b5a70]" : "text-slate-400")}>
+          New courses will appear here when they are published. Ask us if you need a course for your team.
         </p>
         <Link
-          href="/admin/scorm"
+          href="/contact"
           className={cn(
             buttonVariants(),
-            "mt-6 border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-amber-400",
+            "mt-6 border-0 font-bold",
+            light
+              ? "bg-[#5b4fc7] text-white hover:bg-[#4c41b3]"
+              : "bg-[var(--eb-amber)] text-slate-950 hover:bg-amber-400",
           )}
         >
-          Upload a course bundle
+          Contact us
         </Link>
       </div>
     );
@@ -50,42 +78,65 @@ export function CatalogueFilters() {
 
   return (
     <div>
-      <div className="grid min-h-[28rem] gap-5 md:grid-cols-2">
-        {courses.map((course) => (
-          <article
-            key={course.id}
-            className="group glass-panel rounded-[1.5rem] p-6 transition-colors"
-          >
-            <h2 className="font-heading text-xl font-bold text-white transition group-hover:text-amber-200">
-              {course.title}
-            </h2>
-            <p className="mt-2 text-base leading-relaxed text-slate-400">
-              {course.description || "SCORM course bundle ready to start after enrolment."}
-            </p>
-            <p className="mt-4 text-xs font-bold tracking-[0.14em] text-slate-500 uppercase">
-              {course.lessons?.length ?? 0} {course.lessons?.length === 1 ? "module" : "modules"} · Bundle package
-            </p>
-            <p className="mt-4 flex flex-wrap items-end gap-3">
-              <span className="rounded-full bg-[#9f1239] px-2.5 py-1 text-xs font-bold text-white">
-                Christmas · 50% off
-              </span>
-              <span className="text-sm font-semibold text-slate-500 line-through">£10</span>
-              <span className="font-heading text-2xl font-bold text-[#e4c39a]">£5</span>
-            </p>
-            <Link
-              href={`/login?next=${encodeURIComponent("/student/courses")}`}
+      <div className="grid gap-5 md:grid-cols-2">
+        {courses.map((course) => {
+          const modules = course.lessons?.length ?? 0;
+          return (
+            <article
+              key={course.id}
               className={cn(
-                buttonVariants(),
-                "mt-5 border-0 bg-[var(--eb-amber)] font-bold text-slate-950 hover:bg-amber-400",
+                "group flex flex-col rounded-[1.5rem] p-6 transition-colors",
+                light
+                  ? "border border-[#d5deea] bg-white text-[#1a2744] shadow-[0_8px_24px_rgba(20,28,45,0.06)]"
+                  : "glass-panel",
               )}
             >
-              Sign in to start
-            </Link>
-          </article>
-        ))}
+              <h2
+                className={cn(
+                  "font-heading text-xl font-bold",
+                  light ? "text-[#1a2744]" : "text-white transition group-hover:text-amber-200",
+                )}
+              >
+                {course.title.replace(/\bscorm\b/gi, "").trim()}
+              </h2>
+              <p className={cn("mt-2 line-clamp-3 text-base leading-relaxed", light ? "text-[#4b5a70]" : "text-slate-400")}>
+                {publicBlurb(course.description)}
+              </p>
+              <p className={cn("mt-4 text-xs font-bold tracking-[0.14em] uppercase", light ? "text-[#8a94a6]" : "text-slate-500")}>
+                {moduleCount(modules)}
+              </p>
+              <p className="mt-4 flex flex-wrap items-end gap-3">
+                <span className="rounded-full bg-[#9f1239] px-2.5 py-1 text-xs font-bold text-white">
+                  {singleCourse.saveLabel}
+                </span>
+                {singleCourse.compareAtLabel ? (
+                  <span className={cn("text-sm font-semibold line-through", light ? "text-[#8a94a6]" : "text-slate-500")}>
+                    {singleCourse.compareAtLabel}
+                  </span>
+                ) : null}
+                <span className={cn("font-heading text-2xl font-bold", light ? "text-[#1a2744]" : "text-[#e4c39a]")}>
+                  {singleCourse.priceLabel}
+                </span>
+              </p>
+              <Link
+                href={`/login?next=${encodeURIComponent("/student/courses")}`}
+                className={cn(
+                  buttonVariants(),
+                  "mt-5 border-0 font-bold",
+                  light
+                    ? "bg-[#1a2744] text-white hover:bg-[#243656]"
+                    : "bg-[var(--eb-amber)] text-slate-950 hover:bg-amber-400",
+                )}
+              >
+                Sign in to start
+              </Link>
+            </article>
+          );
+        })}
       </div>
-      <p className="mt-8 text-center text-sm text-slate-500">
-        Showing {courses.length} uploaded course {courses.length === 1 ? "bundle" : "bundles"}
+      <p className={cn("mt-8 text-center text-sm", light ? "text-[#4b5a70]" : "text-slate-500")}>
+        {courses.length} {courses.length === 1 ? "course" : "courses"} · {singleCourse.priceLabel} each
+        {singleCourse.compareAtLabel ? ` (usually ${singleCourse.compareAtLabel})` : ""}
       </p>
     </div>
   );

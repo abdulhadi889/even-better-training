@@ -18,9 +18,9 @@ export default function CategoriesPage() {
         scene="section"
         eyebrow="Training areas"
         title="Categories built for real UK pathways"
-        description="Categories refill automatically when SCORM course bundles are uploaded to the library."
+        description="Browse training by the kind of work it prepares you for."
         ctas={[
-          { href: "/admin/scorm", label: "Upload course bundle", variant: "secondary" },
+          { href: "/pricing", label: "See pricing", variant: "secondary" },
           { href: "/courses", label: "Browse catalogue", variant: "ghost" },
         ]}
       />

@@ -88,7 +88,7 @@ export default async function LearnCoursePage({
             </div>
             {module.type === "video" ? (
               <div className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
-                Controlled-play video (no autoplay). SCORM / MP4 content loads here after upload.
+                Controlled-play video (no autoplay). The lesson opens here after you start the course.
               </div>
             ) : null}
             {module.type === "quiz" ? (

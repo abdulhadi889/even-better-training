@@ -15,6 +15,7 @@ import { entitlementForPackage, formatCourseSlots } from "@/config/org-packages"
 import type { OrganisationWorkspace, OrgMemberRecord, OrgMemberStatus } from "@/lib/organisations";
 import {
   assignCourseToAllActive,
+  assignCoursesToMember,
   inviteOrganisationMember,
   removeOrganisationMember,
   setOrganisationMemberStatus,
@@ -148,9 +149,55 @@ export function OrgPortalBoard({
           compact={view === "overview"}
           workspace={workspace}
           onShowAll={() => onViewChange?.("training")}
-          onToggle={(memberId, courseId, title) =>
-            run(() => toggleOrganisationAssignment(memberId, courseId, title))
-          }
+          onToggle={(memberId, courseId, title) => {
+            const members = workspace.members.map((member) => {
+              if (member.id !== memberId) return member;
+              const has = member.assignedCourseIds.includes(courseId);
+              return {
+                ...member,
+                assignedCourseIds: has
+                  ? member.assignedCourseIds.filter((id) => id !== courseId)
+                  : [...member.assignedCourseIds, courseId],
+              };
+            });
+            const assignments = members.reduce((sum, member) => sum + member.assignedCourseIds.length, 0);
+            run(() => toggleOrganisationAssignment(memberId, courseId, title), {
+              ...workspace,
+              members,
+              insights: {
+                ...workspace.insights,
+                assignments,
+                coursesRemaining:
+                  workspace.courseSlotLimit == null
+                    ? null
+                    : Math.max(0, workspace.courseSlotLimit - assignments),
+              },
+            });
+          }}
+          onAssignMany={(memberId, courses) => {
+            const member = workspace.members.find((item) => item.id === memberId);
+            const adding = courses.filter((course) => course.id && !member?.assignedCourseIds.includes(course.id));
+            const members = workspace.members.map((item) => {
+              if (item.id !== memberId) return item;
+              return {
+                ...item,
+                assignedCourseIds: [...item.assignedCourseIds, ...adding.map((course) => course.id)],
+              };
+            });
+            const assignments = members.reduce((sum, item) => sum + item.assignedCourseIds.length, 0);
+            run(() => assignCoursesToMember(memberId, courses), {
+              ...workspace,
+              members,
+              insights: {
+                ...workspace.insights,
+                assignments,
+                coursesRemaining:
+                  workspace.courseSlotLimit == null
+                    ? null
+                    : Math.max(0, workspace.courseSlotLimit - assignments),
+              },
+            });
+          }}
           onAssignAll={(courseId, title) => run(() => assignCourseToAllActive(courseId, title))}
         />
       )}
@@ -496,26 +543,34 @@ function TrainingAllocator({
   compact,
   workspace,
   onToggle,
+  onAssignMany,
   onAssignAll,
   onShowAll,
 }: {
   compact?: boolean;
   workspace: OrganisationWorkspace;
   onToggle: (memberId: string, courseId: string, title: string) => void;
+  onAssignMany: (memberId: string, courses: { id: string; title: string }[]) => void;
   onAssignAll: (courseId: string, title: string) => void;
   onShowAll?: () => void;
 }) {
   const [memberId, setMemberId] = useState(workspace.members[0]?.id ?? "");
+  const [picked, setPicked] = useState<string[]>([]);
   useEffect(() => {
     if (!workspace.members.some((m) => m.id === memberId)) {
       setMemberId(workspace.members[0]?.id ?? "");
     }
   }, [workspace.members, memberId]);
+  useEffect(() => {
+    setPicked([]);
+  }, [memberId]);
   const selected = workspace.members.find((m) => m.id === memberId) ?? workspace.members[0];
   const courses = compact ? workspace.catalogue.slice(0, 6) : workspace.catalogue;
   const atCap =
     workspace.courseSlotLimit != null &&
     workspace.insights.assignments >= workspace.courseSlotLimit;
+  const openCourses = courses.filter((course) => !selected?.assignedCourseIds.includes(course.id));
+  const pickedCourses = openCourses.filter((course) => picked.includes(course.id));
 
   return (
     <section className="org-rise portal-panel border-teal-400/20 p-6">
@@ -523,7 +578,9 @@ function TrainingAllocator({
         <div>
           <p className="text-[11px] font-semibold tracking-[0.18em] text-teal-300 uppercase">Training</p>
           <h2 className="mt-1 font-heading text-2xl text-[#f4efe6]">Assign courses</h2>
-          <p className="mt-1 text-sm text-[#9fc9c2]">
+          <p className="mt-1 max-w-xl text-sm text-[#9fc9c2]">
+            Tick every course this person needs, then assign them together.
+            {" "}
             {workspace.insights.assignments} assignment
             {workspace.insights.assignments === 1 ? "" : "s"} used
             {workspace.courseSlotLimit == null
@@ -565,53 +622,100 @@ function TrainingAllocator({
             ) : null}
           </div>
 
+          {openCourses.length > 0 ? (
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                className="text-xs font-semibold text-teal-200"
+                onClick={() =>
+                  setPicked((current) =>
+                    current.length === openCourses.length ? [] : openCourses.map((course) => course.id),
+                  )
+                }
+              >
+                {pickedCourses.length === openCourses.length ? "Clear selection" : "Select all not yet assigned"}
+              </button>
+              <button
+                type="button"
+                disabled={!pickedCourses.length || atCap || !selected}
+                onClick={() => {
+                  if (!selected || !pickedCourses.length) return;
+                  onAssignMany(
+                    selected.id,
+                    pickedCourses.map((course) => ({ id: course.id, title: course.title })),
+                  );
+                  setPicked([]);
+                }}
+                className="rounded-full bg-teal-400 px-4 py-2 text-sm font-bold text-[#042f2e] disabled:opacity-40"
+              >
+                {pickedCourses.length
+                  ? `Assign ${pickedCourses.length} course${pickedCourses.length === 1 ? "" : "s"}`
+                  : "Assign selected courses"}
+              </button>
+            </div>
+          ) : null}
+
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {courses.map((course) => {
               const assigned = selected?.assignedCourseIds.includes(course.id) ?? false;
+              const checked = picked.includes(course.id);
               return (
                 <div
                   key={course.id}
                   className={cn(
                     "rounded-2xl border px-4 py-4 transition",
-                    assigned ? "border-teal-300/50 bg-teal-400/10" : "border-white/10 bg-white/[0.03]",
+                    assigned || checked ? "border-teal-300/50 bg-teal-400/10" : "border-white/10 bg-white/[0.03]",
                   )}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-semibold text-[#f4efe6]">{course.title}</p>
-                      <p className="mt-1 text-xs text-[#7f9a94]">
-                        {course.category} · {course.minutes} min
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={!assigned && atCap}
-                      onClick={() => selected && onToggle(selected.id, course.id, course.title)}
-                      className={cn(
-                        "rounded-full px-3 py-1.5 text-xs font-bold",
-                        assigned
-                          ? "bg-teal-400 text-[#042f2e]"
-                          : "border border-teal-400/30 text-teal-100 disabled:opacity-40",
+                    <label className="flex min-w-0 items-start gap-3">
+                      {assigned ? null : (
+                        <input
+                          type="checkbox"
+                          className="mt-1 size-4 accent-teal-300"
+                          checked={checked}
+                          disabled={atCap}
+                          onChange={() =>
+                            setPicked((current) =>
+                              current.includes(course.id)
+                                ? current.filter((id) => id !== course.id)
+                                : [...current, course.id],
+                            )
+                          }
+                        />
                       )}
-                    >
-                      {assigned ? "Assigned" : "Assign"}
-                    </button>
+                      <span>
+                        <p className="font-semibold text-[#f4efe6]">{course.title}</p>
+                        <p className="mt-1 text-xs text-[#7f9a94]">
+                          {course.category} · {course.minutes} min
+                        </p>
+                      </span>
+                    </label>
+                    {assigned ? (
+                      <button
+                        type="button"
+                        onClick={() => selected && onToggle(selected.id, course.id, course.title)}
+                        className="rounded-full bg-teal-400 px-3 py-1.5 text-xs font-bold text-[#042f2e]"
+                      >
+                        Assigned
+                      </button>
+                    ) : null}
                   </div>
-                  {!compact ? (
+                  {!compact && !assigned ? (
                     <button
                       type="button"
                       className="mt-3 text-xs font-semibold text-teal-200/90 disabled:opacity-40"
                       onClick={() => onAssignAll(course.id, course.title)}
                       disabled={atCap}
                     >
-                      Assign to all active seats
+                      Assign this course to all active seats
                     </button>
                   ) : null}
                 </div>
               );
             })}
             {!courses.length ? (
-              <p className="text-sm text-[#9fc9c2]">No courses in the library yet. Upload SCORM in admin.</p>
+              <p className="text-sm text-[#9fc9c2]">No courses in the library yet.</p>
             ) : null}
           </div>
         </>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { allocateCourse, loadAllocationWorkspace, type AllocationWorkspace } from "@/lib/allocations";
+import { allocateCourses, loadAllocationWorkspace, type AllocationWorkspace } from "@/lib/allocations";
 
 const fieldClass =
   "h-11 w-full rounded-xl border border-[#d4a574]/30 bg-[#0b1011] px-3 text-sm text-white outline-none focus:border-[#e4c39a]";
@@ -22,7 +22,7 @@ export function AllocationDesk({
   const [kind, setKind] = useState<"student" | "trainer" | "organisation">("student");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [courseId, setCourseId] = useState("");
+  const [courseIds, setCourseIds] = useState<string[]>([]);
 
   async function refresh(preferId?: string) {
     const next = await loadAllocationWorkspace();
@@ -32,9 +32,10 @@ export function AllocationDesk({
       if (current && current !== "new" && next.organisations.some((org) => org.id === current)) return current;
       return next.organisations[0]?.id || "";
     });
-    setCourseId((current) => {
+    setCourseIds((current) => {
       const allowed = next.staff ? next.courses : next.courses.filter((course) => next.allowedCourseIds.includes(course.id));
-      return allowed.some((course) => course.id === current) ? current : allowed[0]?.id || "";
+      const allowedIds = new Set(allowed.map((course) => course.id));
+      return current.filter((id) => allowedIds.has(id));
     });
   }
 
@@ -62,26 +63,27 @@ export function AllocationDesk({
     const submittedOrg = String(form.get("organisation") || organisationId);
     const submittedOrgName = String(form.get("organisationName") || organisationName);
     const submittedKind = String(form.get("kind") || kind) as typeof kind;
-    const submittedCourseId = String(form.get("course") || courseId);
     setPending(true);
     setError(null);
     setNotice(null);
     try {
-      const course = courseChoices.find((item) => item.id === submittedCourseId);
-      if (!course) throw new Error("Choose a course.");
-      const savedOrganisationId = await allocateCourse({
+      const chosen = courseChoices.filter((item) => courseIds.includes(item.id));
+      if (!chosen.length) throw new Error("Choose at least one course.");
+      const saved = await allocateCourses({
         organisationId: submittedOrg === "new" ? "" : submittedOrg,
         organisationName: submittedOrgName || "Organisation",
         email: submittedEmail,
         fullName: submittedName,
         kind: mode === "trainer" ? "student" : submittedKind,
-        courseId: course.id,
-        courseTitle: course.title,
+        courses: chosen.map((course) => ({ id: course.id, title: course.title })),
       });
-      setNotice(`Allocated ${course.title} to ${submittedEmail.trim().toLowerCase()}.`);
+      const countLabel = `${saved.assignedTitles.length} course${saved.assignedTitles.length === 1 ? "" : "s"}`;
+      const skipped = saved.already.length ? ` Already allocated: ${saved.already.join(", ")}.` : "";
+      setNotice(`Allocated ${countLabel} to ${submittedEmail.trim().toLowerCase()}.${skipped}`);
       setEmail("");
       setFullName("");
-      await refresh(savedOrganisationId);
+      setCourseIds([]);
+      await refresh(saved.organisationId);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not allocate that course.");
     } finally {
@@ -98,8 +100,8 @@ export function AllocationDesk({
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#cbbfae]">
             {mode === "admin"
-              ? "Give a course to a student, a trainer, or an organisation. Trainers can then allocate those courses to their workers or students."
-              : "Allocate your organisation’s courses to workers or students, then track each person’s progress."}
+              ? "Tick every course this person should have, then allocate them all at once. Trainers can pass those courses on to their workers or students."
+              : "Tick the courses to give this person, then allocate them all at once."}
           </p>
         </div>
         <div className="flex gap-6 text-sm text-[#cbbfae]">
@@ -194,19 +196,69 @@ export function AllocationDesk({
               placeholder="name@organisation.com"
             />
           </label>
-          <label className="text-sm text-[#cbbfae]">
-            Course
-            <select name="course" className={`${fieldClass} mt-1`} value={courseId} onChange={(event) => setCourseId(event.target.value)} required>
-              {courseChoices.map((course) => (
-                <option key={course.id} value={course.id}>
-                  {course.title}
-                </option>
-              ))}
-            </select>
-          </label>
+          <fieldset className="md:col-span-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <legend className="text-sm font-semibold text-[#f4efe6]">Courses</legend>
+                <p className="mt-1 text-xs text-[#a89886]">
+                  {courseIds.length === 0
+                    ? "Tick one or more courses."
+                    : `${courseIds.length} selected`}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="text-xs font-semibold text-[#e4c39a]"
+                onClick={() =>
+                  setCourseIds((current) =>
+                    current.length === courseChoices.length ? [] : courseChoices.map((course) => course.id),
+                  )
+                }
+              >
+                {courseIds.length === courseChoices.length && courseChoices.length ? "Clear all" : "Select all"}
+              </button>
+            </div>
+            <div className="mt-3 grid max-h-72 gap-2 overflow-y-auto sm:grid-cols-2">
+              {courseChoices.map((course) => {
+                const checked = courseIds.includes(course.id);
+                return (
+                  <label
+                    key={course.id}
+                    className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-3 ${
+                      checked
+                        ? "border-[#e4c39a] bg-[#d4a574]/15"
+                        : "border-[#d4a574]/25 bg-[#0b1011] hover:border-[#d4a574]/50"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      className="mt-0.5 size-4 shrink-0 accent-[#e4c39a]"
+                      checked={checked}
+                      onChange={() =>
+                        setCourseIds((current) =>
+                          current.includes(course.id)
+                            ? current.filter((id) => id !== course.id)
+                            : [...current, course.id],
+                        )
+                      }
+                    />
+                    <span className="text-sm leading-snug text-[#f4efe6]">{course.title}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
           <div className="md:col-span-2">
-            <button type="submit" disabled={pending} className="btn-gold rounded-full px-5 py-2.5 text-sm font-bold disabled:opacity-60">
-              {pending ? "Allocating…" : "Allocate course"}
+            <button
+              type="submit"
+              disabled={pending || courseIds.length === 0}
+              className="btn-gold rounded-full px-5 py-2.5 text-sm font-bold disabled:opacity-60"
+            >
+              {pending
+                ? "Allocating…"
+                : courseIds.length === 0
+                  ? "Select courses to allocate"
+                  : `Allocate ${courseIds.length} course${courseIds.length === 1 ? "" : "s"}`}
             </button>
           </div>
         </form>

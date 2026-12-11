@@ -153,6 +153,46 @@ export async function toggleOrganisationAssignment(memberId: string, courseId: s
   return { ok: true as const };
 }
 
+export async function assignCoursesToMember(
+  memberId: string,
+  courses: { id: string; title: string }[],
+) {
+  const ctx = await requireOrgContext();
+  if ("error" in ctx) return { ok: false as const, error: ctx.error };
+
+  const member = ctx.workspace.members.find((m) => m.id === memberId);
+  if (!member) return { ok: false as const, error: "Member not found." };
+
+  const fresh = courses.filter((course) => course.id && !member.assignedCourseIds.includes(course.id));
+  if (!fresh.length) {
+    return { ok: false as const, error: "Those courses are already assigned to this person." };
+  }
+
+  const cap = ctx.workspace.courseSlotLimit;
+  if (cap != null && ctx.workspace.insights.assignments + fresh.length > cap) {
+    const room = Math.max(0, cap - ctx.workspace.insights.assignments);
+    return {
+      ok: false as const,
+      error: room
+        ? `You can assign ${room} more course${room === 1 ? "" : "s"} on this plan.`
+        : "Course assignment limit reached for this package.",
+    };
+  }
+
+  const service = createServiceClient() ?? ctx.supabase;
+  const { error } = await service.from("organisation_assignments").insert(
+    fresh.map((course) => ({
+      organisation_id: ctx.workspace.id,
+      member_id: memberId,
+      course_key: course.id,
+      course_title: course.title,
+    })),
+  );
+  if (error) return { ok: false as const, error: error.message };
+  revalidateBusiness();
+  return { ok: true as const, assigned: fresh.length };
+}
+
 export async function assignCourseToAllActive(courseId: string, courseTitle: string) {
   const ctx = await requireOrgContext();
   if ("error" in ctx) return { ok: false as const, error: ctx.error };

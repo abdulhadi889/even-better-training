@@ -17,7 +17,7 @@ export default function PricingPage() {
           Simple plans. Clear offers.
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#4b5a70]">
-          Christmas Special Offer: every course is £10, now £5 (50% off). Or save with the £59 bundle, or use the free organisation plan for teams. Paid plans
+          Christmas Special Offer: every course is £10, now £5 (50% off). Ten courses are £39 instead of £100, and the organisation plan is free for teams. Paid plans
           use bank transfer to hello@evenbettertraining.co.uk.
         </p>
         <div className="mt-10">
@@ -47,7 +47,7 @@ export default function PricingPage() {
             <p className="text-xs font-bold tracking-[0.18em] text-[#5b4fc7] uppercase">Courses</p>
             <h2 className="mt-2 font-heading text-3xl font-bold text-[#1a2744]">Browse the catalogue</h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#4b5a70]">
-              Each course is £10, with 50% off for Christmas, so you pay £5. Or take ten for £59.
+              Each course is £10, with 50% off for Christmas, so you pay £5. Ten courses together are £39.
             </p>
           </div>
           <Link href="/courses" className="text-sm font-bold text-[#5b4fc7] underline">

@@ -72,7 +72,7 @@ export const loginPortals = [
     href: "/instructor/login",
     title: "Trainer login",
     subtitle: "Trainer Studio",
-    description: "Upload SCORM & manage learners",
+    description: "Upload courses & manage learners",
     accent: "amber",
   },
   {

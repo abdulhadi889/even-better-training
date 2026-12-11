@@ -19,8 +19,8 @@ export default async function InstructorStudentsPage() {
     >
       <h1 className="font-heading text-2xl text-[#f4efe6]">Allocate courses</h1>
       <p className="mt-2 text-base text-[#cbbfae]">
-        Assign courses to workers or students in your organisation. They can open only allocated
-        courses until those are finished, then enrol in further catalogue courses.
+        Tick the courses a worker or student needs and assign them together. They can open only
+        allocated courses until those are finished, then enrol in further catalogue courses.
       </p>
       <AllocationDesk mode="trainer" />
     </PortalShell>
